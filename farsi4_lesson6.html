@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۶: آرش کمانگیر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🏹 درس ۶: آرش کمانگیر</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس ششم کتاب فارسی پایه چهارم با عنوان <strong>«آرش کمانگیر»</strong> روایت‌کننده یکی از کهن‌ترین و باشکوه‌ترین اسطوره‌های ملی ایران است . آرش، پهلوان ایرانی، با پرتاب تیری که تمام توان خود را در آن می‌گذارد، مرز میان ایران و توران را برای همیشه مشخص می‌کند . این درس به مفاهیمی چون <strong>وطن‌دوستی، فداکاری، ایثار و پایمردی در راه میهن</strong> می‌پردازد . آرش نماد <strong>از خودگذشتگی</strong> در راه وطن است .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>اسطوره آرش کمانگیر</strong> به عنوان نماد وطن‌دوستی
+                <br>• درک مفاهیم <strong>فداکاری، ایثار و شجاعت</strong> در راه میهن
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong> و کاربرد آنها در جمله
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و تحلیل داستان‌های حماسی
+                <br>• آشنایی با <strong>شعر حماسی</strong> و مفاهیم آن
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: خلاصه داستان ===== -->
+        <div class="section">
+            <h2>📝 خلاصه داستان</h2>
+            <div class="highlight-blue">
+                <p>در روزگاران کهن، میان ایران و توران جنگ و نزاع بود . پس از سال‌ها نبرد، دو طرف به توافق می‌رسند که مرز میان دو سرزمین را با پرتاب یک تیر از سوی پهلوانی ایرانی مشخص کنند . فرمانده سپاه توران (افراسیاب) از ایرانیان می‌خواهد که بهترین کمانگیر خود را انتخاب کنند . آرش، که نامش در میان پهلوانان ایران به بزرگی و نیرومندی شهرت دارد، داوطلب می‌شود و با کمانی که از آنِ خودش است، بر بام کوهی می‌ایستد و تیر را با تمام وجود و نیروی خویش به سوی خاور (شرق) پرتاب می‌کند . تیر آرش پس از ساعتی پرواز، در کنار رود جیحون به زمین می‌نشیند و مرز ایران و توران را برای همیشه مشخص می‌کند . آرش پس از این فداکاری، جان خود را از دست می‌دهد؛ اما نامش برای همیشه در تاریخ ایران ماندگار می‌شود .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <p>در این بخش، معنی تمامی واژگان کلیدی درس را برای شما گردآوری کرده‌ایم .</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>نقص</td><td>عیب، کمی و کاستی </td><td>نبرد</td><td>جنگ </td></tr>
+                        <tr><td>آشتی</td><td>دوستی، صلح </td><td>گهر</td><td>گوهر، مروارید </td></tr>
+                        <tr><td>استوار</td><td>پابرجا، پایدار </td><td>فرود آید</td><td>پایین بیاید </td></tr>
+                        <tr><td>چاره</td><td>راه حل، تدبیر </td><td>سرپنجه</td><td>نیرومند، توانا </td></tr>
+                        <tr><td>پایداری</td><td>ایستادگی، مقاومت </td><td>قامت</td><td>قد و بالا، اندازه </td></tr>
+                        <tr><td>بامداد</td><td>صبح زود، اول صبح </td><td>رشید</td><td>راست قامت، دلیر </td></tr>
+                        <tr><td>تناور</td><td>تنومند، قوی </td><td>زمزمه</td><td>آوازی زیر لب و آهسته </td></tr>
+                        <tr><td>خرم</td><td>شاد، خوشحال </td><td>چابک</td><td>تند و سریع </td></tr>
+                        <tr><td>وارونه</td><td>برعکس </td><td>منتظر</td><td>چشم به راه </td></tr>
+                        <tr><td>بازوان</td><td>بازوها </td><td>گام</td><td>قدم </td></tr>
+                        <tr><td>تیزبال</td><td>سریع، تیز پرواز </td><td>تحقیر</td><td>کوچک شمردن </td></tr>
+                        <tr><td>پیشنهاد</td><td>نظر، رأی </td><td>بی‌تابی</td><td>بی‌قراری </td></tr>
+                        <tr><td>اندوهگین</td><td>غمگین، غصه‌دار </td><td>بردباری</td><td>صبر، شکیبایی </td></tr>
+                        <tr><td>ماهر</td><td>زبردست </td><td>افراسیاب</td><td>فرمانده سپاه توران </td></tr>
+                        <tr><td>کمان</td><td>ابزار تیراندازی </td><td>سامان دادن</td><td>منظم کردن </td></tr>
+                        <tr><td>پولادین</td><td>ساخته شده از پولاد (فولاد) </td><td>دیرین</td><td>قدیمی </td></tr>
+                        <tr><td>چست</td><td>چالاک و چابک </td><td>برّان</td><td>برنده، تیز </td></tr>
+                        <tr><td>پهن</td><td>گسترده، پهناور </td><td>گوارا</td><td>خوب و لذت‌بخش </td></tr>
+                        <tr><td>جاودانی</td><td>همیشگی </td><td>گریزان</td><td>شتابان </td></tr>
+                        <tr><td>تندر</td><td>صدای رعد </td><td>زیر گوشی</td><td>پچ‌پچ </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>پیروزی</td><td>شکست </td><td>ناامید</td><td>امیدوار </td></tr>
+                        <tr><td>سختی</td><td>آسانی </td><td>آشتی</td><td>قهر </td></tr>
+                        <tr><td>خاور</td><td>باختر </td><td>محکم</td><td>سست </td></tr>
+                        <tr><td>نهان</td><td>آشکار </td><td>نازک</td><td>ضخیم </td></tr>
+                        <tr><td>دیوانه</td><td>عاقل </td><td>شیرین</td><td>تلخ </td></tr>
+                        <tr><td>تیره</td><td>روشن </td><td>توانا</td><td>ناتوان </td></tr>
+                        <tr><td>تنگ</td><td>گشاد </td><td>بی‌جان</td><td>جان‌دار </td></tr>
+                        <tr><td>نیرومند</td><td>ضعیف </td><td>بامداد</td><td>شامگاه </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>تحقیر</td><td>حقارت، حقیر </td><td>ماهر</td><td>مهارت </td></tr>
+                        <tr><td>مشکل</td><td>اشکال </td><td>منتظر</td><td>انتظار </td></tr>
+                        <tr><td>توانا</td><td>توان، توانایی </td><td>نقص</td><td>ناقص </td></tr>
+                        <tr><td>رشید</td><td>رشادت </td><td>عیب</td><td>عیوب </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: کلمات سخت املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات سخت املایی</h2>
+            <div class="highlight-gold">
+                <p>طولانی، سپاه توران، افراسیاب، جیحون، بی‌تابی، قامتی رشید، استوار، نقص و عیب، تناور، تیغه شمشیر، گهر، چست و چابک، وزان، غرّان، گریزان، گوهر فشانی </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۵۶)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. تیر آرش از کوهی در خراسان رها شد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. در زمان آرش، منجنیق برای پرتاب تیر به کار گرفته می‌شد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. تیر آرش پس از چند ساعت به زمین نشست.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۵۶)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. آرش برای پیروزی چه کسانی کمان خود را کشید؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> آرش برای پیروزی <strong>میهن‌پرستان</strong> کمان خود را کشید. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. چرا تیر به نام آرش در تاریخ ماندگار شد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> به دلیل <strong>فداکاری و از خودگذشتگی</strong> آرش که تمام توان خود را در آن تیر گذاشت و مرز ایران و توران را مشخص کرد. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. به نظر شما آرش چه ویژگی‌هایی دارد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> 
+                    <br>• <strong>وطن‌دوست:</strong> برای تعیین مرز ایران خود را فدا کرد.
+                    <br>• <strong>شجاع و دلیر:</strong> داوطلب پرتاب تیر شد و از سختی کار نهراسید.
+                    <br>• <strong>ایثارگر و فداکار:</strong> تمام نیروی خود را برای پیروزی ایران به کار گرفت. 
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴. چرا در روزگار قدیم، پیکان تیرها را به آتش می‌زدند؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">📗 <strong>پاسخ:</strong> تا از دور قابل مشاهده باشند و بتوانند مسیر پرواز تیر را در شب تشخیص دهند. </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۵۸ - ضمیر «خود»)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>«خود» در جمله‌های زیر به چه کسی اشاره دارد؟</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">
+                    📗 <strong>پاسخ:</strong> 
+                    <br>• «آرش به ستیغ کوه رفت و <strong>خود</strong> را به سختی به بالای کوه رساند.» → <strong>آرش</strong> 
+                    <br>• «آرش <strong>خود</strong> را آمادهٔ پرتاب تیر کرد.» → <strong>آرش</strong> 
+                    <br>• «دوست آرش، <strong>خود</strong> را از ترس تکان نمی‌داد.» → <strong>دوست آرش</strong> 
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع درس:</strong> اسطوره آرش کمانگیر و فداکاری او در راه میهن. </li>
+                    <li><strong>آرش</strong> نماد <strong>وطن‌دوستی و از خودگذشتگی</strong> است. </li>
+                    <li>آرش برای تعیین مرز ایران و توران، یک تیر پرتاب کرد. </li>
+                    <li>آرش به پاس <strong>شجاعت و فداکاری‌اش</strong> در تاریخ ماندگار شد. </li>
+                    <li><strong>افراسیاب</strong> فرمانده سپاه توران بود. </li>
+                    <li><strong>جیحون</strong> نام رودخانه‌ای بود که تیر آرش در کنار آن فرود آمد. </li>
+                    <li><strong>نقص</strong> یعنی عیب و کمی. </li>
+                    <li><strong>نبرد</strong> یعنی جنگ. </li>
+                    <li><strong>آشتی</strong> یعنی دوستی و صلح. </li>
+                    <li><strong>گهر</strong> یعنی گوهر و مروارید. </li>
+                    <li><strong>استوار</strong> یعنی پابرجا و پایدار. </li>
+                    <li><strong>چاره</strong> یعنی راه حل و تدبیر. </li>
+                    <li><strong>سرپنجه</strong> یعنی نیرومند و توانا. </li>
+                    <li><strong>قامت</strong> یعنی قد و اندازه. </li>
+                    <li><strong>رشید</strong> یعنی راست‌قامت و دلیر. </li>
+                    <li><strong>تناور</strong> یعنی تنومند و قوی. </li>
+                    <li><strong>چابک</strong> یعنی تند و سریع. </li>
+                    <li><strong>ماهر</strong> یعنی زبردست. </li>
+                    <li><strong>پولادین</strong> یعنی ساخته شده از پولاد (فولاد). </li>
+                    <li><strong>دیرین</strong> یعنی قدیمی. </li>
+                    <li><strong>جاوید</strong> یعنی همیشگی و جاودان. </li>
+                    <li>متضاد <strong>پیروزی</strong>، <strong>شکست</strong> است. </li>
+                    <li>متضاد <strong>آشتی</strong>، <strong>قهر</strong> است. </li>
+                    <li>متضاد <strong>خاور</strong> (مشرق)، <strong>باختر</strong> (مغرب) است. </li>
+                    <li>متضاد <strong>توانا</strong>، <strong>ناتوان</strong> است. </li>
+                    <li>هم‌خانواده <strong>ماهر</strong>، <strong>مهارت</strong> است. </li>
+                    <li>هم‌خانواده <strong>منتظر</strong>، <strong>انتظار</strong> است. </li>
+                    <li>هم‌خانواده <strong>تحقیر</strong>، <strong>حقیر</strong> است. </li>
+                    <li>داستان آرش، در <strong>شاهنامه فردوسی</strong> نیز روایت شده است. </li>
+                    <li>این درس به ما می‌آموزد که <strong>برای دفاع از میهن، باید از همه چیز گذشت</strong>. </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>آرش کمانگیر کیست و چرا معروف شد؟</strong> </li>
+                    <li><strong>دلیل پرتاب تیر توسط آرش چه بود؟</strong> </li>
+                    <li><strong>تیر آرش در کجا فرود آمد؟</strong> </li>
+                    <li><strong>معنی کلمه «استوار» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «پیروزی» را بنویسید.</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «تحقیر» را بنویسید.</strong> </li>
+                    <li><strong>افراسیاب کیست؟</strong> </li>
+                    <li><strong>آرش چه ویژگی‌های اخلاقی داشت؟</strong> </li>
+                    <li><strong>معنی کلمه «چابک» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «توانا» چیست؟</strong> </li>
+                    <li><strong>کلمه «پولادین» به چه معناست؟</strong> </li>
+                    <li><strong>چرا تیر به نام آرش در تاریخ ماندگار شد؟</strong> </li>
+                    <li><strong>آرش کدام ویژگی را داشت که او را در تاریخ ماندگار کرد؟</strong> </li>
+                    <li><strong>کلمه «جاوید» یعنی چه؟</strong> </li>
+                    <li><strong>از زندگی آرش چه نتیجه‌ای می‌گیرید؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۶ (آرش کمانگیر):</strong></p>
+                <p>• <strong>موضوع:</strong> اسطوره آرش کمانگیر، پهلوانی که با پرتاب تیری، مرز ایران و توران را مشخص کرد و برای میهن خود فداکاری نمود .</p>
+                <p>• <strong>شخصیت اصلی:</strong> آرش (پهلوان ایرانی، نماد وطن‌دوستی و ایثار) </p>
+                <p>• <strong>پیام اصلی:</strong> ایثار، فداکاری و شجاعت در راه وطن و میهن‌پرستی، ارزشی است که نام انسان را در تاریخ جاودانه می‌کند .</p>
+                <p>• <strong>کلمات مهم:</strong> نقص، نبرد، آشتی، گهر، استوار، چاره، سرپنجه، پایداری، قامت، بامداد، رشید، تناور، بی‌تابی، ماهر، افراسیاب، پولادین، دیرین، چست، برّان، گوارا، جاودانی، تندر .</p>
+                <p>• <strong>متضادهای مهم:</strong> پیروزی/شکست، آشتی/قهر، خاور/باختر، توانا/ناتوان، محکم/سست، نهان/آشکار، تیره/روشن، تنگ/گشاد، نازک/ضخیم .</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> تحقیر/حقارت، ماهر/مهارت، منتظر/انتظار، نقص/ناقص، توانا/توان، رشید/رشادت .</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

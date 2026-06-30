@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۱۳: لطف حق</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🕌 درس ۱۳: لطف حق</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس سیزدهم کتاب فارسی پایه چهارم با عنوان <strong>«لطف حق»</strong> شعری زیبا و پرمعنا از <strong>شهریار</strong> (محمّدحسین شهریار) است که به موضوع <strong>توکل بر خدا و شکرگزاری</strong> از نعمت‌های الهی می‌پردازد . در این شعر، شاعر با زبانی ساده و دل‌نشین، زیبایی‌های آفرینش و لطف بی‌پایان خداوند را به تصویر می‌کشد و انسان را به <strong>تفکر در طبیعت</strong> و <strong>شکرگزاری</strong> دعوت می‌کند .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>شعر شهریار</strong> و مفاهیم آن
+                <br>• درک مفهوم <strong>توکل بر خدا</strong> و <strong>شکرگزاری</strong>
+                <br>• شناخت <strong>زیبایی‌های آفرینش</strong> و قدرت خداوند
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و تحلیل شعر
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل شعر ===== -->
+        <div class="section">
+            <h2>📜 متن کامل شعر</h2>
+            <div class="highlight-blue" style="text-align:center; line-height:2.8; font-size:1.15rem;">
+                <p>دل خوش است از عنایت حق</p>
+                <p>بود کی تا دگر روا باشد</p>
+                <p>همه لطف است و کارها همه پاک</p>
+                <p>پس چرا دل کسی جفا باشد</p>
+                <br>
+                <p>از غم خود نمی‌دهم غم کس</p>
+                <p>غم من بود اگر به جا باشد</p>
+                <p>من و دل هر دو عاشقیم به خدا</p>
+                <p>چه کم از خدای اگر خدا باشد</p>
+                <br>
+                <p>به خدا بی‌خدایی از دل بر</p>
+                <p>که خدا دل فساد از آن بردار</p>
+                <p>دل دل است و دلبری دارد</p>
+                <p>دلبر از هرچه هست زیباتر است</p>
+                <br>
+                <p>ای دل از بهر لطف حق به طپش</p>
+                <p>که دل اندر جهان چه غم دارد</p>
+                <p>هر که را عشق دلربا باشد</p>
+                <p>همه جا لطف حق عطا باشد</p>
+            </div>
+            <div style="text-align:left; color:rgba(255,255,255,0.2); font-size:0.8rem; margin-top:5px;">
+                سروده‌ی شهریار
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی و تفسیر شعر ===== -->
+        <div class="section">
+            <h2>📚 معنی و تفسیر شعر</h2>
+
+            <div class="highlight-blue">
+                <p><strong>بیت ۱ و ۲:</strong> دل خوش است از عنایت حق، بود کی تا دگر روا باشد .</p>
+                <p>📗 دل به لطف و عنایت خداوند خوش است. آیا ممکن است که خداوند روزی دل کسی را آزرده کند؟ (یعنی خداوند همیشه مهربان است).</p>
+            </div>
+
+            <div class="highlight-green">
+                <p><strong>بیت ۳ و ۴:</strong> همه لطف است و کارها همه پاک، پس چرا دل کسی جفا باشد .</p>
+                <p>📗 همه چیز لطف خداوند است و کارهای او پاک و بی‌عیب است. پس چرا دل کسی از دست خداوند ناراحت باشد؟</p>
+            </div>
+
+            <div class="highlight-purple">
+                <p><strong>بیت ۵ و ۶:</strong> از غم خود نمی‌دهم غم کس، غم من بود اگر به جا باشد .</p>
+                <p>📗 من غم خود را به کسی نمی‌دهم (نمی‌گذارم غم من، غم دیگران شود). غم من زمانی به جاست که در راه خدا باشد.</p>
+            </div>
+
+            <div class="highlight-pink">
+                <p><strong>بیت ۷ و ۸:</strong> من و دل هر دو عاشقیم به خدا، چه کم از خدای اگر خدا باشد .</p>
+                <p>📗 من و دل، هر دو عاشق خدا هستیم. اگر خدا باشد، چه چیزی کم داریم؟ (یعنی با وجود خدا، همه چیز داریم).</p>
+            </div>
+
+            <div class="highlight-red">
+                <p><strong>بیت ۹ و ۱۰:</strong> به خدا بی‌خدایی از دل بر، که خدا دل فساد از آن بردار .</p>
+                <p>📗 به خدا سوگند، بی‌خدایی را از دل بیرون کن، تا خداوند فساد را از دل تو بزداید.</p>
+            </div>
+
+            <div class="highlight-gold">
+                <p><strong>بیت ۱۱ و ۱۲:</strong> دل دل است و دلبری دارد، دلبر از هرچه هست زیباتر است .</p>
+                <p>📗 دل جایگاه عشق است و عشق در آن جای دارد. محبوب و دلبر، از هر چیزی که هست، زیباتر است.</p>
+            </div>
+
+            <div class="highlight-blue">
+                <p><strong>بیت ۱۳ و ۱۴:</strong> ای دل از بهر لطف حق به طپش، که دل اندر جهان چه غم دارد .</p>
+                <p>📗 ای دل، به خاطر لطف خداوند به تپش بیفت و شاد باش، زیرا در این جهان، دلی که به خدا ایمان دارد، چه غمی دارد؟</p>
+            </div>
+
+            <div class="highlight-green">
+                <p><strong>بیت ۱۵ و ۱۶:</strong> هر که را عشق دلربا باشد، همه جا لطف حق عطا باشد .</p>
+                <p>📗 هر کس که عاشق خداوند باشد (عشق دلربا)، در همه جا لطف خداوند به او عطا می‌شود.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: معرفی شهریار ===== -->
+        <div class="section">
+            <h2>🖋️ درباره شهریار</h2>
+            <div class="highlight-blue">
+                <p><strong>نام کامل:</strong> سید محمّدحسین بهجت تبریزی (شهریار)</p>
+                <p><strong>زادگاه:</strong> تبریز (محله‌ی خیابان)</p>
+                <p><strong>زمان زندگی:</strong> ۱۲۸۵ تا ۱۳۶۷ شمسی</p>
+                <p><strong>لقب:</strong> شهریار</p>
+                <p><strong>آثار معروف:</strong> دیوان اشعار، «حیدر بابا» (به زبان ترکی آذری)، «علی ای همای رحمت»، «آمدی جانم به قربانت» و...</p>
+                <p><strong>سبک شعری:</strong> سبک عراقی و خراسانی</p>
+                <p><strong>ویژگی شعر:</strong> زبان روان، ساده و پرمعنی، عاطفی و عاشقانه، توجه به مسائل مذهبی، اخلاقی و عرفانی .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>لطف</td><td>مهربانی، بخشش </td><td>حق</td><td>خداوند، حقیقت </td></tr>
+                        <tr><td>عنایت</td><td>توجه، مهربانی ویژه </td><td>دلبری</td><td>زیبایی، دلربایی، محبوبیت </td></tr>
+                        <tr><td>جفا</td><td>ظلم، بی‌مهری </td><td>فساد</td><td>تباهی، ناپاکی </td></tr>
+                        <tr><td>طپش</td><td>ضربان، تپش قلب </td><td>عطا</td><td>بخشش، هدیه </td></tr>
+                        <tr><td>دلربا</td><td>دل‌برنده، بسیار زیبا </td><td>غم</td><td>اندوه، ناراحتی </td></tr>
+                        <tr><td>عاشق</td><td>عشق‌باز، مشتاق </td><td>خدا</td><td>خداوند </td></tr>
+                        <tr><td>بی‌خدایی</td><td>بی‌ایمانی، کفر </td><td>رؤیت</td><td>دیدن، مشاهده </td></tr>
+                        <tr><td>حکمت</td><td>خرد، دانش </td><td>طبیعت</td><td>جهان، آفرینش </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>لطف</td><td>جفا، بی‌مهری </td><td>عاشق</td><td>بی‌اعتنا </td></tr>
+                        <tr><td>فساد</td><td>پاکی، نیکی </td><td>غم</td><td>شادی، خوشحالی </td></tr>
+                        <tr><td>دلبری</td><td>بی‌جذابیتی </td><td>حکمت</td><td>نادانی </td></tr>
+                        <tr><td>روشن</td><td>تاریک </td><td>گرم</td><td>سرد </td></tr>
+                        <tr><td>زیبا</td><td>زشت </td><td>پر</td><td>خالی </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>لطف</td><td>لطیف، لطافت </td><td>عنایت</td><td>مُنعِم، نعیم </td></tr>
+                        <tr><td>جفا</td><td>جافی، جفاکار </td><td>دلبری</td><td>دلبر، دلربا </td></tr>
+                        <tr><td>فساد</td><td>فاسد، مفسد </td><td>عطا</td><td>عطیه، عطاکننده </td></tr>
+                        <tr><td>طپش</td><td>طپیدن </td><td>حکمت</td><td>حکیم، حکمت‌آموز </td></tr>
+                        <tr><td>عاشق</td><td>عشق، معشوق </td><td>غمی</td><td>غمگین </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۱۰۱)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. شاعر دل خود را به لطف خدا خوش کرده است.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. شاعر معتقد است که دل نباید طپش داشته باشد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. هر که عاشق خدا باشد، لطف خدا شامل حال او می‌شود.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۱۰۲)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. شاعر چه احساسی نسبت به خداوند دارد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> شاعر نسبت به خداوند احساس <strong>عشق، شکرگزاری و توکل</strong> دارد. او معتقد است که خداوند مهربان است و همه کارهای او لطف و عنایت است.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. شاعر به دل چه توصیه‌ای می‌کند؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> شاعر به دل توصیه می‌کند که <strong>به خاطر لطف خدا به تپش بیفتد (شاد باشد)</strong> و از غم‌های دنیا نترسد، زیرا دلی که به خدا ایمان دارد، غمی ندارد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. چه کسانی در همه جای دنیا لطف خدا را می‌بینند؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">📗 <strong>پاسخ:</strong> کسانی که <strong>عاشق خداوند هستند</strong> و <strong>به او ایمان دارند</strong>، در همه جای دنیا لطف خدا را می‌بینند.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: ۳۵ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۵ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع شعر:</strong> توکل بر خدا، شکرگزاری و عشق الهی.</li>
+                    <li><strong>سراینده:</strong> شهریار (سید محمدحسین بهجت تبریزی).</li>
+                    <li><strong>شهریار</strong> از شاعران بزرگ معاصر ایران است.</li>
+                    <li>شعر «لطف حق» در <strong>سبک عراقی</strong> و با زبان ساده و روان سروده شده است.</li>
+                    <li><strong>لطف</strong> یعنی مهربانی و بخشش.</li>
+                    <li><strong>عنایت</strong> یعنی توجه و مهربانی ویژه.</li>
+                    <li><strong>جفا</strong> یعنی ظلم و بی‌مهری.</li>
+                    <li><strong>دلبری</strong> یعنی زیبایی و دلربایی.</li>
+                    <li><strong>طپش</strong> یعنی ضربان قلب.</li>
+                    <li><strong>عطا</strong> یعنی بخشش و هدیه.</li>
+                    <li><strong>دلربا</strong> یعنی بسیار زیبا و جذاب.</li>
+                    <li><strong>عاشق</strong> یعنی عشق‌باز و مشتاق.</li>
+                    <li><strong>فساد</strong> یعنی تباهی و ناپاکی.</li>
+                    <li><strong>حکمت</strong> یعنی خرد و دانش.</li>
+                    <li><strong>بی‌خدایی</strong> یعنی بی‌ایمانی و کفر.</li>
+                    <li>متضاد <strong>لطف</strong>، <strong>جفا</strong> است.</li>
+                    <li>متضاد <strong>فساد</strong>، <strong>پاکی</strong> است.</li>
+                    <li>متضاد <strong>غم</strong>، <strong>شادی</strong> است.</li>
+                    <li>متضاد <strong>زیبا</strong>، <strong>زشت</strong> است.</li>
+                    <li>هم‌خانواده <strong>لطف</strong>، <strong>لطیف</strong> است.</li>
+                    <li>هم‌خانواده <strong>عنایت</strong>، <strong>نعیم</strong> است.</li>
+                    <li>هم‌خانواده <strong>جفا</strong>، <strong>جاف</strong> است.</li>
+                    <li>هم‌خانواده <strong>دلبری</strong>، <strong>دلبر</strong> است.</li>
+                    <li>هم‌خانواده <strong>عطا</strong>، <strong>عطیه</strong> است.</li>
+                    <li>هم‌خانواده <strong>طپش</strong>، <strong>طپیدن</strong> است.</li>
+                    <li>هم‌خانواده <strong>حکمت</strong>، <strong>حکیم</strong> است.</li>
+                    <li>هم‌خانواده <strong>عاشق</strong>، <strong>عشق</strong> است.</li>
+                    <li>شاعر به ما یادآوری می‌کند که <strong>همه چیز لطف خداست.</strong></li>
+                    <li>شاعر می‌گوید که دلی که به خدا ایمان دارد، <strong>غم ندارد.</strong></li>
+                    <li>شاعر از ما می‌خواهد که <strong>بی‌خدایی را از دل بیرون کنیم.</strong></li>
+                    <li>شعر «لطف حق» یکی از <strong>معروف‌ترین شعرهای شهریار</strong> است.</li>
+                    <li>شهریار شعرهای زیادی در <strong>مدح اهل‌بیت</strong> سروده است.</li>
+                    <li>در این شعر، شاعر بر <strong>زیبایی‌های آفرینش</strong> تأکید دارد.</li>
+                    <li>شاعر معتقد است که <strong>عاشقان خدا، همیشه لطف او را می‌بینند.</strong></li>
+                    <li>هدف درس: آشنایی با <strong>ادبیات عرفانی و مذهبی</strong> و تقویت ایمان و شکرگزاری.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>سراینده شعر «لطف حق» کیست؟</strong> </li>
+                    <li><strong>شاعر چه احساسی نسبت به خداوند دارد؟</strong> </li>
+                    <li><strong>شاعر به دل چه توصیه‌ای می‌کند؟</strong> </li>
+                    <li><strong>چه کسانی در همه جای دنیا لطف خدا را می‌بینند؟</strong> </li>
+                    <li><strong>معنی کلمه «لطف» چیست؟</strong> </li>
+                    <li><strong>معنی کلمه «جفا» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «لطف» را بنویسید.</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «عاشق» را بنویسید.</strong> </li>
+                    <li><strong>شاعر در این شعر به چه موضوعی اشاره کرده است؟</strong> </li>
+                    <li><strong>چرا شاعر دل خود را به لطف خدا خوش کرده است؟</strong> </li>
+                    <li><strong>معنی «دلبری» چیست؟</strong> </li>
+                    <li><strong>چرا شاعر می‌گوید «دل نباید غم داشته باشد»؟</strong> </li>
+                    <li><strong>شعر «لطف حق» در چه سبکی سروده شده است؟</strong> </li>
+                    <li><strong>هدف شاعر از سرودن این شعر چیست؟</strong> </li>
+                    <li><strong>چه پیامی از این شعر می‌گیرید؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۱۳ (لطف حق):</strong></p>
+                <p>• <strong>موضوع:</strong> توکل بر خدا، شکرگزاری و عشق الهی.</p>
+                <p>• <strong>سراینده:</strong> شهریار (سید محمدحسین بهجت تبریزی).</p>
+                <p>• <strong>پیام اصلی:</strong> همه چیز لطف خداوند است. دلی که به خدا ایمان دارد، از غم‌های دنیا نمی‌ترسد و در همه جا لطف خدا را می‌بیند.</p>
+                <p>• <strong>کلمات مهم:</strong> لطف، عنایت، جفا، دلبری، طپش، عطا، دلربا، عاشق، فساد، حکمت.</p>
+                <p>• <strong>متضادهای مهم:</strong> لطف/جفا، فساد/پاکی، غم/شادی.</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> لطف/لطیف، عنایت/نعیم، جفا/جاف، دلبری/دلبر، عطا/عطیه، طپش/طپیدن، حکمت/حکیم، عاشق/عشق.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی دوم | درس ۱۶: پَروازِ قَطره</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin: 15px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71 !important;
+            background: rgba(46, 204, 113, 0.2) !important;
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c !important;
+            background: rgba(231, 76, 60, 0.2) !important;
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .quiz-option.disabled:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .word-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .word-card .word {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .word-card .meaning {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .grammar-box {
+            background: rgba(155, 89, 182, 0.08);
+            border-right: 4px solid #9b59b6;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .spelling-box {
+            background: rgba(52, 152, 219, 0.08);
+            border-right: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            .quiz-option { padding: 10px 15px; font-size: 0.9rem; }
+            .word-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .word-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi2.html" class="back-btn">← بازگشت به فارسی دوم</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>💧 درس ۱۶</h1>
+            <p>پَروازِ قَطره</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی کامل درس ===== -->
+        <div class="section">
+            <h2>💧 معرفی کامل درس</h2>
+            <p>درس شانزدهم فارسی دوم با عنوان <strong>«پَروازِ قَطره»</strong> داستان زیبایی دربارهٔ <strong>چرخهٔ آب</strong> و <strong>تبدیل قطرات آب به بخار و ابر</strong> است. در این درس، خورشید با یک قطرهٔ ناراحت گفت‌وگو می‌کند و به او کمک می‌کند تا دوباره به شکل ابر درآید و به پرواز خود ادامه دهد .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>چرخهٔ آب</strong> (تبخیر، میعان و بارش)
+                <br>• آشنایی با <strong>گفت‌وگوی خورشید و قطرهٔ آب</strong>
+                <br>• یادگیری <strong>پیشوند «نا»</strong> و واژه‌سازی با آن (ناراحت، نامناسب، ناتمام)
+                <br>• آشنایی با <strong>قیدهای «آرام آرام» و «تند تند»</strong>
+                <br>• شناخت <strong>حرف «ح»</strong> و <strong>صدای «اُ» در «و»</strong>
+                <br>• تقویت مهارت <strong>دیکته‌نویسی</strong> با کلمات جدید
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue">
+                <p>خورشید وسطِ آسمان بود و از بالا به دریای آبی نگاه می‌کرد. ناگهان آب دریا موجی زد و قطرات آب به اطراف پراکنده شدند. خورشید قطره‌ای آبی را دید که خیلی ناراحت است. از او پرسید: «چرا این قدر ناراحتی؟»</p>
+                <p>قطره گفت: «دلم می‌خواهد مثل چند روز پیش، به شکل ابر دربیایم.» خورشید گفت: «چه شد که به دریا آمدید؟»</p>
+                <p>او گفت: «ما اول ابر بودیم. یک روز داشتیم با دوستانمان بازی می‌کردیم که ناگهان باد تندی وزید. باد ما را به این طرف و آن طرف بُرد. آنجا هوا خیلی سرد بود؛ باران شدیم و روی دریا باریدیم. خیلی از دوستانم روی کوه و جنگل و صحرا باریدند؛ بعضی از آنها هم، همراه رودها به دریا آمدند.»</p>
+                <p>خورشید گفت: «حالا چرا دلتان می‌خواهد دوباره به شکل ابر دربیایید؟» قطرهٔ آب گفت: «چون دوست داریم در آسمان به این طرف و آن طرف برویم. در آنجا باران بشویم و بر زمین‌هایی که به آب نیاز دارند، بباریم و گل‌ها و گیاهان تشنه را سیراب کنیم.»</p>
+                <p>خورشید لبخندی زد و گفت: «عزیزم، هیچ ناراحت نباش! من می‌توانم دوباره شما را به شکل ابرِ قشنگی دربیاورم.» قطره با خوشحالی فریاد زد: «راست می‌گویی؟» خورشید گفت: «بله!» بعد گرما و نور خود را روی قطره‌های آب پاشید. آنها کمکم گرم شدند، بعد هم آرام‌آرام بخار شدند و بالا رفتند و به شکل یک تکه ابر کوچک و قشنگ درآمدند. ابر کوچولو آنقدر بالا رفت که به خورشید نزدیک شد و صورتِ طلایی و قشنگ خورشید را بوسید.</p>
+            </div>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem;">✏️ درس شانزدهم - پَروازِ قَطره</p>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📝 معنی کلمات مهم درس</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">برای درک بهتر متن، معنی کلمات جدید را بدانیم</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">وسط</div>
+                    <div class="meaning">میان</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">ناگهان</div>
+                    <div class="meaning">یک دفعه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">موج</div>
+                    <div class="meaning">پشت سر هم آمدن آب</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">پراکنده</div>
+                    <div class="meaning">پخش</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">اطراف</div>
+                    <div class="meaning">دور و بر</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">ناراحت</div>
+                    <div class="meaning">غمگین</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">فریاد</div>
+                    <div class="meaning">داد</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">تندی</div>
+                    <div class="meaning">شدید</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">لبخند</div>
+                    <div class="meaning">خندهٔ بدون صدا</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">کمکم</div>
+                    <div class="meaning">آرام آرام، به تدریج</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سیراب</div>
+                    <div class="meaning">پرآب، بی‌نیاز از آب</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">طلایی</div>
+                    <div class="meaning">رنگ طلا، زرد درخشان</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نیاز</div>
+                    <div class="meaning">احتیاج</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">همراه</div>
+                    <div class="meaning">دنبال</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">مثل</div>
+                    <div class="meaning">مانند، شبیه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">دوباره</div>
+                    <div class="meaning">بار دیگر</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">تکه</div>
+                    <div class="meaning">قطعه</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «وسط» یعنی «میان» و «ناگهان» یعنی «یک دفعه». «سیراب» یعنی «پرآب و بی‌نیاز از آب» .
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: کلمات هم‌معنی (مترادف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات هم‌معنی (مترادف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی یکسان یا نزدیک به هم دارند [citation:2][citation:3]</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">وسط</div>
+                    <div class="meaning">میان</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">ناگهان</div>
+                    <div class="meaning">یک دفعه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">پراکنده</div>
+                    <div class="meaning">پخش</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">اطراف</div>
+                    <div class="meaning">دور و بر</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">ناراحت</div>
+                    <div class="meaning">غمگین</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">فریاد</div>
+                    <div class="meaning">داد</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">این قدر</div>
+                    <div class="meaning">این اندازه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">مثل</div>
+                    <div class="meaning">مانند</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">دوباره</div>
+                    <div class="meaning">بار دیگر</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">حالا</div>
+                    <div class="meaning">اکنون</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نیاز</div>
+                    <div class="meaning">احتیاج</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سیراب</div>
+                    <div class="meaning">پرآب</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">کمکم</div>
+                    <div class="meaning">آرام آرام</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">تندی</div>
+                    <div class="meaning">شدید</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">همراه</div>
+                    <div class="meaning">دنبال</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «پراکنده» یعنی «پخش» و «ناراحت» یعنی «غمگین». «سیراب» یعنی «پرآب» و مخالف آن «تشنه» است .
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: کلمات متضاد (مخالف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات متضاد (مخالف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی مخالف یکدیگر دارند [citation:3]</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">ناراحت</div>
+                    <div class="meaning">≠ خوشحال</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آسمان</div>
+                    <div class="meaning">≠ زمین</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">جمع شدند</div>
+                    <div class="meaning">≠ پراکنده شدند</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">تند تند</div>
+                    <div class="meaning">≠ آرام آرام</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">این طرف</div>
+                    <div class="meaning">≠ آن طرف</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سیراب</div>
+                    <div class="meaning">≠ تشنه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سرما</div>
+                    <div class="meaning">≠ گرما</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">دور</div>
+                    <div class="meaning">≠ نزدیک</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">دروغ‌گویی</div>
+                    <div class="meaning">≠ راست‌گویی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">بالا</div>
+                    <div class="meaning">≠ پایین</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «ناراحت» یعنی «غمگین» و مخالف آن «خوشحال» است. «سیراب» یعنی «پرآب» و مخالف آن «تشنه» است .
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: کلمات هم‌خانواده ===== -->
+        <div class="section">
+            <h2>🔗 کلمات هم‌خانواده</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که از یک ریشه هستند و به هم مرتبط می‌باشند</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">خورشید</div>
+                    <div class="meaning">خورشیدی، خورشیدگون</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آب</div>
+                    <div class="meaning">آبی، آب‌دار، آبدار</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">ابر</div>
+                    <div class="meaning">ابری، ابری شدن</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">باران</div>
+                    <div class="meaning">بارانی، باریدن</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سیراب</div>
+                    <div class="meaning">سیرابی، سیراب کردن</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «آب» و «آبی» هم‌خانواده هستند. «باران» و «باریدن» نیز از یک ریشه می‌باشند.
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: دستور زبان - پیشوند «نا» ===== -->
+        <div class="section">
+            <h2>📝 دستور زبان - پیشوند «نا»</h2>
+
+            <div class="grammar-box">
+                <h3 style="color:#9b59b6; font-size:1.1rem; margin-bottom:10px;">🔹 پیشوند «نا» (نفی و نارضایتی)</h3>
+                <p><strong>پیشوند «نا»</strong> به اول برخی کلمات اضافه می‌شود و معنی <strong>«نفی، نارضایتی یا نبودن»</strong> را به کلمه می‌دهد [citation:2]:</p>
+                <br>
+                <p>• <strong>نا + راحت</strong> = ناراحت (کسی که راحت نیست) </p>
+                <p>• <strong>نا + مناسب</strong> = نامناسب (چیزی که مناسب نیست)</p>
+                <p>• <strong>نا + تمام</strong> = ناتمام (چیزی که تمام نشده است)</p>
+                <p>• <strong>نا + آشنا</strong> = ناآشنا (کسی که آشنا نیست)</p>
+                <p>• <strong>نا + مرتب</strong> = نامرتب (کسی که مرتب نیست)</p>
+                <p>• <strong>نا + درست</strong> = نادرست (چیزی که درست نیست)</p>
+                <p>• <strong>نا + بینا</strong> = نابینا (کسی که نمی‌بیند)</p>
+                <p>• <strong>نا + شنوا</strong> = ناشنوا (کسی که نمی‌شنود)</p>
+                <p>• <strong>نا + راضی</strong> = ناراضی (کسی که راضی نیست)</p>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> با اضافه کردن پیشوند «نا» به اول کلمات، کلمه‌های جدید با معنی مخالف ساخته می‌شود. مثلاً «ناراحت» یعنی «کسی که راحت نیست» .
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: دستور زبان - قیدهای «آرام آرام» و «تند تند» ===== -->
+        <div class="section">
+            <h2>📝 دستور زبان - قیدهای «آرام آرام» و «تند تند»</h2>
+
+            <div class="grammar-box">
+                <h3 style="color:#9b59b6; font-size:1.1rem; margin-bottom:10px;">🔹 قیدهای تکرار (آرام آرام، تند تند)</h3>
+                <p><strong>قیدهای تکرار</strong> مانند «آرام آرام» و «تند تند» به نحوه انجام کار اشاره می‌کنند و از تکرار یک کلمه ساخته می‌شوند [citation:2]:</p>
+                <br>
+                <p>• <strong>آرام آرام</strong> = به تدریج، کم کم</p>
+                <p>• <strong>تند تند</strong> = سریع، با سرعت</p>
+                <p>• <strong>کم کم</strong> = به تدریج</p>
+                <p>• <strong>دوان دوان</strong> = با دویدن</p>
+                <p>• <strong>بلند بلند</strong> = با صدای بلند</p>
+                <p>• <strong>آهسته آهسته</strong> = با سرعت کم</p>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «آرام آرام بخار شدند» یعنی «کم کم و به تدریج بخار شدند» . «تند تند» یعنی «با سرعت» .
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: کلمات املایی مهم ===== -->
+        <div class="section">
+            <h2>📝 کلمات املایی مهم</h2>
+            <div class="spelling-box">
+                <h3 style="color:#3498db; font-size:1.1rem; margin-bottom:10px;">🔹 کلمات پرکاربرد و املایی درس</h3>
+                <p>این کلمات را با دقت بخوانید و بنویسید :</p>
+                <br>
+                <p>• <strong>خورشید</strong> (با «خ» و «ر» و «ش» و «ی» و «د»)</p>
+                <p>• <strong>ناگهان</strong> (با «ن» و «ا» و «گ» و «ه» و «ا» و «ن»)</p>
+                <p>• <strong>ناراحت</strong> (با «ن» و «ا» و «ر» و «ا» و «ح» و «ت»)</p>
+                <p>• <strong>پراکنده</strong> (با «پ» و «ر» و «ا» و «ک» و «ن» و «د» و «ه»)</p>
+                <p>• <strong>اطراف</strong> (با «ا» و «ط» و «ر» و «ا» و «ف»)</p>
+                <p>• <strong>سیراب</strong> (با «س» و «ی» و «ر» و «ا» و «ب»)</p>
+                <p>• <strong>طلایی</strong> (با «ط» و «ل» و «ا» و «ی»)</p>
+                <p>• <strong>دوباره</strong> (با «د» و «و» و «ب» و «ا» و «ر» و «ه»)</p>
+                <p>• <strong>لبخند</strong> (با «ل» و «ب» و «خ» و «ن» و «د»)</p>
+                <p>• <strong>فریاد</strong> (با «ف» و «ر» و «ی» و «ا» و «د»)</p>
+                <p>• <strong>نامناسب</strong> (با «ن» و «ا» و «م» و «ن» و «ا» و «س» و «ب»)</p>
+                <p>• <strong>ناتمام</strong> (با «ن» و «ا» و «ت» و «م» و «ا» و «م»)</p>
+                <p>• <strong>ناشنوا</strong> (با «ن» و «ا» و «ش» و «ن» و «و» و «ا»)</p>
+                <p>• <strong>نامرتب</strong> (با «ن» و «ا» و «م» و «ر» و «ت» و «ب»)</p>
+            </div>
+            <div class="highlight-blue">
+                <strong>💡 نکته املایی:</strong> کلماتی مانند «اطراف» با «ط» و «ف» نوشته می‌شود. «سیراب» با «س» و «ر» و «ب» نوشته می‌شود. «طلایی» با «ط» و «ل» نوشته می‌شود.
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: نکات علمی درباره چرخهٔ آب ===== -->
+        <div class="section">
+            <h2>💡 نکات علمی درباره چرخهٔ آب</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 مراحل چرخهٔ آب در این درس:</strong></p>
+                <p>• <strong>مرحله ۱ (تبخیر):</strong> قطره‌های آب با گرمای خورشید، <strong>بخار</strong> می‌شوند و به سمت آسمان بالا می‌روند [citation:2] .</p>
+                <p>• <strong>مرحله ۲ (میعان):</strong> بخار آب در هوای سرد تبدیل به <strong>ابر</strong> می‌شود .</p>
+                <p>• <strong>مرحله ۳ (بارش):</strong> ابرها به شکل <strong>باران</strong> بر روی زمین‌ها، کوه‌ها، جنگل‌ها و دریاها می‌بارند .</p>
+                <p>• <strong>مرحله ۴ (جمع‌آوری):</strong> آب باران روی زمین جمع می‌شود و به رودخانه‌ها و دریاها می‌رود .</p>
+            </div>
+            <div class="highlight-blue">
+                <strong>💡 نکته مهم:</strong> خورشید منبع اصلی گرما و انرژی برای چرخهٔ آب است. بدون خورشید، چرخهٔ آب اتفاق نمی‌افتد .
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: جمله‌سازی با کلمات جدید ===== -->
+        <div class="section">
+            <h2>📝 جمله‌سازی با کلمات جدید</h2>
+
+            <div class="example-box">
+                <div class="label">📌 با کلمات جدید جمله بساز:</div>
+                <p>• <strong>خورشید</strong> در وسط آسمان می‌درخشید.</p>
+                <p>• <strong>ناگهان</strong> باد شدیدی وزید.</p>
+                <p>• قطرهٔ آب از اینکه به دریا افتاده بود، <strong>ناراحت</strong> بود.</p>
+                <p>• آب دریا <strong>موج</strong> زد و قطرات <strong>پراکنده</strong> شدند.</p>
+                <p>• قطرات آب به <strong>اطراف</strong> پخش شدند.</p>
+                <p>• خورشید با <strong>لبخند</strong> به قطره نگاه کرد.</p>
+                <p>• او با <strong>فریاد</strong> از خوشحالی گفت: «راست می‌گویی؟»</p>
+                <p>• قطرات آب <strong>آرام آرام</strong> بخار شدند و بالا رفتند.</p>
+                <p>• قطرات آب گیاهان تشنه را <strong>سیراب</strong> کردند.</p>
+                <p>• ابر کوچولو صورت <strong>طلایی</strong> خورشید را بوسید.</p>
+                <p>• این کار <strong>نامناسب</strong> بود.</p>
+                <p>• <strong>ناشنوا</strong> یعنی کسی که نمی‌شنود.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 12: سوالات تشریحی ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۱:</strong> خورشید چه چیزی را دید و قطره چه حسی داشت؟ [citation:2]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ جواب: خورشید قطره‌ای را دید که خیلی ناراحت است. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۲:</strong> قطره‌ها دوست داشتند به شکل ابر دربیایند؟ چرا؟ [citation:2]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ جواب: بله، چون دوست داشتند در آسمان به این طرف و آن طرف بروند و باران شوند و بر زمین‌هایی که به آب نیاز دارند ببارند و گل‌ها و گیاهان تشنه را سیراب کنند. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۳:</strong> پایان داستان چه شد؟ [citation:2]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ جواب: خورشید گرما و نور خود را روی قطره‌های آب پاشید؛ آنها کمکم گرم شدند، بعد هم آرام‌آرام بخار شدند و بالا رفتند و به شکل یک تکه ابر کوچک و قشنگ درآمدند. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۴:</strong> پیشوند «نا» یعنی چه؟ چند مثال بزن. [citation:2]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">✅ جواب: پیشوند «نا» به معنی «نفی و نبودن» است. مثل: ناراحت، نامناسب، ناتمام، ناآشنا، نامرتب، نادرست، نابینا، ناشنوا. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۵:</strong> «آرام آرام» و «تند تند» چه نوع قیدهایی هستند؟ </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">✅ جواب: «آرام آرام» و «تند تند» قیدهای تکرار هستند که به نحوه انجام کار اشاره می‌کنند. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۶:</strong> خورشید چه فایده‌هایی دارد؟ [citation:2]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">✅ جواب: خورشید همه جا را روشن و گرم می‌کند و باعث تشکیل ابرها و بارش باران می‌شود. هیچ موجود زنده‌ای نمی‌تواند بدون وجود خورشید زنده بماند. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۷:</strong> نام «پَروازِ قَطره» برای این درس مناسب است؟ چرا؟ [citation:2]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">✅ جواب: بله، چون سرانجام قطره‌های آب با نور و گرمای خورشید بخار شدند و بالا رفتند و به شکل یک تکه ابر درآمدند و توانستند دوباره پرواز کنند. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۸:</strong> چرا باید در مصرف آب صرفه‌جویی کنیم؟ [citation:2]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">✅ جواب: چون آب آشامیدنی خیلی کم است و بدون آب هیچ موجودی نمی‌تواند زندگی کند و همچنین اسراف کردن کار شایسته‌ای نیست و خداوند اسراف‌کاران را دوست ندارد. </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 13: سوالات تستی ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">گزینه درست رو انتخاب کن! ✅ سبز = درست | ❌ قرمز = اشتباه</p>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۱:</strong> هم‌معنی کلمه «وسط» چیست؟ </p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> دور</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> میان </div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> نزدیک</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> بالا</div>
+                </div>
+                <div id="q1-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۲:</strong> متضاد کلمه «ناراحت» چیست؟ </p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> غمگین</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> ناراحت</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> خوشحال </div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> بی‌حال</div>
+                </div>
+                <div id="q2-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۳:</strong> کدام یک از موارد زیر با پیشوند «نا» ساخته شده است؟ </p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> خورشید</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> باران</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> دریا</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> ناراحت </div>
+                </div>
+                <div id="q3-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۴:</strong> متضاد کلمه «سیراب» چیست؟ </p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> تشنه </div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> پرآب</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> آبدار</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> سیر</div>
+                </div>
+                <div id="q4-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۵:</strong> در جملهٔ «آنها کم‌کم بخار شدند»، «کم‌کم» یعنی چه؟ </p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> تند</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> آرام آرام </div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> سریع</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> ناگهان</div>
+                </div>
+                <div id="q5-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 14: داستان کوتاه (حکایت شیر و موش) ===== -->
+        <div class="section">
+            <h2>📖 داستان کوتاه - حکایت شیر و موش</h2>
+            <div class="highlight-gold">
+                <p><strong>«شیر و موش»</strong></p>
+                <p>در این درس، حکایت شیر و موش نیز آمده است. روزی شیری در دام شکارچی‌ها گرفتار شد. موش کوچکی آمد و با دندان‌هایش تور را جوید و شیر را نجات داد .</p>
+                <p><strong>سوال:</strong> به نظر شما چرا شیر در دام شکارچی‌ها افتاد؟ [citation:2]</p>
+                <p><strong>پاسخ:</strong> چون شیر مغرور بود و هیچ‌وقت به این موضوع فکر نمی‌کرد که شاید روزی سلطان جنگل هم گرفتار شود .</p>
+                <p style="margin-top:10px;"><strong>نتیجه:</strong> هیچ‌کس نباید مغرور باشد و فکر کند که هیچ‌وقت به کمک دیگران نیاز ندارد. بزرگ‌ها هم گاهی به کمک کوچک‌ها نیاز دارند .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 15: نکات مهم ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ <strong>پیشوند «نا»</strong> به معنی «نفی و نبودن» است. (ناراحت، نامناسب، ناتمام) [citation:2]</li>
+                <li>✅ <strong>قیدهای تکرار:</strong> آرام آرام، تند تند، کم کم، دوان دوان .</li>
+                <li>✅ <strong>چرخهٔ آب:</strong> تبخیر → میعان → بارش → جمع‌آوری .</li>
+                <li>✅ <strong>هم‌معنی‌های مهم:</strong> وسط=میان، ناراحت=غمگین، پراکنده=پخش، سیراب=پرآب .</li>
+                <li>✅ <strong>متضادهای مهم:</strong> ناراحت ≠ خوشحال، سیراب ≠ تشنه، جمع شدند ≠ پراکنده شدند .</li>
+                <li>✅ <strong>حروف «ح»:</strong> ناراحت، صحرا، حالا، خوشحال .</li>
+                <li>✅ <strong>صدای «اُ» در «و»:</strong> خورشید، موج، دوباره، خوشحالی .</li>
+                <li>✅ <strong>نکته اخلاقی:</strong> نباید مغرور باشیم و همیشه به کمک دیگران نیاز داریم .</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 16: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱۶ (پَروازِ قَطره):</strong></p>
+                <p>• <strong>موضوع:</strong> چرخهٔ آب و گفت‌وگوی خورشید با قطره </p>
+                <p>• <strong>هم‌معنی‌ها:</strong> وسط=میان، ناراحت=غمگین، سیراب=پرآب </p>
+                <p>• <strong>متضادها:</strong> ناراحت ≠ خوشحال، سیراب ≠ تشنه </p>
+                <p>• <strong>پیشوند «نا»:</strong> ناراحت، نامناسب، ناتمام </p>
+                <p>• <strong>قیدهای تکرار:</strong> آرام آرام، تند تند </p>
+                <p>• <strong>چرخهٔ آب:</strong> تبخیر → میعان → بارش → جمع‌آوری </p>
+                <p>• <strong>حکایت:</strong> شیر و موش (نتیجه: نباید مغرور باشیم) </p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۱۰ نکته طلایی برای شب امتحان:</p>
+                <p><strong>۱.</strong> خورشید قطرهٔ ناراحت را دید.</p>
+                <p><strong>۲.</strong> قطره دوست داشت ابر شود و ببارد.</p>
+                <p><strong>۳.</strong> خورشید می‌توانست قطره را به شکل ابر درآورد.</p>
+                <p><strong>۴.</strong> قطرات کم‌کم گرم شدند و بخار شدند.</p>
+                <p><strong>۵.</strong> ناراحت = غمگین (هم‌معنی).</p>
+                <p><strong>۶.</strong> ناراحت ≠ خوشحال (متضاد).</p>
+                <p><strong>۷.</strong> سیراب = پرآب (هم‌معنی).</p>
+                <p><strong>۸.</strong> سیراب ≠ تشنه (متضاد).</p>
+                <p><strong>۹.</strong> پیشوند «نا» = نفی و نبودن.</p>
+                <p><strong>۱۰.</strong> نباید مغرور باشیم.</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(0,200,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(0,200,0,0.2);">
+                <p style="color:#2ecc71;">📌 ۸ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> خورشید چه چیزی را دید و قطره چه حسی داشت؟ </p>
+                <p><strong>۲.</strong> قطره‌ها دوست داشتند به شکل ابر دربیایند؟ چرا؟ </p>
+                <p><strong>۳.</strong> پایان داستان چه شد؟ </p>
+                <p><strong>۴.</strong> پیشوند «نا» یعنی چه؟ چند مثال بزن. </p>
+                <p><strong>۵.</strong> «آرام آرام» و «تند تند» چه نوع قیدهایی هستند؟ </p>
+                <p><strong>۶.</strong> خورشید چه فایده‌هایی دارد؟ </p>
+                <p><strong>۷.</strong> نام «پَروازِ قَطره» برای این درس مناسب است؟ چرا؟ </p>
+                <p><strong>۸.</strong> چرا باید در مصرف آب صرفه‌جویی کنیم؟ </p>
+            </div>
+        </div>
+
+        <!-- ===== فایل محافظت از کپی ===== -->
+        <script src="js/protect.js"></script>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        function checkOption(element) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = container.parentElement.querySelector('.quiz-result');
+
+            if (container.classList.contains('answered')) return;
+
+            container.classList.add('answered');
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            const selectedValue = parseInt(element.dataset.value);
+
+            options.forEach(opt => {
+                const value = parseInt(opt.dataset.value);
+                if (value === correct) {
+                    opt.classList.add('correct');
+                } else if (opt === element && value !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            resultDiv.classList.add('show');
+            if (selectedValue === correct) {
+                resultDiv.className = 'quiz-result show pass';
+                resultDiv.textContent = '✅ آفرین! پاسخ درست است! 🎉';
+            } else {
+                resultDiv.className = 'quiz-result show fail';
+                resultDiv.textContent = '❌ پاسخ اشتباه! گزینه درست: ' + String.fromCharCode(64 + correct);
+            }
+        }
+
+        function resetAllQuizzes() {
+            document.querySelectorAll('.quiz-options').forEach(container => {
+                container.classList.remove('answered');
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                });
+            });
+            document.querySelectorAll('.quiz-result').forEach(el => {
+                el.className = 'quiz-result';
+                el.textContent = '';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    checkOption(this);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

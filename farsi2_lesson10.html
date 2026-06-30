@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی دوم | درس ۱۰: هنرمند</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin: 15px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71 !important;
+            background: rgba(46, 204, 113, 0.2) !important;
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c !important;
+            background: rgba(231, 76, 60, 0.2) !important;
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .quiz-option.disabled:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .word-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .word-card .word {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .word-card .meaning {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .grammar-box {
+            background: rgba(155, 89, 182, 0.08);
+            border-right: 4px solid #9b59b6;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .spelling-box {
+            background: rgba(52, 152, 219, 0.08);
+            border-right: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .art-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .art-card {
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .art-card .icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .art-card .name {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .art-card .desc {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            .quiz-option { padding: 10px 15px; font-size: 0.9rem; }
+            .word-grid { grid-template-columns: 1fr 1fr; }
+            .art-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .word-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi2.html" class="back-btn">← بازگشت به فارسی دوم</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>🎨 درس ۱۰</h1>
+            <p>هنرمند</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی کامل درس ===== -->
+        <div class="section">
+            <h2>🎨 معرفی کامل درس</h2>
+            <p>درس دهم فارسی دوم با عنوان <strong>«هنرمند»</strong> دربارهٔ <strong>هنر و هنرمندان</strong> است. در این درس، دانش‌آموزان با <strong>نقاشی، سفالگری، قالی‌بافی، عکاسی و نجّاری</strong> آشنا می‌شوند و یاد می‌گیرند که هنرمند کسی است که کاری را با دقت و فکر انجام می‌دهد.[citation:2]</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>هنر و هنرمندان</strong> و اهمیت آن
+                <br>• شناخت مشاغل هنری مانند <strong>نقّاشی، سفالگری، قالی‌بافی و عکاسی</strong> [citation:2]
+                <br>• یادگیری <strong>کلمات هم‌معنی</strong> و <strong>متضاد</strong>
+                <br>• تقویت مهارت <strong>دیکته‌نویسی</strong> با کلمات جدید
+                <br>• آشنایی با <strong>صفت‌های تفضیلی</strong> و <strong>واژه‌سازی</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue">
+                <p>دیشب، پدرم مشغول نقّاشی کردن بود. با دقّت و حوصله نقّاشی می‌کشید. من از او پرسیدم: «پدر! هنرمند یعنی چه؟» پدرم گفت: «به کسی که کاری را با دقّت و فکر انجام دهد، هنرمند می‌گویند.»</p>
+                <p>پدرم ادامه داد: «سفالگر کسی است که با گِل چیزهای زیبا می‌سازد. قالیباف با نخ و پشم قالی‌های قشنگ می‌بافد. عکّاس با دوربین عکس‌های زیبا می‌گیرد. نجّار با چوب وسایل مورد نیاز ما را می‌سازد.»</p>
+                <p>من فهمیدم که هر کسی که کاری را با دقّت و هنر انجام دهد، یک هنرمند است. از آن شب به بعد، تصمیم گرفتم با دقّت و حوصله درس بخوانم تا یک هنرمند واقعی شوم.</p>
+            </div>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem;">✏️ درس دهم - هنرمند</p>
+        </div>
+
+        <!-- ===== بخش 3: کلمات هم‌معنی (مترادف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات هم‌معنی (مترادف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی یکسان یا نزدیک به هم دارند [citation:2]</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">هنرمند</div>
+                    <div class="meaning">کسی که کاری را با دقّت و فکر انجام دهد</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">دیشب</div>
+                    <div class="meaning">شب گذشته</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سرگرم</div>
+                    <div class="meaning">مشغول</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نقّاشی کردن</div>
+                    <div class="meaning">نقّاشی کشیدن</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">خوشحالی</div>
+                    <div class="meaning">شادی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سعی</div>
+                    <div class="meaning">کوشش، تلاش</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سفالگر</div>
+                    <div class="meaning">کسی که با گِل چیزهای زیبا می‌سازد [citation:2]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">زیبا</div>
+                    <div class="meaning">قشنگ</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">قالیباف</div>
+                    <div class="meaning">کسی که قالی یا فرش می‌بافد [citation:2]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">عکّاس</div>
+                    <div class="meaning">کسی که با دوربین عکس می‌گیرد [citation:2]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">صبر و حوصله</div>
+                    <div class="meaning">تحمّل</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">موفّق</div>
+                    <div class="meaning">پیروز [citation:2]</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «هنرمند» یعنی «کسی که کاری را با دقّت و فکر انجام دهد» و «سفالگر» یعنی «کسی که با گِل چیزهای زیبا می‌سازد».[citation:2]
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: کلمات متضاد (مخالف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات متضاد (مخالف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی مخالف یکدیگر دارند</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">زیبا</div>
+                    <div class="meaning">≠ زشت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">دقّت</div>
+                    <div class="meaning">≠ بی‌دقّتی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">صبر و حوصله</div>
+                    <div class="meaning">≠ بی‌حوصلگی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">موفّق</div>
+                    <div class="meaning">≠ ناموفّق</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">هنرمند</div>
+                    <div class="meaning">≠ بی‌هنر</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">شب</div>
+                    <div class="meaning">≠ روز</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «زیبا» یعنی «قشنگ» و مخالف آن «زشت» است. «موفّق» یعنی «پیروز» و مخالف آن «ناموفّق» است.[citation:2]
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: کلمات هم‌خانواده ===== -->
+        <div class="section">
+            <h2>🔗 کلمات هم‌خانواده</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که از یک ریشه هستند و به هم مرتبط می‌باشند</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">هنر</div>
+                    <div class="meaning">هنرمند، هنری، هنرستان</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نقّاش</div>
+                    <div class="meaning">نقّاشی، نقّاشی کردن</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سفال</div>
+                    <div class="meaning">سفالگر، سفالگری</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">قالی</div>
+                    <div class="meaning">قالیباف، قالی‌بافی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">عکس</div>
+                    <div class="meaning">عکّاس، عکاسی</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «هنر» و «هنرمند» و «هنری» همه از یک ریشه هستند و به هم مرتبط می‌باشند.
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: مشاغل هنری ===== -->
+        <div class="section">
+            <h2>🎨 مشاغل هنری در درس</h2>
+
+            <div class="art-grid">
+                <div class="art-card">
+                    <span class="icon">🎨</span>
+                    <span class="name">نقّاش</span>
+                    <span class="desc">کسی که نقّاشی می‌کشد و رنگ‌ها را با هم ترکیب می‌کند.</span>
+                </div>
+                <div class="art-card">
+                    <span class="icon">🏺</span>
+                    <span class="name">سفالگر</span>
+                    <span class="desc">کسی که با گِل چیزهای زیبا می‌سازد.[citation:2]</span>
+                </div>
+                <div class="art-card">
+                    <span class="icon">🧵</span>
+                    <span class="name">قالیباف</span>
+                    <span class="desc">کسی که با نخ و پشم قالی می‌بافد.[citation:2]</span>
+                </div>
+                <div class="art-card">
+                    <span class="icon">📷</span>
+                    <span class="name">عکّاس</span>
+                    <span class="desc">کسی که با دوربین عکس می‌گیرد.[citation:2]</span>
+                </div>
+                <div class="art-card" style="grid-column: 1 / -1; max-width: 50%; justify-self: center;">
+                    <span class="icon">🪚</span>
+                    <span class="name">نجّار</span>
+                    <span class="desc">کسی که با چوب وسایل مورد نیاز ما را می‌سازد.</span>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> هر کسی که کاری را با دقّت و هنر انجام دهد، یک هنرمند است.[citation:2]
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: دستور زبان - صفت‌های تفضیلی ===== -->
+        <div class="section">
+            <h2>📝 دستور زبان - صفت‌های تفضیلی</h2>
+
+            <div class="grammar-box">
+                <h3 style="color:#9b59b6; font-size:1.1rem; margin-bottom:10px;">🔹 صفت تفضیلی (برتر)</h3>
+                <p><strong>صفت تفضیلی</strong> یا <strong>صفت برتر</strong>، صفتی است که برای مقایسه دو چیز استفاده می‌شود و نشان می‌دهد که یک چیز از دیگری <strong>بهتر، بزرگ‌تر، زیباتر</strong> است:</p>
+                <br>
+                <p>• <strong>زیبا</strong> → <strong>زیباتر</strong> (چیزی که از دیگری زیباتر است)</p>
+                <p>• <strong>دقیق</strong> → <strong>دقیق‌تر</strong> (چیزی که از دیگری دقیق‌تر است)</p>
+                <p>• <strong>هنرمند</strong> → <strong>هنرمندتر</strong> (کسی که از دیگری هنرمندتر است)</p>
+                <p>• <strong>موفّق</strong> → <strong>موفّق‌تر</strong> (کسی که از دیگری موفّق‌تر است)</p>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> در این درس، کلمه <strong>«موفّق»</strong> به معنای «پیروز» است و صفت تفضیلی آن «موفّق‌تر» می‌باشد.[citation:2]
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: کلمات املایی مهم ===== -->
+        <div class="section">
+            <h2>📝 کلمات املایی مهم</h2>
+            <div class="spelling-box">
+                <h3 style="color:#3498db; font-size:1.1rem; margin-bottom:10px;">🔹 کلمات پرکاربرد و املایی درس</h3>
+                <p>این کلمات را با دقت بخوانید و بنویسید:</p>
+                <br>
+                <p>• <strong>هنرمند</strong> (با «ه» و «ن» و «ر» و «م» و «ن» و «د»)</p>
+                <p>• <strong>دیشب</strong> (با «د» و «ی» و «ش» و «ب»)</p>
+                <p>• <strong>سرگرم</strong> (با «س» و «ر» و «گ» و «ر» و «م»)</p>
+                <p>• <strong>نقّاشی</strong> (با «ن» و «ق» و «ا» و «ش» و «ی»)</p>
+                <p>• <strong>سفالگر</strong> (با «س» و «ف» و «ا» و «ل» و «گ» و «ر»)</p>
+                <p>• <strong>قالیباف</strong> (با «ق» و «ا» و «ل» و «ی» و «ب» و «ا» و «ف»)</p>
+                <p>• <strong>عکّاس</strong> (با «ع» و «ک» و «ا» و «س»)</p>
+                <p>• <strong>دقّت</strong> (با «د» و «ق» و «ت»)</p>
+                <p>• <strong>حوصله</strong> (با «ح» و «و» و «ص» و «ل» و «ه»)</p>
+                <p>• <strong>موفّق</strong> (با «م» و «و» و «ف» و «ق»)</p>
+                <p>• <strong>نجّار</strong> (با «ن» و «ج» و «ا» و «ر»)</p>
+            </div>
+            <div class="highlight-blue">
+                <strong>💡 نکته املایی:</strong> کلماتی مانند «نقّاشی» با «ق» و «ش» نوشته می‌شود. «قالیباف» با «ق» و «ب» نوشته می‌شود. «عکّاس» با «ع» و «ک» و «س» نوشته می‌شود.[citation:2]
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: جمله‌سازی با کلمات جدید ===== -->
+        <div class="section">
+            <h2>📝 جمله‌سازی با کلمات جدید</h2>
+
+            <div class="example-box">
+                <div class="label">📌 با کلمات جدید جمله بساز:</div>
+                <p>• پدرم یک <strong>هنرمند</strong> واقعی است.</p>
+                <p>• او <strong>دیشب</strong> مشغول نقّاشی کردن بود.</p>
+                <p>• <strong>سفالگر</strong> با گِل ظروف زیبا می‌سازد.</p>
+                <p>• <strong>قالیباف</strong> قالی‌های قشنگ می‌بافد.</p>
+                <p>• <strong>عکّاس</strong> عکس‌های زیبایی می‌گیرد.</p>
+                <p>• برای موفقیت باید <strong>دقّت</strong> و <strong>حوصله</strong> داشت.</p>
+                <p>• <strong>نجّار</strong> با چوب میز و صندلی می‌سازد.</p>
+                <p>• او در کار خود بسیار <strong>موفّق</strong> است.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: سوالات تشریحی ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۱:</strong> به چه کسی «هنرمند» می‌گویند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ جواب: به کسی که کاری را با دقّت و فکر انجام دهد، هنرمند می‌گویند.[citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۲:</strong> سفالگر چه کاری انجام می‌دهد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ جواب: سفالگر کسی است که با گِل چیزهای زیبا می‌سازد.[citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۳:</strong> قالیباف و عکّاس چه کارهایی انجام می‌دهند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ جواب: قالیباف با نخ و پشم قالی می‌بافد و عکّاس با دوربین عکس می‌گیرد.[citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۴:</strong> «هم‌معنی» یعنی چه؟ چند مثال از درس بزن.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">✅ جواب: هم‌معنی یعنی کلماتی که معنی یکسان دارند. مثل: هنرمند=کسی که کاری را با دقّت انجام دهد، سفالگر=کسی که با گِل چیزهای زیبا می‌سازد.[citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۵:</strong> متضاد کلمه «زیبا» چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">✅ جواب: متضاد «زیبا»، «زشت» است.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۶:</strong> نجّار چه کاری انجام می‌دهد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">✅ جواب: نجّار با چوب وسایل مورد نیاز ما را می‌سازد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۷:</strong> «موفّق» یعنی چه؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">✅ جواب: «موفّق» یعنی «پیروز».[citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۸:</strong> پدر سارا چه توصیه‌ای به او کرد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">✅ جواب: پدر سارا به او گفت که هر کسی کاری را با دقّت و هنر انجام دهد، یک هنرمند است.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: سوالات تستی ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">گزینه درست رو انتخاب کن! ✅ سبز = درست | ❌ قرمز = اشتباه</p>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۱:</strong> هم‌معنی کلمه «سفالگر» چیست؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> نقّاش</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> کسی که با گِل چیزهای زیبا می‌سازد</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> عکّاس</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> قالیباف</div>
+                </div>
+                <div id="q1-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۲:</strong> متضاد کلمه «موفّق» چیست؟</p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> پیروز</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> موفّق</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> ناموفّق</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> هنرمند</div>
+                </div>
+                <div id="q2-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۳:</strong> کدام یک از موارد زیر مشاغل هنری نیست؟</p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> نقّاش</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> سفالگر</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> قالیباف</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> کشاورز</div>
+                </div>
+                <div id="q3-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۴:</strong> «عکّاس» با چه وسیله‌ای کار می‌کند؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> قلم‌مو</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> دوربین</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> چوب</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> نخ و پشم</div>
+                </div>
+                <div id="q4-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۵:</strong> یک هنرمند واقعی چه ویژگی‌هایی دارد؟</p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> فقط نقّاشی می‌کشد</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> فقط عکس می‌گیرد</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> کاری را با دقّت و هنر انجام می‌دهد</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> فقط قالی می‌بافد</div>
+                </div>
+                <div id="q5-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 12: داستان کوتاه ===== -->
+        <div class="section">
+            <h2>📖 داستان کوتاه</h2>
+            <div class="highlight-gold">
+                <p><strong>«هنرمند واقعی»</strong></p>
+                <p>دیشب، پدر سارا مشغول نقّاشی کردن بود. با دقّت و حوصله نقّاشی می‌کشید. سارا از او پرسید: «پدر! هنرمند یعنی چه؟» پدرش گفت: «به کسی که کاری را با دقّت و فکر انجام دهد، هنرمند می‌گویند.»</p>
+                <p>پدرش ادامه داد: «سفالگر کسی است که با گِل چیزهای زیبا می‌سازد. قالیباف با نخ و پشم قالی‌های قشنگ می‌بافد. عکّاس با دوربین عکس‌های زیبا می‌گیرد. نجّار با چوب وسایل مورد نیاز ما را می‌سازد.»</p>
+                <p>سارا فهمید که هر کسی که کاری را با دقّت و هنر انجام دهد، یک هنرمند است. از آن شب به بعد، تصمیم گرفت با دقّت و حوصله درس بخواند تا یک هنرمند واقعی شود.</p>
+                <p style="margin-top:10px;"><strong>نتیجه:</strong> هر کسی با تلاش و دقّت می‌تواند در کار خود یک هنرمند باشد.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 13: نکات مهم ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ <strong>هنرمند</strong> یعنی کسی که کاری را با دقّت و فکر انجام دهد.[citation:2]</li>
+                <li>✅ <strong>سفالگر</strong> با گِل، <strong>قالیباف</strong> با نخ و پشم، <strong>عکّاس</strong> با دوربین و <strong>نجّار</strong> با چوب کار می‌کند.[citation:2]</li>
+                <li>✅ <strong>هم‌معنی‌های مهم:</strong> هنرمند=کسی که کاری را با دقّت انجام دهد، سفالگر=کسی که با گِل چیزهای زیبا می‌سازد.[citation:2]</li>
+                <li>✅ <strong>متضادهای مهم:</strong> زیبا ≠ زشت، موفّق ≠ ناموفّق، دقّت ≠ بی‌دقّتی.</li>
+                <li>✅ <strong>صفت تفضیلی:</strong> زیبا → زیباتر، دقیق → دقیق‌تر، موفّق → موفّق‌تر.</li>
+                <li>✅ <strong>موفّق</strong> یعنی «پیروز».[citation:2]</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 14: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱۰ (هنرمند):</strong></p>
+                <p>• <strong>موضوع:</strong> هنر و هنرمندان، مشاغل هنری</p>
+                <p>• <strong>کلمات هم‌معنی:</strong> هنرمند=کسی که کاری را با دقّت انجام دهد، سفالگر=کسی که با گِل چیزهای زیبا می‌سازد، قالیباف=کسی که قالی می‌بافد، عکّاس=کسی که عکس می‌گیرد.[citation:2]</p>
+                <p>• <strong>کلمات متضاد:</strong> زیبا ≠ زشت، موفّق ≠ ناموفّق</p>
+                <p>• <strong>صفت تفضیلی:</strong> زیبا → زیباتر، دقیق → دقیق‌تر</p>
+                <p>• <strong>نکته مهم:</strong> هر کسی با تلاش و دقّت می‌تواند هنرمند باشد.</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۱۰ نکته طلایی برای شب امتحان:</p>
+                <p><strong>۱.</strong> هنرمند یعنی کسی که کاری را با دقّت و فکر انجام دهد.</p>
+                <p><strong>۲.</strong> سفالگر با گِل چیزهای زیبا می‌سازد.</p>
+                <p><strong>۳.</strong> قالیباف با نخ و پشم قالی می‌بافد.</p>
+                <p><strong>۴.</strong> عکّاس با دوربین عکس می‌گیرد.</p>
+                <p><strong>۵.</strong> نجّار با چوب وسایل می‌سازد.</p>
+                <p><strong>۶.</strong> هم‌معنی سفالگر = کسی که با گِل کار می‌کند.</p>
+                <p><strong>۷.</strong> متضاد زیبا = زشت.</p>
+                <p><strong>۸.</strong> متضاد موفّق = ناموفّق.</p>
+                <p><strong>۹.</strong> موفّق یعنی پیروز.[citation:2]</p>
+                <p><strong>۱۰.</strong> برای هنرمند بودن باید دقّت و حوصله داشت.</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(0,200,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(0,200,0,0.2);">
+                <p style="color:#2ecc71;">📌 ۸ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> به چه کسی «هنرمند» می‌گویند؟</p>
+                <p><strong>۲.</strong> سفالگر چه کاری انجام می‌دهد؟</p>
+                <p><strong>۳.</strong> قالیباف و عکّاس چه کارهایی انجام می‌دهند؟</p>
+                <p><strong>۴.</strong> «هم‌معنی» یعنی چه؟ چند مثال از درس بزن.</p>
+                <p><strong>۵.</strong> متضاد کلمه «زیبا» چیست؟</p>
+                <p><strong>۶.</strong> نجّار چه کاری انجام می‌دهد؟</p>
+                <p><strong>۷.</strong> «موفّق» یعنی چه؟</p>
+                <p><strong>۸.</strong> پدر سارا چه توصیه‌ای به او کرد؟</p>
+            </div>
+        </div>
+
+        <!-- ===== فایل محافظت از کپی ===== -->
+        <script src="js/protect.js"></script>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        function checkOption(element) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = container.parentElement.querySelector('.quiz-result');
+
+            if (container.classList.contains('answered')) return;
+
+            container.classList.add('answered');
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            const selectedValue = parseInt(element.dataset.value);
+
+            options.forEach(opt => {
+                const value = parseInt(opt.dataset.value);
+                if (value === correct) {
+                    opt.classList.add('correct');
+                } else if (opt === element && value !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            resultDiv.classList.add('show');
+            if (selectedValue === correct) {
+                resultDiv.className = 'quiz-result show pass';
+                resultDiv.textContent = '✅ آفرین! پاسخ درست است! 🎉';
+            } else {
+                resultDiv.className = 'quiz-result show fail';
+                resultDiv.textContent = '❌ پاسخ اشتباه! گزینه درست: ' + String.fromCharCode(64 + correct);
+            }
+        }
+
+        function resetAllQuizzes() {
+            document.querySelectorAll('.quiz-options').forEach(container => {
+                container.classList.remove('answered');
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                });
+            });
+            document.querySelectorAll('.quiz-result').forEach(el => {
+                el.className = 'quiz-result';
+                el.textContent = '';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    checkOption(this);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

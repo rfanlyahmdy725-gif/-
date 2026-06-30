@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۷: کار نیک</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🌸 درس ۷: کار نیک</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس هفتم کتاب فارسی پایه سوم با عنوان <strong>«کار نیک»</strong> یک داستان تمثیلی و حکیمانه است که به موضوع <strong>خدمت به دیگران و نیکوکاری</strong> می‌پردازد. این داستان با زبانی ساده اما عمیق، مفهوم <strong>از خودگذشتگی و نیکی کردن به دیگران</strong> را با بیتی از شعر معروف «بنی آدم» پیوند می‌دهد و اهمیت کار نیک را در زندگی به تصویر می‌کشد .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفهوم <strong>نیکوکاری</strong> و <strong>خدمت به دیگران</strong>
+                <br>• یادگیری <strong>داستان تمثیلی</strong> و <strong>حکایت</strong>
+                <br>• آشنایی با <strong>شعر بنی‌آدم</strong> و مفهوم آن
+                <br>• یادگیری کلمات جدید، <strong>هم‌خانواده</strong> و <strong>متضاد</strong> آنها
+                <br>• تقویت <strong>مهارت خواندن</strong> و <strong>درک مطلب</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس (حکایت پری کوچولو) ===== -->
+        <div class="section">
+            <h2>📝 متن کامل درس (حکایت پَری کوچولو)</h2>
+            <div class="highlight-blue">
+                <p>یکی بود، یکی نبود. در یک دهکده‌ی کوچک، پسرک فقیری زندگی می‌کرد که پدر و مادرش را از دست داده بود. او با جدّش زندگی می‌کرد. پسرک هر روز برای امرار معاش به جنگل می‌رفت و هیزم جمع می‌کرد و به روستا می‌آورد و می‌فروخت. با پولی که به دست می‌آورد، خوراک و پوشاک خود و جدّش را فراهم می‌کرد .</p>
+                <p>یک روز، در میانِ راه، <strong>پَری کوچولو</strong> را دید که در گودالی افتاده است و بالش شکسته. پری کوچولو با ناراحتی گفت: «ای پسر مهربان! بال من شکسته است. اگر به من کمک کنی تا جای امنی پیدا کنم و مدتی در آنجا بمانم و بال‌هایم خوب شود، من کار نیک تو را فراموش نمی‌کنم.» </p>
+                <p>پسرک، پری کوچولو را از گودال بیرون آورد و بالش را با نهایت دقت بست و برایش لانه‌ای از برگ و شاخه درست کرد و هر روز برایش غذا می‌آورد. چند روزی گذشت. بال پری کوچولو خوب شد. پری کوچولو رو به پسرک کرد و گفت: «پسر مهربان! از مهربانی تو سپاسگزارم. اگر روزی به کمک من نیاز داشتی، مرا صدا کن، هر جا که باشم، به کمکت می‌آیم.» و سپس به آسمان پرواز کرد .</p>
+                <p>چند سالی گذشت. پسرک بزرگ‌تر شد و جدّش هم از دنیا رفت. روزی در دهکده اعلام کردند که <strong>فرمانروا</strong>، می‌خواهد کسی را که سوار بر اسبی سفید و با شمشیری زرین، به دهکده بیاید، به عنوان جانشین خود انتخاب کند. پسرک تصمیم گرفت به میدان برود. اما لباس و اسبی نداشت. همان لحظه، پری کوچولو را صدا کرد: «ای پری کوچولو! به کمک من بیا!» ناگهان پری کوچولو با یک لباس زیبا و یک اسب سفید و شمشیری زرین پیدا شد و به پسرک گفت: «این‌ها را بگیر و به میدان برو. من به تو کمک می‌کنم که برنده شوی.» </p>
+                <p>پسرک سوار بر اسب شد و به میدان مسابقه رفت. دیگر جوانان دهکده نیز با اسب‌های خود آمده بودند. مسابقه شروع شد. پسرک با کمک پری کوچولو از همه جلوتر رفت. ناگهان از دور، صدای جیغی به گوش رسید. یک دختر کوچک از بالای یک صخره در حال سقوط بود. پسرک با دیدن این صحنه، بی‌درنگ به سمت او تاخت و دخترک را نجات داد. در این هنگام، فرمانروا که صحنه را تماشا می‌کرد، به پسرک گفت: «تو کسی هستی که من به دنبالش می‌گشتم. با این که در مسابقه بودی، به فکر دیگری بودی و جان یک انسان را نجات دادی. تو شایسته‌ترین فرد برای جانشینی من هستی.» و پسرک به عنوان جانشین فرمانروا انتخاب شد .</p>
+                <p>پسرک با خوشحالی به خانه‌ی خود بازگشت و پری کوچولو را دید و از او تشکر کرد. پری کوچولو گفت: «موفقیت تو، نتیجه‌ی کار نیکی بود که در حق من کردی. هر کس کار نیکی انجام دهد، نتیجه‌ی آن را در زندگی خود خواهد دید.» </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>امرار معاش</td><td>گذراندن زندگی، تأمین هزینه‌های زندگی</td></tr>
+                        <tr><td>فرمانروا</td><td>حاکم، پادشاه</td></tr>
+                        <tr><td>گودال</td><td>چاله، فرو رفتگی در زمین</td></tr>
+                        <tr><td>زرین</td><td>طلایی، از جنس طلا</td></tr>
+                        <tr><td>جانشین</td><td>قائم‌مقام، کسی که جای دیگری را می‌گیرد</td></tr>
+                        <tr><td>مهربانی</td><td>دوستی، محبت، خوش‌خلقی</td></tr>
+                        <tr><td>سپاسگزار</td><td>شکرگزار، منت‌شناس</td></tr>
+                        <tr><td>باخبر</td><td>آگاه </td></tr>
+                        <tr><td>معمولی</td><td>عادی </td></tr>
+                        <tr><td>با صفا</td><td>با طراوت</td></tr>
+                        <tr><td>تعجب</td><td>شگفتی</td></tr>
+                        <tr><td>بار</td><td>میوه </td></tr>
+                        <tr><td>عاقبت</td><td>سرانجام</td></tr>
+                        <tr><td>کاموا</td><td>نوعی نخ کلفت برای بافتنی </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>مختلف</td><td>مشابه، یکسان </td></tr>
+                        <tr><td>نزدیک</td><td>دور </td></tr>
+                        <tr><td>باخبر</td><td>بی‌خبر، ناآگاه </td></tr>
+                        <tr><td>معمولی</td><td>ویژه، خاص </td></tr>
+                        <tr><td>پر</td><td>خالی </td></tr>
+                        <tr><td>نرم</td><td>سفت، سخت </td></tr>
+                        <tr><td>خسته</td><td>سرحال </td></tr>
+                        <tr><td>جوان</td><td>پیر </td></tr>
+                        <tr><td>بزرگ</td><td>کوچک </td></tr>
+                        <tr><td>زنده</td><td>مرده </td></tr>
+                        <tr><td>قوی</td><td>ضعیف </td></tr>
+                        <tr><td>درست</td><td>نادرست، غلط، اشتباه</td></tr>
+                        <tr><td>ناراحت</td><td>خوشحال، شاد، راحت </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>مختلف</td><td>اختلاف، خلاف، مخالف </td></tr>
+                        <tr><td>باخبر</td><td>خبر، بی‌خبر، اخبار، خبردار </td></tr>
+                        <tr><td>عجب</td><td>عجیب، تعجب، متعجب </td></tr>
+                        <tr><td>دقت</td><td>دقیق </td></tr>
+                        <tr><td>نرم</td><td>نرمی، نرمش </td></tr>
+                        <tr><td>تعجب</td><td>عجیب، متعجب، عجب </td></tr>
+                        <tr><td>خسته</td><td>خستگی </td></tr>
+                        <tr><td>معلوم</td><td>علم، عالم، معلم </td></tr>
+                        <tr><td>زنده</td><td>زندگی </td></tr>
+                        <tr><td>ناراحت</td><td>راحت، استراحت، ناراحتی </td></tr>
+                        <tr><td>فکر</td><td>متفکر، تفکر </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: شعر بنی‌آدم و بیت‌های درس ===== -->
+        <div class="section">
+            <h2>📜 شعر بنی‌آدم و بیت‌های درس</h2>
+            <div class="highlight-gold">
+                <p><strong>شعر معروف بنی‌آدم از سعدی:</strong></p>
+                <p style="text-align:center; font-size:1.2rem; line-height:2.5;">
+                    بنی‌آدم اعضای یکدیگرند<br>
+                    که در آفرینش ز یک گوهرند<br>
+                    چو عضوی به درد آورد روزگار<br>
+                    دگر عضوها را نماند قرار<br>
+                    تو کز محنت دیگران بی‌غمی<br>
+                    نشاید که نامت نهند آدمی
+                </p>
+                <p><strong>معنی شعر:</strong> انسان‌ها اعضای یک پیکرند و از یک جوهر آفریده شده‌اند. اگر عضوی از این پیکر دردمند شود، سایر اعضا بی‌قرار می‌شوند. اگر تو نسبت به رنج دیگران بی‌تفاوت باشی، شایسته نیست که تو را انسان بنامند.</p>
+            </div>
+
+            <div class="highlight-blue">
+                <p><strong>بیت‌های درس «کار نیک»:</strong></p>
+                <p style="text-align:center; font-size:1.1rem; line-height:2.5;">
+                    اندر آن دشت، پیرمردی دید<br>
+                    که گذشته است عمر او، زِ نَوَد<br><br>
+                    دانه‌ی جوز در زمین می‌کاشت<br>
+                    که به فصل بهار، سبز شود<br><br>
+                    جوز، ده سال عمر می‌خواهد<br>
+                    که قوی گردد و به بار آید<br><br>
+                    دیگران کاشتند و ما خوردیم<br>
+                    ما بکاریم و دیگران بخورند
+                </p>
+                <p><strong>معنی بیت‌ها:</strong> در آن دشت، پیرمردی را دید که بیشتر از نود سال عمر داشت. دانه گردو را در زمین می‌کاشت تا در بهار سبز شود. گردو ده سال زمان می‌خواهد تا قوی و بارور شود. دیگران کاشتند و ما خوردیم، حالا ما بکاریم تا دیگران بخورند .</p>
+            </div>
+
+            <div class="highlight-gold">
+                <p><strong>💡 مفهوم بیت‌ها:</strong> این بیت‌ها به ما می‌آموزند که <strong>کار نیک</strong> فقط برای خودمان نیست. همان‌طور که دیگران برای ما کاشتند و ما از آن بهره‌مند شدیم، ما هم باید برای آیندگان بکاریم و به دیگران خدمت کنیم .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: پاسخ سوالات کتاب ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۵۷)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> فرمانروا می‌خواست کسی را که سوار بر اسب سفید است، جانشین خود کند.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> پسرک با کمک پری کوچولو، موفق شد جانشین فرمانروا شود.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۵۷)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> پری کوچولو چه کمک‌هایی به پسرک کرد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> پری کوچولو به پسرک یک لباس زیبا، یک اسب سفید و یک شمشیر زرین داد تا در مسابقه فرمانروا شرکت کند و همچنین او را در مسابقه راهنمایی کرد .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> پسرک چگونه توانست جانشین فرمانروا شود؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> در میانه مسابقه، یک دختر کوچک از بالای صخره در حال سقوط بود. پسرک مسابقه را رها کرد و دخترک را نجات داد. فرمانروا این کار نیک او را دید و او را به عنوان جانشین خود انتخاب کرد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> پیام اصلی این داستان چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> پیام اصلی این داستان این است که <strong>کار نیک</strong> و <strong>خدمت به دیگران</strong> همیشه پاداش دارد و انسان‌های نیکوکار شایسته‌ترین افراد برای جایگاه‌های بزرگ هستند .</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۵۸)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>با دقّت به کلمه‌های زیر نگاه کن و جاهای خالی را با کلمه‌های مناسب کامل کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    <table>
+                        <tr><th>کلمه</th><th>هم‌خانواده</th></tr>
+                        <tr><td>نرم</td><td>نرمی، نرمش</td></tr>
+                        <tr><td>خسته</td><td>خستگی</td></tr>
+                        <tr><td>فکر</td><td>متفکر، تفکر</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۵۹)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به مثال‌های زیر دقت کن و برای هر کدام، یک مثال دیگر بنویس.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    • کتاب‌های مفید را <strong>بخوانیم</strong> تا آگاه‌تر شویم.<br>
+                    • حرف‌های دیگران را با دقت <strong>می‌شنویم</strong> تا آنان را بهتر درک کنیم.<br>
+                    • در کوچه و خیابان‌ها <strong>نگاه‌مان</strong> به نام بزرگان و فداکاران است.<br>
+                    • <strong>گوش دادن</strong> به حرف‌های پدر و مادر باعث موفقیت ما می‌شود.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>امرار معاش، فرمانروا، جانشین، گودال، زرین، مهربانی، سپاسگزار، باخبر، معمولی، با صفا، تعجب، عاقبت، کاموا، مختلف، دقت، نرم، خسته، معلوم، زنده، فکر، محنت، آفرینش، گوهر، بیت‌فاوت، بی‌تفاوت</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس بر <strong>اهمیت نیکوکاری و خدمت به دیگران</strong> تأکید دارد و با داستان تمثیلی پری کوچولو و پسرک، نشان می‌دهد که <strong>کار نیک</strong> همیشه پاداش دارد . همچنین با بیت‌های «دیگران کاشتند و ما خوردیم / ما بکاریم و دیگران بخورند» به مفهوم <strong>خدمت به آیندگان</strong> اشاره می‌کند .</p>
+                <p>شعر بنی‌آدم سعدی نیز به این نکته اشاره دارد که همه انسان‌ها اعضای یک پیکرند و درد یکدیگر را باید حس کنند .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۷ (کار نیک):</strong></p>
+                <p>• <strong>موضوع:</strong> نیکوکاری و خدمت به دیگران</p>
+                <p>• <strong>شخصیت‌های اصلی:</strong> پسرک، پری کوچولو، فرمانروا</p>
+                <p>• <strong>پیام درس:</strong> کار نیک همیشه پاداش دارد و باعث موفقیت در زندگی می‌شود</p>
+                <p>• <strong>بیت‌های کلیدی:</strong> «دیگران کاشتند و ما خوردیم / ما بکاریم و دیگران بخورند»</p>
+                <p>• <strong>شعر مرتبط:</strong> «بنی‌آدم اعضای یکدیگرند» از سعدی</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> داستان «پری کوچولو» چه پیامی به ما می‌دهد؟</p>
+                <p><strong>۲.</strong> هم‌خانواده کلمه «مختلف» چیست؟</p>
+                <p><strong>۳.</strong> متضاد کلمه «نرم» چیست؟</p>
+                <p><strong>۴.</strong> معنی بیت «دیگران کاشتند و ما خوردیم / ما بکاریم و دیگران بخورند» چیست؟</p>
+                <p><strong>۵.</strong> شعر «بنی‌آدم» سعدی درباره چیست؟</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

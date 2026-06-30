@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی اول | درس 1: نشانه «اَ»</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        /* عنوان درس */
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        /* بخش‌های درس */
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        /* ===== سوالات تستی ===== */
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.15);
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.15);
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .quiz-option.disabled:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        /* پاسخ تشریحی */
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        /* فوتر */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            .quiz-option {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi1.html" class="back-btn">← بازگشت به لیست درس‌ها</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>نشانه «اَ»</h1>
+            <p>درس 1 - فارسی اول دبستان</p>
+        </div>
+
+        <!-- ===== بخش 1: جزوه کامل ===== -->
+        <div class="section">
+            <h2>📖 جزوه کامل درس</h2>
+            <p><strong>«اَ»</strong> اولین نشانه الفباست. این حرف «کلاه‌دار» است و صدای «اَ» (مثل اَسب) می‌دهد.</p>
+
+            <div class="highlight">
+                <strong>✅ شکل نوشتاری:</strong>
+                <br>• اول کلمه: اَ (مثل: اَسب، اَبر، اَردک)
+                <br>• وسط کلمه: به همین شکل می‌آید
+                <br>• «آ» کلاه‌دار: صدای بلند «آ» دارد (مثل: آسمان، آب، آفتاب)
+            </div>
+
+            <div class="example-box">
+                <div class="label">📝 مثال با کلمه</div>
+                <p>• <strong>اَسب</strong> = حیوانی که سوارش می‌شویم، چهار پا دارد</p>
+                <p>• <strong>اَبر</strong> = توده سفید در آسمان که باران می‌آورد</p>
+                <p>• <strong>اَردَک</strong> = پرنده آبزی کوچک</p>
+                <p>• <strong>اَفتاب</strong> = خورشید، نور و گرمایی که از آسمان می‌آید</p>
+            </div>
+
+            <div class="example-box">
+                <div class="label">📝 جمله‌سازی</div>
+                <p>• اَسب من سیاه است.</p>
+                <p>• اَبر در آسمان سفید است.</p>
+                <p>• اَردَک توی آب شنا می‌کند.</p>
+            </div>
+
+            <div class="highlight">
+                <strong>💡 نکته مهم:</strong>
+                <br>• هر کلمه‌ای که صدای اولش «آ» (بلند) باشد، با «آ» کلاه‌دار نوشته می‌شود.
+                <br>• هر کلمه‌ای که صدای اولش «اَ» (کوتاه) باشد، با «اَ» ساده نوشته می‌شود.
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: نمونه سوالات تشریحی ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی (ساده)</h2>
+
+            <div style="margin-bottom: 20px;">
+                <p><strong>❓ سوال 1:</strong> حرف اول کلمه «اَسب» چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('answer1')">نمایش پاسخ</button>
+                <div id="answer1" class="answer-box">✅ جواب: «اَ»</div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <p><strong>❓ سوال 2:</strong> دو کلمه دیگر با «اَ» بنویسید.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('answer2')">نمایش پاسخ</button>
+                <div id="answer2" class="answer-box">✅ جواب: اَبر - اَردک</div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <p><strong>❓ سوال 3:</strong> «آسمان» با «اَ» نوشته می‌شود یا «آ»؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('answer3')">نمایش پاسخ</button>
+                <div id="answer3" class="answer-box">✅ جواب: با «آ» کلاه‌دار</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: سوالات تستی ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">هر گزینه رو بزن، ببین درسته یا غلط!</p>
+
+            <!-- سوال تستی 1 -->
+            <div style="margin-bottom: 30px;">
+                <p><strong>❓ سوال 1:</strong> کدام کلمه با «اَ» شروع می‌شود؟</p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'quiz1')">
+                        <span class="letter">الف</span> اَسب
+                    </div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'quiz1')">
+                        <span class="letter">ب</span> باد
+                    </div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'quiz1')">
+                        <span class="letter">ج</span> دست
+                    </div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'quiz1')">
+                        <span class="letter">د</span> کلاس
+                    </div>
+                </div>
+                <div id="quiz1-result" class="quiz-result"></div>
+            </div>
+
+            <!-- سوال تستی 2 -->
+            <div style="margin-bottom: 30px;">
+                <p><strong>❓ سوال 2:</strong> «آفتاب» با کدام حرف نوشته می‌شود؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'quiz2')">
+                        <span class="letter">الف</span> با «اَ» ساده
+                    </div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'quiz2')">
+                        <span class="letter">ب</span> با «آ» کلاه‌دار
+                    </div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'quiz2')">
+                        <span class="letter">ج</span> با «ب»
+                    </div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'quiz2')">
+                        <span class="letter">د</span> با «ت»
+                    </div>
+                </div>
+                <div id="quiz2-result" class="quiz-result"></div>
+            </div>
+
+            <!-- سوال تستی 3 -->
+            <div style="margin-bottom: 30px;">
+                <p><strong>❓ سوال 3:</strong> کدام کلمه با «اَ» شروع نمی‌شود؟</p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'quiz3')">
+                        <span class="letter">الف</span> اَردک
+                    </div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'quiz3')">
+                        <span class="letter">ب</span> اَفتاب
+                    </div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'quiz3')">
+                        <span class="letter">ج</span> مدرسه
+                    </div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'quiz3')">
+                        <span class="letter">د</span> اَبر
+                    </div>
+                </div>
+                <div id="quiz3-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 4: نکات مهم ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ «اَ» یک حرف کلاه‌دار است.</li>
+                <li>✅ فرق «اَ» و «آ» را یاد بگیرید: «آ» کلاه کوچک بالای سر دارد.</li>
+                <li>✅ هر کلمه با صدای «آ» بلند، با «آ» کلاه‌دار نوشته می‌شود.</li>
+                <li>✅ «اَفتاب» با «اَ» نوشته می‌شود چون صدای اولش «اَ» است.</li>
+                <li>✅ برای نوشتن «اَ»، یک خط از بالا به پایین بکشید و یک کلاه کوچک روی آن بگذارید.</li>
+                <li>✅ در اول کلمه، «اَ» به شکل ساده نوشته می‌شود.</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 5: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight">
+                <p><strong>📌 خلاصه ۵ دقیقه‌ای:</strong></p>
+                <p>• «اَ» = صدای اولش مثل «اَ» در «اَسب»</p>
+                <p>• کلمات مهم: <strong>اَسب، اَبر، اَردک، اَفتاب</strong></p>
+                <p>• «آ» کلاه‌دار فرق داره: مثل <strong>آسمان، آب، آفتاب</strong></p>
+                <p>• جمله نمونه: <strong>اَسب من سیاه است.</strong></p>
+            </div>
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 شب امتحان حتماً این سه نکته رو مرور کن:</p>
+                <p>1. «اَ» کلاه‌دار است</p>
+                <p>2. فرق «اَ» و «آ»</p>
+                <p>3. کلمات با «اَ» (اَسب، اَبر، اَردک، اَفتاب)</p>
+            </div>
+        </div>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به <span style="color:#ffd700; opacity:0.3;">عرفان علی احمد</span> می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        // ===== نمایش پاسخ تشریحی =====
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        // ===== سیستم تست (درست/غلط با رنگ) =====
+        function checkOption(element, selected, quizId) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = document.getElementById(quizId + '-result');
+
+            // اگر قبلاً جواب داده شده، دیگه کاری نکن
+            if (container.classList.contains('answered')) return;
+            container.classList.add('answered');
+
+            // غیرفعال کردن همه گزینه‌ها
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+                opt.style.cursor = 'default';
+            });
+
+            // رنگ‌آمیزی گزینه‌ها
+            options.forEach((opt, index) => {
+                const num = index + 1;
+                if (num === correct) {
+                    opt.classList.add('correct');
+                } else if (num === selected && num !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            // نمایش نتیجه
+            const isCorrect = (selected === correct);
+            resultDiv.textContent = isCorrect ? '✅ پاسخ شما درست است! آفرین!' : '❌ پاسخ شما نادرست است. گزینه صحیح سبز شد.';
+            resultDiv.className = 'quiz-result show ' + (isCorrect ? 'pass' : 'fail');
+        }
+
+        // ===== شروع مجدد همه آزمون‌ها =====
+        function resetAllQuizzes() {
+            const containers = document.querySelectorAll('.quiz-options');
+            containers.forEach(container => {
+                container.classList.remove('answered');
+                const options = container.querySelectorAll('.quiz-option');
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                    opt.style.cursor = 'pointer';
+                });
+                const parentSection = container.closest('div');
+                const resultDiv = parentSection.querySelector('.quiz-result');
+                if (resultDiv) {
+                    resultDiv.className = 'quiz-result';
+                    resultDiv.textContent = '';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

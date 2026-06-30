@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۹: درس آزاد (۲)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>📜 درس ۹: درس آزاد (۲)</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس نهم کتاب فارسی پایه چهارم نیز مانند درس هشتم، یک <strong>«درس آزاد»</strong> است . این درس فرصتی عالی برای دانش‌آموزان فراهم می‌کند تا درباره‌ی موضوعات مختلف، تحقیق کنند، اطلاعات جمع‌آوری کنند و در کلاس ارائه دهند. در این درس، موضوعات مختلفی مانند <strong>مَثَل‌ها (ضرب‌المثل‌ها)</strong>، <strong>شعرهای محلی</strong>، <strong>آداب و رسوم مناطق مختلف ایران</strong>، <strong>مشاغل</strong> و <strong>صنایع دستی</strong> مورد بررسی قرار می‌گیرند .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• تقویت مهارت <strong>تحقیق و پژوهش</strong> در دانش‌آموزان
+                <br>• آشنایی با <strong>مَثَل‌ها (ضرب‌المثل‌ها)</strong> و کاربردهای آنها در زندگی
+                <br>• شناخت <strong>شعرها و آداب و رسوم محلی</strong> مناطق مختلف ایران
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• تقویت مهارت <strong>نوشتن گزارش</strong> و <strong>ارائه شفاهی</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: مَثَل‌ها (ضرب‌المثل‌ها) ===== -->
+        <div class="section">
+            <h2>📝 مَثَل‌ها (ضرب‌المثل‌ها)</h2>
+            <div class="highlight-blue">
+                <p><strong>📌 مَثَل یعنی چه؟</strong></p>
+                <p>مَثَل، یک جمله یا عبارت کوتاه و پرمعنا است که معمولاً ریشه در <strong>داستان‌ها و تجربیات گذشتگان</strong> دارد . مَثَل‌ها (ضرب‌المثل‌ها) درس‌های ارزشمندی درباره زندگی، اخلاق و رفتار به ما می‌دهند و در فرهنگ عامه، بسیار رایج هستند .</p>
+            </div>
+
+            <div class="highlight-green">
+                <p><strong>📌 چند مَثَل معروف ایرانی و مفهوم آنها:</strong></p>
+                <ul>
+                    <li><strong>«جوینده، یابنده است»:</strong> یعنی هر کسی که جستجو کند و تلاش کند، به خواسته خود می‌رسد .</li>
+                    <li><strong>«آفتاب آمد دلیل آفتاب»:</strong> یعنی یک چیز خوب، خودش دلیل بر خوبی خود است و نیازی به اثبات ندارد .</li>
+                    <li><strong>«از ماست که بر ماست»:</strong> یعنی همه اتفاقاتی که برای ما می‌افتد، نتیجه اعمال خودمان است .</li>
+                    <li><strong>«هرچه کنی به خود کنی، گر همه نیک و بد کنی»:</strong> یعنی هر کاری انجام دهی، عاقبت آن به خودت برمی‌گردد .</li>
+                    <li><strong>«با یک گل بهار نمی‌شود»:</strong> یعنی با یک کار کوچک، نمی‌توان به نتیجه بزرگ رسید .</li>
+                    <li><strong>«دسته گل به آب دادن»:</strong> یعنی کاری را اشتباه انجام دادن یا از دست دادن فرصت خوب .</li>
+                </ul>
+            </div>
+
+            <div class="highlight-gold">
+                <p><strong>💡 نکته مهم:</strong> مَثَل‌ها بخش مهمی از <strong>فرهنگ و ادب</strong> هر ملتی هستند و استفاده از آنها در مکالمات، بیان ما را شیرین‌تر و پرمعنی‌تر می‌کند.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: شعرهای محلی و آداب و رسوم ===== -->
+        <div class="section">
+            <h2>🎶 شعرهای محلی و آداب و رسوم</h2>
+            <div class="highlight-purple">
+                <p>هر منطقه از ایران، <strong>شعرها و آداب و رسوم</strong> مخصوص به خود را دارد که نشانه‌ی <strong>تنوع فرهنگی</strong> این سرزمین است . در این بخش، با چند نمونه آشنا می‌شویم :</p>
+                <ul>
+                    <li><strong>نوروز:</strong> جشن باستانی ایرانی که در اول فروردین برگزار می‌شود و با <strong>خانه‌تکانی، سفره هفت‌سین، دید و بازدید و عیدی دادن</strong> همراه است .</li>
+                    <li><strong>شب یلدا:</strong> بلندترین شب سال که با <strong>خواندن حافظ، قصه‌گویی و خوردن هندوانه و انار</strong> جشن گرفته می‌شود .</li>
+                    <li><strong>چهارشنبه‌سوری:</strong> جشنی در آخرین چهارشنبه سال که با <strong>آتش روشن کردن، پریدن از روی آتش و دعا کردن</strong> همراه است .</li>
+                    <li><strong>شعرهای محلی:</strong> هر منطقه، شعرهای خاص خود را دارد که به زبان محلی سروده شده‌اند و مفاهیمی مانند <strong>عشق، طبیعت، کار و تلاش</strong> را بیان می‌کنند .</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: مشاغل و صنایع دستی ===== -->
+        <div class="section">
+            <h2>🛠️ مشاغل و صنایع دستی</h2>
+            <div class="highlight-red">
+                <p>در ایران، <strong>مشاغل و صنایع دستی</strong> متنوعی وجود دارند که هر کدام <strong>هنر و ذوق</strong> مردم آن منطقه را نشان می‌دهند . برخی از این صنایع دستی در سراسر جهان معروف هستند :</p>
+                <ul>
+                    <li><strong>فرش و گلیم:</strong> در شهرهای مختلف ایران (مانند تبریز، اصفهان، کاشان، کرمان) بافته می‌شوند و نقش و نگارهای خاصی دارند .</li>
+                    <li><strong>مینیاتور و تذهیب:</strong> نقاشی‌های ظریف و رنگارنگ بر روی کاغذ، چوب یا عاج که در اصفهان و شیراز رواج دارد .</li>
+                    <li><strong>قلم‌زنی و مسگری:</strong> حکاکی و کوبیدن طرح‌های زیبا بر روی ظروف مسی، برنجی و نقره‌ای که در اصفهان و شیراز انجام می‌شود .</li>
+                    <li><strong>سفال و کاشی‌کاری:</strong> ساخت ظروف سفالی و کاشی‌های رنگارنگ برای تزئین بناها که در شهرهایی مانند یزد، اصفهان و کرمان انجام می‌شود .</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: نمونه یک درس آزاد ===== -->
+        <div class="section">
+            <h2>📝 نمونه یک درس آزاد</h2>
+            <div class="highlight-blue">
+                <p>در زیر، یک نمونه از یک درس آزاد را برای شما آماده کرده‌ایم تا با نحوه‌ی نوشتن آن آشنا شوید .</p>
+                <div style="background:rgba(0,0,0,0.3); padding:15px; border-radius:10px; margin:15px 0;">
+                    <p><strong>موضوع:</strong> اهمیت کار گروهی </p>
+                    <p>کار گروهی، یکی از مهم‌ترین مهارت‌هایی است که در زندگی به آن نیاز داریم . وقتی چند نفر با هم کار می‌کنند، می‌توانند کارهای بزرگ‌تری انجام دهند و ایده‌های بهتری ارائه کنند . در کار گروهی، هر کس نقشی دارد و باید مسئولیت خود را به خوبی انجام دهد . کار گروهی باعث می‌شود که یاد بگیریم به حرف‌های دیگران گوش کنیم، نظر بدهیم و از نظرات دیگران استقبال کنیم . همچنین در کار گروهی، دوستی‌ها و همبستگی بیشتر می‌شود . من با دوستانم در مدرسه، کارهای گروهی زیادی انجام داده‌ام و همیشه نتیجه‌ی کارمان بهتر از وقتی بوده که تنهایی کار می‌کردیم . به نظر من، کار گروهی یکی از بهترین راه‌ها برای پیشرفت و موفقیت است .</p>
+                    <p><strong>نتیجه:</strong> کار گروهی، مهارتی است که در تمام مراحل زندگی به آن نیاز داریم و به ما کمک می‌کند تا موفق‌تر باشیم .</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. یک ضرب‌المثل را انتخاب کنید و مفهوم آن را با یک مثال توضیح دهید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">
+                    📗 <strong>پاسخ نمونه:</strong> 
+                    <br>ضرب‌المثل «جوينده، يابنده است» یعنی هر کسی که تلاش کند و جستجو کند، به خواسته خود می‌رسد. 
+                    <br><strong>مثال:</strong> فرض کنید دانش‌آموزی کتابی را گم کرده است. اگر با دقت به دنبال آن بگردد و همه جا را جستجو کند، احتمالاً آن را پیدا خواهد کرد .
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. یک شعر محلی یا یک رسم محلی از منطقه خودتان را معرفی کنید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">
+                    📗 <strong>پاسخ نمونه:</strong> 
+                    <br>در منطقه ما، رسم است که شب یلدا را دور هم جمع می‌شویم و <strong>شاهنامه می‌خوانیم</strong> و <strong>قصه‌های قدیمی</strong> تعریف می‌کنیم . همچنین <strong>هندوانه و انار</strong> می‌خوریم و تا نیمه شب بیدار می‌مانیم .
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. یک صنعت دستی یا یک شغل محلی را معرفی کنید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">
+                    📗 <strong>پاسخ نمونه:</strong> 
+                    <br>یکی از صنایع دستی معروف منطقه ما، <strong>قالی‌بافی</strong> است. قالی‌های دست‌باف ما طرح‌های زیبا و رنگ‌های طبیعی دارند و در سراسر ایران معروف هستند .
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴. با توجه به تجربه خود، یک درس آزاد در مورد «کتابخانه» بنویسید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">
+                    📗 <strong>پاسخ نمونه:</strong> 
+                    <br>کتابخانه، دریچه‌ای به دنیای علم و دانش است . وقتی وارد کتابخانه می‌شوم، بوی کاغذ و آرامش آن، مرا به خود جذب می‌کند . کتاب‌ها صبر می‌کنند تا کسی آنها را بردارد و بخواند . من عاشق کتابخانه هستم چون در آن می‌توانم هر کتابی که دوست دارم را پیدا کنم و درباره موضوعات مختلف یاد بگیرم . کتابخانه، بهترین مکان برای کسانی است که به دنبال دانایی هستند .
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>آداب و رسوم، نوروز، یلدا، چهارشنبه‌سوری، فروردین، هفت‌سین، مَثَل، ضرب‌المثل، کتابخانه، قالی‌بافی، قلم‌زنی، مسگری، مینیاتور، تذهیب، سفال، کاشی‌کاری </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li>درس ۹ نیز مانند درس ۸، یک <strong>درس آزاد</strong> است .</li>
+                    <li>درس آزاد فرصتی است برای <strong>تحقیق و پژوهش</strong> .</li>
+                    <li><strong>مَثَل</strong> یعنی ضرب‌المثل .</li>
+                    <li>مَثَل‌ها ریشه در <strong>داستان‌های گذشتگان</strong> دارند .</li>
+                    <li>«جوینده، یابنده است» یعنی <strong>هر که تلاش کند، به خواسته خود می‌رسد</strong> .</li>
+                    <li>«با یک گل بهار نمی‌شود» یعنی با یک کار کوچک، نتیجه بزرگ به دست نمی‌آید .</li>
+                    <li>«از ماست که بر ماست» یعنی همه اتفاقات، نتیجه اعمال خودمان است .</li>
+                    <li>«هر چه کنی به خود کنی» یعنی عاقبت هر کاری به خود انسان برمی‌گردد .</li>
+                    <li>«دسته گل به آب دادن» یعنی <strong>اشتباه کردن یا فرصت را از دست دادن</strong> .</li>
+                    <li><strong>نوروز</strong> جشن باستانی ایرانیان است .</li>
+                    <li>نوروز در <strong>اول فروردین</strong> آغاز می‌شود .</li>
+                    <li>از رسوم نوروز: <strong>خانه‌تکانی، سفره هفت‌سین، دید و بازدید</strong> .</li>
+                    <li><strong>شب یلدا</strong> بلندترین شب سال است .</li>
+                    <li>در شب یلدا، <strong>هندوانه و انار</strong> می‌خورند .</li>
+                    <li><strong>چهارشنبه‌سوری</strong> در آخرین چهارشنبه سال برگزار می‌شود .</li>
+                    <li>در چهارشنبه‌سوری، <strong>آتش روشن می‌کنند</strong> و از روی آن می‌پرند .</li>
+                    <li>هر منطقه، <strong>شعرها و آداب و رسوم</strong> خاص خود را دارد .</li>
+                    <li><strong>فرش و گلیم</strong> از صنایع دستی معروف ایران است .</li>
+                    <li><strong>مینیاتور و تذهیب</strong> نوعی نقاشی ظریف است .</li>
+                    <li><strong>قلم‌زنی و مسگری</strong> روی ظروف مسی انجام می‌شود .</li>
+                    <li><strong>سفال و کاشی‌کاری</strong> در شهرهای یزد، اصفهان و کرمان رواج دارد .</li>
+                    <li>صنایع دستی نشانه <strong>هنر و فرهنگ</strong> مردم ایران است .</li>
+                    <li>در یک درس آزاد، می‌توان درباره <strong>هر موضوعی</strong> تحقیق کرد .</li>
+                    <li>برای نوشتن یک درس آزاد، باید <strong>اطلاعات جمع‌آوری</strong> و <strong>نوشته را منظم</strong> کنیم .</li>
+                    <li>یک درس آزاد باید شامل <strong>مقدمه، بدنه و نتیجه</strong> باشد .</li>
+                    <li>در <strong>مقدمه</strong>، موضوع معرفی می‌شود .</li>
+                    <li>در <strong>بدنه</strong>، اطلاعات و توضیحات ارائه می‌شود .</li>
+                    <li>در <strong>نتیجه</strong>، جمع‌بندی و نظر نویسنده بیان می‌شود .</li>
+                    <li>درس آزاد به تقویت <strong>مهارت نوشتن و پژوهش</strong> کمک می‌کند .</li>
+                    <li>با مطالعه و تحقیق، می‌توان یک درس آزاد خوب نوشت .</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>مَثَل یعنی چه؟ دو مثال بزنید.</strong> </li>
+                    <li><strong>معنی ضرب‌المثل «جوینده، یابنده است» چیست؟</strong> </li>
+                    <li><strong>معنی ضرب‌المثل «دسته گل به آب دادن» چیست؟</strong> </li>
+                    <li><strong>چهار جشن باستانی ایران را نام ببرید.</strong> </li>
+                    <li><strong>نوروز در چه تاریخی آغاز می‌شود؟</strong> </li>
+                    <li><strong>رسوم شب یلدا را بنویسید.</strong> </li>
+                    <li><strong>چهارشنبه‌سوری در چه روزی برگزار می‌شود و چه رسومی دارد؟</strong> </li>
+                    <li><strong>چهار صنعت دستی معروف ایران را نام ببرید.</strong> </li>
+                    <li><strong>قلم‌زنی و مسگری در کدام شهرها رواج دارد؟</strong> </li>
+                    <li><strong>یک صنعت دستی یا شغل محلی از منطقه خود را معرفی کنید.</strong> </li>
+                    <li><strong>یک درس آزاد در مورد «کتابخانه» بنویسید.</strong> </li>
+                    <li><strong>یک درس آزاد در مورد «اهمیت کار گروهی» بنویسید.</strong> </li>
+                    <li><strong>چرا درس آزاد در کتاب فارسی آمده است؟</strong> </li>
+                    <li><strong>برای نوشتن یک درس آزاد، چه مراحلی را باید طی کنیم؟</strong> </li>
+                    <li><strong>چرا حفظ و ترویج صنایع دستی مهم است؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۹ (درس آزاد ۲):</strong></p>
+                <p>• <strong>موضوع:</strong> آشنایی با مَثَل‌ها (ضرب‌المثل‌ها)، شعرهای محلی، آداب و رسوم و صنایع دستی.</p>
+                <p>• <strong>مَثَل‌ها:</strong> جملات کوتاه و پرمعنا با ریشه در داستان‌های گذشتگان (مانند «جوینده، یابنده است»).</p>
+                <p>• <strong>جشن‌های باستانی:</strong> نوروز، شب یلدا، چهارشنبه‌سوری.</p>
+                <p>• <strong>صنایع دستی:</strong> فرش و گلیم، مینیاتور، قلم‌زنی و مسگری، سفال و کاشی‌کاری.</p>
+                <p>• <strong>نکته مهم:</strong> حفظ و ترویج فرهنگ، آداب و رسوم و صنایع دستی، مسئولیت همه ماست.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

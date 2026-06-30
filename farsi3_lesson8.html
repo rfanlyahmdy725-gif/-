@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۸: پیراهن بهشتی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>👗 درس ۸: پیراهن بهشتی</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس هشتم کتاب فارسی پایه سوم با عنوان <strong>«پیراهن بهشتی»</strong> به موضوع <strong>بخشش و از خودگذشتگی</strong> در راه خدا و کمک به نیازمندان می‌پردازد [citation:2] . این داستان، روایتگر ایثار حضرت فاطمه زهرا (س) است که با بخشیدن لباس عروسی خود به یک زن فقیر، رضایت خداوند و پیامبر اکرم (ص) را جلب می‌کند و با هدیه‌ای بهشتی از سوی جبرئیل، پاداش این کار نیک خود را دریافت می‌کند [citation:2].</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفهوم <strong>بخشش</strong> و <strong>ایثار</strong> در راه خدا
+                <br>• یادگیری داستانی از زندگی <strong>حضرت فاطمه (س)</strong>
+                <br>• آشنایی با کلمات جدید، <strong>هم‌خانواده</strong> و <strong>متضاد</strong> آنها
+                <br>• یادگیری ساختار <strong>کلمات مرکب</strong> با «خوش»
+                <br>• تقویت <strong>مهارت خواندن</strong> و <strong>درک مطلب</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: خلاصه داستان ===== -->
+        <div class="section">
+            <h2>📝 خلاصه داستان</h2>
+            <div class="highlight-blue">
+                <p>شب عروسی حضرت فاطمه (س)، پیامبر اکرم (ص) و حضرت علی (ع) در خانه منتظر بودند که جبرئیل برای مراسم هدیه‌ای بیاورد. در این هنگام، صدای زنی فقیر از پشت در به گوش رسید که برای عروسی دخترش از حضرت فاطمه (س) لباس می‌خواست. حضرت فاطمه (س) با وجودی که خود لباس عروسی‌اش را پوشیده بود، آن را به زن فقیر بخشید و لباس کهنه‌ای پوشید. وقتی خبر این بخشش به پیامبر (ص) و حضرت علی (ع) رسید، بسیار خوشحال شدند [citation:2]. سپس جبرئیل از سوی خداوند برای حضرت فاطمه (س) پیام آورد و پیراهنی سبز و بهشتی برای او هدیه آورد که بوی بهشت می‌داد [citation:2] .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue" style="line-height:2.5; font-size:1.1rem;">
+                <p>در شب عروسی حضرت فاطمه(س)، پیامبر بزرگوار اسلام و حضرت علی(ع) در خانه منتظر بودند.</p>
+                <p>در این هنگام، صدای زنی از پشتِ در، به گوش رسید: «ای فاطمه! من زنی فقیر هستم، برای عروسی دخترم لباسی ندارم. اگر لباسی داری، به من ببخش!»</p>
+                <p>حضرت فاطمه(س) با خود اندیشید که من لباس عروسی‌ام را پوشیده‌ام و اگر آن را ببخشم، دیگر لباسی برای عروسی خود ندارم. امّا با این که لباسش نو و زیبا بود، تصمیم گرفت که آن را به زن فقیر ببخشد. پس لباس عروسی خود را درآورد و به آن زن داد و لباس کهنه‌ای پوشید.</p>
+                <p>وقتی پیامبر اکرم(ص) و حضرت علی(ع) از این بخشش آگاه شدند، بسیار خوشحال شدند.</p>
+                <p>اندکی بعد، جبرئیل، فرشته‌ی وحی، نزد پیامبر آمد و گفت: «ای رسول خدا! خداوند به تو سلام رساند و به من فرمان داد که به فاطمه سلام برسانم و این پیراهن سبز بهشتی را برای او بیاورم. خداوند می‌فرماید: هرگز به سعادت نخواهید رسید، مگر آنکه از آنچه دوست دارید، به دیگران ببخشید.»</p>
+                <p>جبرئیل پیراهن بهشتی را به حضرت فاطمه(س) داد. وقتی آن را پوشید، خانه از عطر بهشتی پر شد و همه از این هدیه‌ی الهی شادمان شدند [citation:2] .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>جبرئیل</td><td>فرشته‌ی وحی، بزرگ‌ترین فرشته  </td></tr>
+                        <tr><td>زمزمه</td><td>صدای حرف زدن آهسته، پچ‌پچ [citation:3] </td></tr>
+                        <tr><td>ضعیف</td><td>بی‌حال و ناتوان [citation:3] </td></tr>
+                        <tr><td>لطیف</td><td>نرم و خوشایند [citation:3] </td></tr>
+                        <tr><td>عطر</td><td>بوی خوش [citation:3] </td></tr>
+                        <tr><td>فقیر</td><td>نیازمند، تهی‌دست  </td></tr>
+                        <tr><td>سعادتمند</td><td>خوشبخت، رستگار [citation:3] </td></tr>
+                        <tr><td>کلام</td><td>سخن  </td></tr>
+                        <tr><td>قامت</td><td>قد [citation:3]</td></tr>
+                        <tr><td>همهمه</td><td>سر و صدا، شلوغی [citation:3]</td></tr>
+                        <tr><td>سکوت</td><td>خاموشی [citation:3]</td></tr>
+                        <tr><td>حضرت</td><td>کلمه‌ای برای احترام به بزرگان  </td></tr>
+                        <tr><td>نخست</td><td>ابتدا، اول  </td></tr>
+                        <tr><td>فوری</td><td>سریع [citation:3] </td></tr>
+                        <tr><td>جاری</td><td>روان [citation:3] </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>نو</td><td>کهنه  </td></tr>
+                        <tr><td>نرم</td><td>زبر  </td></tr>
+                        <tr><td>ضعیف</td><td>قوی  </td></tr>
+                        <tr><td>فقیر</td><td>ثروتمند  </td></tr>
+                        <tr><td>سعادتمند</td><td>بدبخت  </td></tr>
+                        <tr><td>نیازمند</td><td>بی‌نیاز  </td></tr>
+                        <tr><td>مهربانی</td><td>نامهرمانی  </td></tr>
+                        <tr><td>خوشحال</td><td>ناراحت  </td></tr>
+                        <tr><td>زیبا</td><td>زشت  </td></tr>
+                        <tr><td>جلو</td><td>عقب  </td></tr>
+                        <tr><td>زود</td><td>دیر  </td></tr>
+                        <tr><td>بهشت</td><td>جهنم  </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>حضرت</td><td>حضور، حاضر  </td></tr>
+                        <tr><td>لطیف</td><td>لطف، لطافت  </td></tr>
+                        <tr><td>نرم</td><td>نرمی، نرمش  </td></tr>
+                        <tr><td>ضعیف</td><td>ضعف، تضعیف، مستضعف  </td></tr>
+                        <tr><td>فقیر</td><td>فقر، فقرا  </td></tr>
+                        <tr><td>کلام</td><td>کلمه، تکلّم، مکالمه  </td></tr>
+                        <tr><td>سعادتمند</td><td>سعادت، مسعود، سعید  </td></tr>
+                        <tr><td>نیازمند</td><td>نیاز، بی‌نیاز، نیازمندی  </td></tr>
+                        <tr><td>جاری</td><td>جریان، مجری، اجرا  </td></tr>
+                        <tr><td>عطر</td><td>معطّر، عطّار  </td></tr>
+                        <tr><td>خبر</td><td>اخبار، باخبر، مخابرات  </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: کلمات مرکب با «خوش» ===== -->
+        <div class="section">
+            <h2>🌸 کلمات مرکب با «خوش»</h2>
+            <div class="highlight-pink">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>خوش‌قیافه</td><td>کسی که قیافه‌ی خوبی دارد [citation:2]</td></tr>
+                        <tr><td>خوش‌حال</td><td>کسی که حال خوبی دارد [citation:2]</td></tr>
+                        <tr><td>خوش‌مزه</td><td>غذایی که مزه‌ی خوبی دارد [citation:2]</td></tr>
+                        <tr><td>خوش‌بو</td><td>گلی که بوی خوبی دارد [citation:2]</td></tr>
+                        <tr><td>خوش‌اندام</td><td>کسی که اندام خوبی دارد</td></tr>
+                        <tr><td>خوش‌منظر</td><td>چهره‌ی زیبا</td></tr>
+                        <tr><td>خوش‌اخلاق</td><td>خوش‌برخورد</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>💡 نکته:</strong> در همه این کلمات، «خوش» به معنای «خوب» یا «نیک» است [citation:2].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: پاسخ سوالات کتاب ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۶۸)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> زمانی که جبرئیل به خانه‌ی رسول خدا آمد، خانه بوی بهشت گرفت [citation:2].</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong> [citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> جبرئیل برای مراسم عروسی حضرت فاطمه(س)، یک پیراهن هدیه آورد [citation:2].</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong> [citation:2]</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۶۸)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> چرا زمانی که خبر بخشیدن پیراهن عروسی به حضرت محمّد(ص) و حضرت علی(ع) رسید، خوشحال شدند؟ [citation:2]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> چون حضرت فاطمه(س) آنچه را که خودش دوست داشت، به یک نیازمند بخشیده بود و این کار باعث خوشحالی خداوند و رسولش شد [citation:2] .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> آیا تاکنون چیزی را که خیلی دوست داشته‌ای، به دیگران بخشیده‌ای؟ [citation:2]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> بله، من کتابی را که خیلی دوست داشتم به یکی از دوستانم بخشیدم تا از آن لذت ببرد [citation:2] .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> جبرئیل چه پیغامی برای رسول خدا(ص) آورده بود؟ [citation:2]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> او گفت: «ای رسول خدا! خداوند به تو سلام رساند و به من فرمان داد که به حضرت فاطمه(س) سلام برسانم و این لباس سبز بهشتی را برای او بیاورم.» همچنین آیه‌ای از قرآن آورد که می‌فرماید: هرگز سعادتمند نخواهید شد، مگر این که چیزی را که دوست دارید، به نیازمندان ببخشید [citation:2] .</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۶۸)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به کلمه‌های زیر دقت کن و جاهای خالی را پر کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:2] <br>
+                    • انسان خوش‌قیافه، کسی است که <strong>قیافه‌ی خوبی</strong> دارد.<br>
+                    • انسان خوش‌حال، کسی است که <strong>حال خوبی</strong> دارد.<br>
+                    • غذای خوش‌مزه، غذایی است که <strong>مزه‌ی خوبی</strong> دارد.<br>
+                    • گل خوش‌بو گلی است که <strong>بوی خوبی</strong> دارد.
+                </div>
+            </div>
+
+            <h3>📌 نگاه کن و بگو (صفحه ۶۹)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به تصویرها با دقّت نگاه کن. موضوع آنها چیست؟ حالا یکی از تصویرها را انتخاب کن و درباره‌ی آن صحبت کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:2] <br>
+                    همه تصاویر درباره کارهایی است که سفارش شده با حضور و همکاری یکدیگر انجام دهیم.<br>
+                    <strong>تصویر اول:</strong> درباره برگزاری نماز جماعت است. فاطمه همراه مادرش نماز را به جماعت می‌خوانند.<br>
+                    <strong>تصویر دوم:</strong> درباره‌ی حاضر شدن همه‌ی اعضای خانواده سر سفره افطار و دعا و قرآن خواندن قبل از افطار است.<br>
+                    <strong>تصویر سوم:</strong> درباره تلاوت و آموزش قرآن کریم است که فاطمه با دوستانش مشغول تلاوت و یادگیری قرآن هستند.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>حضرت، پیراهن، لطیف، ضعیف، فقیر، کهنه، عروسی، هرگز، سعادتمند، نیازمندان، دعا، جبرئیل، عطر، بهشتی، بپوشد، فرمودند، فرمان، کلام، قامت، سکوت، همهمه، زمزمه، فوری، جاری، نخست  </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: شعر «لحظه‌ی سبز دعا» ===== -->
+        <div class="section">
+            <h2>📜 شعر «لحظه‌ی سبز دعا»</h2>
+            <div class="highlight-gold">
+                <p style="text-align:center; font-size:1.1rem; line-height:2.5;">
+                    قیام، رکوع، سجود<br>
+                    لب از شکر تو گشود<br>
+                    غرق دعا و نماز<br>
+                    قامت خود را به سجود<br>
+                    ماهتاب است و نماز<br>
+                    سجده‌ام را به تو باد<br>
+                    همهمه‌ی عشق و نیاز<br>
+                    سکوت را می‌شکند
+                </p>
+                <p><strong>معنی کلمات شعر:</strong>  </p>
+                <p>• <strong>قیام:</strong> ایستادن در نماز</p>
+                <p>• <strong>رکوع:</strong> خم شدن در نماز</p>
+                <p>• <strong>غرق:</strong> فرو رفتن در آب (در اینجا یعنی غرق در دعا)</p>
+                <p>• <strong>قامت:</strong> قد، قامت انسان در نماز</p>
+                <p>• <strong>همهمه:</strong> سر و صدا، شلوغی [citation:3]</p>
+                <p>• <strong>سکوت:</strong> خاموشی [citation:3]</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس ما را با مفهوم <strong>بخشش و ایثار</strong> در راه خدا و کمک به نیازمندان آشنا می‌کند. حضرت فاطمه(س) با بخشیدن لباس عروسی خود به یک زن فقیر، نشان داد که <strong>دوست داشتن دیگران و کمک به آنان</strong> از هر چیز دیگری ارزشمندتر است. خداوند نیز با هدیه‌ای بهشتی، این کار نیک را پاداش داد [citation:2].</p>
+                <p>آیه‌ی قرآن <strong>«هرگز سعادتمند نخواهید شد، مگر این که چیزی را که دوست دارید، به نیازمندان ببخشید»</strong> [citation:2] ، مهم‌ترین پیام این درس است که به ما یادآوری می‌کند، <strong>بخشش</strong> باید از دل‌پسندیده‌ترین داشته‌هایمان باشد.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 12: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۸ (پیراهن بهشتی):</strong></p>
+                <p>• <strong>موضوع:</strong> بخشش و از خودگذشتگی</p>
+                <p>• <strong>شخصیت‌های اصلی:</strong> حضرت فاطمه(س)، پیامبر اکرم(ص)، حضرت علی(ع)، جبرئیل</p>
+                <p>• <strong>پیام درس:</strong> هرگز به سعادت نمی‌رسید، مگر آنکه از آنچه دوست دارید ببخشید</p>
+                <p>• <strong>کلمات مرکب:</strong> خوش‌قیافه، خوش‌حال، خوش‌مزه، خوش‌بو</p>
+                <p>• <strong>متضادهای مهم:</strong> نو/کهنه، ضعیف/قوی، فقیر/ثروتمند</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> چرا حضرت فاطمه(س) لباس عروسی خود را به زن فقیر بخشید؟</p>
+                <p><strong>۲.</strong> جبرئیل چه پیغامی برای پیامبر آورد؟</p>
+                <p><strong>۳.</strong> هم‌خانواده کلمه «لطیف» چیست؟</p>
+                <p><strong>۴.</strong> متضاد کلمه «ضعیف» چیست؟</p>
+                <p><strong>۵.</strong> کلمات مرکب با «خوش» را نام ببرید و معنی هر کدام را بگویید.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

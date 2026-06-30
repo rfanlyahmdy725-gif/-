@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی دوم | درس ۱۴: پرچم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin: 15px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71 !important;
+            background: rgba(46, 204, 113, 0.2) !important;
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c !important;
+            background: rgba(231, 76, 60, 0.2) !important;
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .quiz-option.disabled:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .word-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .word-card .word {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .word-card .meaning {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .grammar-box {
+            background: rgba(155, 89, 182, 0.08);
+            border-right: 4px solid #9b59b6;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .spelling-box {
+            background: rgba(52, 152, 219, 0.08);
+            border-right: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            .quiz-option { padding: 10px 15px; font-size: 0.9rem; }
+            .word-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .word-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi2.html" class="back-btn">← بازگشت به فارسی دوم</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>🇮🇷 درس ۱۴</h1>
+            <p>پرچم</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی کامل درس ===== -->
+        <div class="section">
+            <h2>🇮🇷 معرفی کامل درس</h2>
+            <p>درس چهاردهم فارسی دوم با عنوان <strong>«پرچم»</strong> دربارهٔ <strong>پرچم ایران</strong> و <strong>اهمیت آن به عنوان نماد ملی</strong> است. پرچم هر کشور نشانهٔ <strong>هویت، استقلال و سربلندی</strong> آن کشور است . پرچم ایران از <strong>سه رنگ سبز، سفید و سرخ</strong> تشکیل شده و در وسط آن کلمهٔ <strong>«الله»</strong> به شکل <strong>گل لاله</strong> نقش بسته است که نماد <strong>ایمان به خدا و خون شهیدان</strong> است .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>پرچم ایران</strong> و رنگ‌های آن
+                <br>• شناخت <strong>معنای هر رنگ</strong> در پرچم ایران
+                <br>• آشنایی با <strong>نشانهٔ «الله»</strong> در وسط پرچم
+                <br>• یادگیری <strong>کلمات هم‌معنی</strong> و <strong>متضاد</strong>
+                <br>• آشنایی با <strong>پسوند «ی»</strong> و واژه‌سازی با آن (ایرانی، سنگی، چوبی)
+                <br>• تقویت <strong>احساس وطندوستی</strong> و <strong>افتخار به میهن</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue">
+                <p>صبحگاهی، امین و پدرش از خانه خارج شدند. نسیم ملایمی می‌وزید. امین نگاهی به پرچم مدرسه کرد و گفت: «پدر! پرچم ایران چه قدر قشنگ است!» پدرش گفت: «بله، امین! پرچم ایران سه رنگ دارد: سبز، سفید و سرخ. رنگ سبز نشانهٔ سرسبزی و آبادانی کشور ماست. رنگ سفید نشانهٔ صلح و دوستی است. رنگ سرخ نشانهٔ فداکاری و ایثار مردم ایران است.»</p>
+                <p>امین پرسید: «آن نوشتهٔ وسط پرچم چیست؟» پدرش گفت: «آن کلمهٔ «الله» است که به شکل گل لاله دیده می‌شود و نشانهٔ خون شهیدان و ایمان به خداست.» امین گفت: «پس پرچم ما نشانهٔ همه چیزهای خوب است!» پدرش لبخند زد و گفت: «بله، پس به پرچم کشورمان احترام بگذاریم و به آن افتخار کنیم.»</p>
+            </div>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem;">✏️ درس چهاردهم - پرچم</p>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📝 معنی کلمات مهم درس</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">برای درک بهتر متن، معنی کلمات جدید را بدانیم</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">پرچم</div>
+                    <div class="meaning">نشانهٔ رسمی یک کشور</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">صبحگاهی</div>
+                    <div class="meaning">وقت صبح، هنگام صبح</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نسیم</div>
+                    <div class="meaning">باد ملایم و خنک</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">قشنگ</div>
+                    <div class="meaning">زیبا، خوشگل</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سبز</div>
+                    <div class="meaning">رنگ گیاهان</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سفید</div>
+                    <div class="meaning">رنگ روشن و پاک</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سرخ</div>
+                    <div class="meaning">قرمز، رنگ آتش</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آبادانی</div>
+                    <div class="meaning">رونق و پیشرفت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">صلح</div>
+                    <div class="meaning">آشتی، دوستی، نبود جنگ</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">فداکاری</div>
+                    <div class="meaning">از خودگذشتگی، ایثار</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">ایثار</div>
+                    <div class="meaning">گذشتن از جان و مال برای دیگران</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">شهیدان</div>
+                    <div class="meaning">کسانی که در راه وطن جان خود را از دست داده‌اند</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">لاله</div>
+                    <div class="meaning">گلی زیبا و سرخ رنگ</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">احترام</div>
+                    <div class="meaning">بزرگداشت، حرمت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">افتخار</div>
+                    <div class="meaning">سربلندی، فخر</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «نسیم» یعنی «باد ملایم» و «سرخ» یعنی «قرمز». این کلمات در متن درس به کار رفته‌اند. <strong>«صلح»</strong> یعنی «آشتی و دوستی» و مخالف آن «جنگ» است .
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: کلمات هم‌معنی (مترادف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات هم‌معنی (مترادف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی یکسان یا نزدیک به هم دارند </p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">پرچم</div>
+                    <div class="meaning">بیرق، درفش، رایت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نسیم</div>
+                    <div class="meaning">باد ملایم</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">قشنگ</div>
+                    <div class="meaning">زیبا، خوشگل</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سرخ</div>
+                    <div class="meaning">قرمز، سرخ فام</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">صلح</div>
+                    <div class="meaning">آشتی، دوستی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">فداکاری</div>
+                    <div class="meaning">ایثار، گذشت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آبادانی</div>
+                    <div class="meaning">رونق، پیشرفت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">احترام</div>
+                    <div class="meaning">بزرگداشت، حرمت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">وسط</div>
+                    <div class="meaning">میان، حد فاصل</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سربلندی</div>
+                    <div class="meaning">افتخار، سرافرازی</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «سرخ» یعنی «قرمز» و «صلح» یعنی «آشتی و دوستی». «سربلندی» یعنی «افتخار و سرافرازی» .
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: کلمات متضاد (مخالف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات متضاد (مخالف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی مخالف یکدیگر دارند </p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">صلح</div>
+                    <div class="meaning">≠ جنگ</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سربلندی</div>
+                    <div class="meaning">≠ سرافکندگی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سفید</div>
+                    <div class="meaning">≠ سیاه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">زیبا</div>
+                    <div class="meaning">≠ زشت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آهسته</div>
+                    <div class="meaning">≠ تند</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">گذشته</div>
+                    <div class="meaning">≠ آینده</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">داخل</div>
+                    <div class="meaning">≠ خارج</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">صبحگاهی</div>
+                    <div class="meaning">≠ شامگاهی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آزادی</div>
+                    <div class="meaning">≠ اسارت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">بله</div>
+                    <div class="meaning">≠ خیر</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «صلح» یعنی «آشتی» و مخالف آن «جنگ» است. «سربلندی» یعنی «افتخار» و مخالف آن «سرافکندگی» است .
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: کلمات هم‌خانواده ===== -->
+        <div class="section">
+            <h2>🔗 کلمات هم‌خانواده</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که از یک ریشه هستند و به هم مرتبط می‌باشند </p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">پرچم</div>
+                    <div class="meaning">پرچم‌دار</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سبز</div>
+                    <div class="meaning">سبزی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سفید</div>
+                    <div class="meaning">سفیدی، سفید کردن</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">سرخ</div>
+                    <div class="meaning">سرخی، سرخ رنگ</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">صلح</div>
+                    <div class="meaning">صلح‌آمیز، صلح‌طلب</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">شهید</div>
+                    <div class="meaning">شهادت، شهیدان</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">احترام</div>
+                    <div class="meaning">احترام‌گذاشتن، محترم</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «شهید» و «شهادت» هم‌خانواده هستند. «صلح» و «صلح‌آمیز» نیز از یک ریشه می‌باشند .
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: دستور زبان - پسوند «ی» ===== -->
+        <div class="section">
+            <h2>📝 دستور زبان - پسوند «ی»</h2>
+
+            <div class="grammar-box">
+                <h3 style="color:#9b59b6; font-size:1.1rem; margin-bottom:10px;">🔹 پسوند «ی» (نسبت)</h3>
+                <p><strong>پسوند «ی»</strong> به آخر برخی کلمات اضافه می‌شود و به معنی <strong>«منسوب به»</strong> یا <strong>«اهل آن مکان یا ساخته شده از آن جنس»</strong> است :</p>
+                <br>
+                <p><strong>مکان:</strong></p>
+                <p>• <strong>ایران + ی</strong> = ایرانی (اهل ایران)</p>
+                <p>• <strong>یزد + ی</strong> = یزدی (اهل یزد)</p>
+                <p>• <strong>تبریز + ی</strong> = تبریزی (اهل تبریز)</p>
+                <p>• <strong>سیستان + ی</strong> = سیستانی (اهل سیستان)</p>
+                <br>
+                <p><strong>جنس و ماده:</strong></p>
+                <p>• <strong>آهن + ی</strong> = آهنی (ساخته شده از آهن) </p>
+                <p>• <strong>چوب + ی</strong> = چوبی (ساخته شده از چوب) </p>
+                <p>• <strong>سنگ + ی</strong> = سنگی (ساخته شده از سنگ)</p>
+                <p>• <strong>فلز + ی</strong> = فلزی (ساخته شده از فلز)</p>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> با اضافه کردن پسوند «ی» به آخر کلمات، صفت‌های جدید ساخته می‌شود. مثلاً «ایرانی» یعنی «اهل ایران» و «چوبی» یعنی «ساخته شده از چوب» .
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: معنی رنگ‌های پرچم ایران ===== -->
+        <div class="section">
+            <h2>🔴 معنی رنگ‌های پرچم ایران</h2>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:15px; margin:15px 0;">
+                <div style="background:rgba(46,204,113,0.15); border:1px solid #2ecc71; border-radius:12px; padding:15px; text-align:center;">
+                    <div style="width:40px; height:40px; background:#2ecc71; border-radius:5px; margin:0 auto;"></div>
+                    <h3 style="color:#2ecc71; font-size:1rem; margin-top:10px;">🟢 سبز</h3>
+                    <p style="color:rgba(255,255,255,0.7); font-size:0.85rem;">نشانهٔ سرسبزی، آبادانی و امید است .</p>
+                </div>
+                <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.3); border-radius:12px; padding:15px; text-align:center;">
+                    <div style="width:40px; height:40px; background:#ffffff; border-radius:5px; margin:0 auto; border:1px solid rgba(255,255,255,0.1);"></div>
+                    <h3 style="color:#ffffff; font-size:1rem; margin-top:10px;">⚪ سفید</h3>
+                    <p style="color:rgba(255,255,255,0.7); font-size:0.85rem;">نشانهٔ صلح، دوستی و پاکی است .</p>
+                </div>
+                <div style="background:rgba(231,76,60,0.15); border:1px solid #e74c3c; border-radius:12px; padding:15px; text-align:center;">
+                    <div style="width:40px; height:40px; background:#e74c3c; border-radius:5px; margin:0 auto;"></div>
+                    <h3 style="color:#e74c3c; font-size:1rem; margin-top:10px;">🔴 سرخ</h3>
+                    <p style="color:rgba(255,255,255,0.7); font-size:0.85rem;">نشانهٔ فداکاری، ایثار و خون شهیدان است .</p>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> کلمهٔ «الله» در وسط پرچم به شکل <strong>گل لاله</strong> طراحی شده است که هم نماد <strong>خون شهیدان</strong> است و هم نشانهٔ <strong>ایمان به خدا</strong> و یکتاپرستی .
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: کلمات املایی مهم ===== -->
+        <div class="section">
+            <h2>📝 کلمات املایی مهم</h2>
+            <div class="spelling-box">
+                <h3 style="color:#3498db; font-size:1.1rem; margin-bottom:10px;">🔹 کلمات پرکاربرد و املایی درس</h3>
+                <p>این کلمات را با دقت بخوانید و بنویسید :</p>
+                <br>
+                <p>• <strong>پرچم</strong> (با «پ» و «ر» و «چ» و «م»)</p>
+                <p>• <strong>صبحگاهی</strong> (با «ص» و «ب» و «ح» و «گ» و «ا» و «ه» و «ی»)</p>
+                <p>• <strong>نسیم</strong> (با «ن» و «س» و «ی» و «م»)</p>
+                <p>• <strong>قشنگ</strong> (با «ق» و «ش» و «ن» و «گ»)</p>
+                <p>• <strong>آبادانی</strong> (با «آ» و «ب» و «ا» و «د» و «ا» و «ن» و «ی»)</p>
+                <p>• <strong>فداکاری</strong> (با «ف» و «د» و «ا» و «ک» و «ا» و «ر» و «ی»)</p>
+                <p>• <strong>ایثار</strong> (با «ا» و «ی» و «ث» و «ا» و «ر»)</p>
+                <p>• <strong>شهیدان</strong> (با «ش» و «ه» و «ی» و «د» و «ا» و «ن»)</p>
+                <p>• <strong>لاله</strong> (با «ل» و «ا» و «ل» و «ه»)</p>
+                <p>• <strong>احترام</strong> (با «ا» و «ح» و «ت» و «ر» و «ا» و «م»)</p>
+                <p>• <strong>ایرانی</strong> (با «ا» و «ی» و «ر» و «ا» و «ن» و «ی»)</p>
+                <p>• <strong>تبریزی</strong> (با «ت» و «ب» و «ر» و «ی» و «ز» و «ی»)</p>
+                <p>• <strong>چوبی</strong> (با «چ» و «و» و «ب» و «ی»)</p>
+                <p>• <strong>آهنی</strong> (با «آ» و «ه» و «ن» و «ی»)</p>
+                <p>• <strong>فلزی</strong> (با «ف» و «ل» و «ز» و «ی»)</p>
+            </div>
+            <div class="highlight-blue">
+                <strong>💡 نکته املایی:</strong> کلماتی مانند «صبحگاهی» با «ص» و «ح» نوشته می‌شود. «ایثار» با «ث» نوشته می‌شود. «فداکاری» با «ف» و «د» و «ک» نوشته می‌شود.
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: جمله‌سازی با کلمات جدید ===== -->
+        <div class="section">
+            <h2>📝 جمله‌سازی با کلمات جدید</h2>
+
+            <div class="example-box">
+                <div class="label">📌 با کلمات جدید جمله بساز:</div>
+                <p>• <strong>پرچم</strong> ایران نماد وحدت و سربلندی کشور ماست.</p>
+                <p>• <strong>صبحگاهی</strong>، امین و پدرش از خانه خارج شدند.</p>
+                <p>• <strong>نسیم</strong> ملایمی می‌وزید و هوا خنک بود.</p>
+                <p>• پرچم ایران سه رنگ دارد: سبز، سفید و سرخ.</p>
+                <p>• رنگ سبز نشانهٔ سرسبزی و <strong>آبادانی</strong> است.</p>
+                <p>• رنگ سفید نشانهٔ <strong>صلح</strong> و دوستی است.</p>
+                <p>• رنگ سرخ نشانهٔ <strong>فداکاری</strong> و <strong>ایثار</strong> مردم ایران است.</p>
+                <p>• کلمهٔ «الله» در وسط پرچم نشانهٔ خون <strong>شهیدان</strong> است.</p>
+                <p>• ما به پرچم کشورمان <strong>احترام</strong> می‌گذاریم.</p>
+                <p>• <strong>ایرانی</strong> یعنی کسی که اهل ایران است.</p>
+                <p>• این میز <strong>چوبی</strong> است.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: سوالات تشریحی ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۱:</strong> پرچم ایران چند رنگ دارد و هر رنگ نشانهٔ چیست؟ </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ جواب: پرچم ایران سه رنگ دارد: سبز (نشانهٔ سرسبزی، آبادانی و امید)، سفید (نشانهٔ صلح و دوستی) و سرخ (نشانهٔ فداکاری، ایثار و خون شهیدان) .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۲:</strong> کلمهٔ «الله» در وسط پرچم چه معنایی دارد و به شکل چیست؟ </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ جواب: کلمهٔ «الله» در وسط پرچم به شکل گل لاله طراحی شده است و نشانهٔ خون شهیدان، ایمان به خدا و یکتاپرستی است .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۳:</strong> چرا باید به پرچم کشورمان احترام بگذاریم؟ </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ جواب: چون پرچم نماد آزادی، هویت، استقلال و سربلندی کشور ماست و نشان دهندهٔ وحدت و افتخار مردم ایران است .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۴:</strong> «پسوند ی» یعنی چه و چه کاربردی دارد؟ چند مثال بزن. </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">✅ جواب: پسوند «ی» به آخر کلمات اضافه می‌شود و به معنی «منسوب به» یا «اهل آن مکان» است. مثل: ایرانی (اهل ایران)، یزدی (اهل یزد)، چوبی (ساخته شده از چوب). </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۵:</strong> هم‌معنی کلمه «نسیم» چیست؟ </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">✅ جواب: هم‌معنی «نسیم»، «باد ملایم» است. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۶:</strong> متضاد کلمه «صلح» چیست؟ </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">✅ جواب: متضاد «صلح»، «جنگ» است. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۷:</strong> چه چیزی باعث شد امین نسبت به پرچم احساس بهتری داشته باشد؟ </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">✅ جواب: وقتی پدرش معنی رنگ‌های پرچم و نشانهٔ وسط آن را برایش توضیح داد، امین پرچم را بهتر شناخت و احساس بهتری نسبت به آن پیدا کرد .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۸:</strong> تو چگونه از میهن خود دفاع می‌کنی؟ </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">✅ جواب: با درست درس خواندن، رعایت قوانین، تلاش برای آبادانی کشور، احترام به پرچم و نشان دادن عشق به میهن .</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 12: سوالات تستی ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">گزینه درست رو انتخاب کن! ✅ سبز = درست | ❌ قرمز = اشتباه</p>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۱:</strong> هم‌معنی کلمه «نسیم» چیست؟ </p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> طوفان</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> باد ملایم </div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> باران</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> برف</div>
+                </div>
+                <div id="q1-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۲:</strong> کدام رنگ پرچم ایران نشانهٔ صلح و دوستی است؟ </p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> سبز</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> سفید </div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> سرخ</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> آبی</div>
+                </div>
+                <div id="q2-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۳:</strong> متضاد کلمه «صلح» چیست؟ </p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> دوستی</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> آشتی</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> جنگ </div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> محبت</div>
+                </div>
+                <div id="q3-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۴:</strong> کدام یک از موارد زیر با پسوند «ی» ساخته شده است؟ </p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> ایرانی </div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> پرچم</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> نسیم</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> صبحگاهی</div>
+                </div>
+                <div id="q4-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۵:</strong> کلمهٔ «الله» در وسط پرچم به شکل چیست؟ </p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> ستاره</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> خورشید</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> هلال</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> گل لاله </div>
+                </div>
+                <div id="q5-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 13: داستان کوتاه ===== -->
+        <div class="section">
+            <h2>📖 داستان کوتاه</h2>
+            <div class="highlight-gold">
+                <p><strong>«پرچم ایران»</strong></p>
+                <p>صبحگاهی، امین و پدرش از خانه خارج شدند. نسیم ملایمی می‌وزید. امین نگاهی به پرچم مدرسه کرد و گفت: «پدر! پرچم ایران چه قدر قشنگ است!» پدرش گفت: «بله، امین! پرچم ایران سه رنگ دارد: سبز، سفید و سرخ. رنگ سبز نشانهٔ سرسبزی و آبادانی کشور ماست. رنگ سفید نشانهٔ صلح و دوستی است. رنگ سرخ نشانهٔ فداکاری و ایثار مردم ایران است.» </p>
+                <p>امین پرسید: «آن نوشتهٔ وسط پرچم چیست؟» پدرش گفت: «آن کلمهٔ «الله» است که به شکل گل لاله دیده می‌شود و نشانهٔ خون شهیدان و ایمان به خداست.» امین گفت: «پس پرچم ما نشانهٔ همه چیزهای خوب است!» پدرش لبخند زد و گفت: «بله، پس به پرچم کشورمان احترام بگذاریم و به آن افتخار کنیم.» </p>
+                <p style="margin-top:10px;"><strong>نتیجه:</strong> پرچم ایران نماد هویت، استقلال، افتخار و وحدت ماست و باید به آن احترام بگذاریم. </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 14: نکات مهم ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ <strong>پرچم ایران</strong> سه رنگ دارد: سبز (سرسبزی و آبادانی)، سفید (صلح و دوستی)، سرخ (فداکاری و ایثار) .</li>
+                <li>✅ کلمهٔ <strong>«الله»</strong> در وسط پرچم به شکل <strong>گل لاله</strong> نشانهٔ خون شهیدان و ایمان به خداست .</li>
+                <li>✅ پرچم نماد <strong>هویت، استقلال، آزادی و سربلندی</strong> کشور است .</li>
+                <li>✅ <strong>پسوند «ی»</strong> به معنی «منسوب به» یا «اهل آن مکان» است. (ایرانی، یزدی، چوبی) .</li>
+                <li>✅ <strong>هم‌معنی‌های مهم:</strong> نسیم=باد ملایم، سرخ=قرمز، صلح=آشتی .</li>
+                <li>✅ <strong>متضادهای مهم:</strong> صلح ≠ جنگ، سربلندی ≠ سرافکندگی .</li>
+                <li>✅ ما باید به پرچم کشورمان <strong>احترام</strong> بگذاریم و به آن <strong>افتخار</strong> کنیم .</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 15: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱۴ (پرچم):</strong></p>
+                <p>• <strong>رنگ‌های پرچم ایران:</strong> سبز (سرسبزی)، سفید (صلح)، سرخ (فداکاری) </p>
+                <p>• <strong>نشانهٔ وسط پرچم:</strong> کلمهٔ «الله» به شکل گل لاله (خون شهیدان و ایمان به خدا) </p>
+                <p>• <strong>هم‌معنی‌ها:</strong> نسیم=باد ملایم، سرخ=قرمز، صلح=آشتی </p>
+                <p>• <strong>متضادها:</strong> صلح ≠ جنگ، سربلندی ≠ سرافکندگی </p>
+                <p>• <strong>پسوند «ی»:</strong> ایرانی، یزدی، چوبی، آهنی </p>
+                <p>• <strong>نکته اخلاقی:</strong> احترام به پرچم و افتخار به میهن </p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۱۰ نکته طلایی برای شب امتحان:</p>
+                <p><strong>۱.</strong> پرچم ایران سه رنگ دارد.</p>
+                <p><strong>۲.</strong> سبز = سرسبزی و آبادانی.</p>
+                <p><strong>۳.</strong> سفید = صلح و دوستی.</p>
+                <p><strong>۴.</strong> سرخ = فداکاری و ایثار.</p>
+                <p><strong>۵.</strong> «الله» = نشانهٔ خون شهیدان.</p>
+                <p><strong>۶.</strong> «الله» به شکل گل لاله است.</p>
+                <p><strong>۷.</strong> نسیم = باد ملایم.</p>
+                <p><strong>۸.</strong> صلح ≠ جنگ.</p>
+                <p><strong>۹.</strong> ایرانی = اهل ایران.</p>
+                <p><strong>۱۰.</strong> ما به پرچم افتخار می‌کنیم.</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(0,200,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(0,200,0,0.2);">
+                <p style="color:#2ecc71;">📌 ۸ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> پرچم ایران چند رنگ دارد و هر رنگ نشانهٔ چیست؟ </p>
+                <p><strong>۲.</strong> کلمهٔ «الله» در وسط پرچم چه معنایی دارد و به شکل چیست؟ </p>
+                <p><strong>۳.</strong> چرا باید به پرچم کشورمان احترام بگذاریم؟ </p>
+                <p><strong>۴.</strong> «پسوند ی» یعنی چه و چه کاربردی دارد؟ چند مثال بزن. </p>
+                <p><strong>۵.</strong> هم‌معنی کلمه «نسیم» چیست؟ </p>
+                <p><strong>۶.</strong> متضاد کلمه «صلح» چیست؟ </p>
+                <p><strong>۷.</strong> چه چیزی باعث شد امین نسبت به پرچم احساس بهتری داشته باشد؟ </p>
+                <p><strong>۸.</strong> تو چگونه از میهن خود دفاع می‌کنی؟ </p>
+            </div>
+        </div>
+
+        <!-- ===== فایل محافظت از کپی ===== -->
+        <script src="js/protect.js"></script>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        function checkOption(element) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = container.parentElement.querySelector('.quiz-result');
+
+            if (container.classList.contains('answered')) return;
+
+            container.classList.add('answered');
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            const selectedValue = parseInt(element.dataset.value);
+
+            options.forEach(opt => {
+                const value = parseInt(opt.dataset.value);
+                if (value === correct) {
+                    opt.classList.add('correct');
+                } else if (opt === element && value !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            resultDiv.classList.add('show');
+            if (selectedValue === correct) {
+                resultDiv.className = 'quiz-result show pass';
+                resultDiv.textContent = '✅ آفرین! پاسخ درست است! 🎉';
+            } else {
+                resultDiv.className = 'quiz-result show fail';
+                resultDiv.textContent = '❌ پاسخ اشتباه! گزینه درست: ' + String.fromCharCode(64 + correct);
+            }
+        }
+
+        function resetAllQuizzes() {
+            document.querySelectorAll('.quiz-options').forEach(container => {
+                container.classList.remove('answered');
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                });
+            });
+            document.querySelectorAll('.quiz-result').forEach(el => {
+                el.className = 'quiz-result';
+                el.textContent = '';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    checkOption(this);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

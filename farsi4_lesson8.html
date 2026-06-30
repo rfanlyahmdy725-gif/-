@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۸: درس آزاد (۱)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🗺️ درس ۸: درس آزاد (۱)</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس هشتم و نهم کتاب فارسی پایه چهارم، <strong>«درس آزاد»</strong> نام دارند. این دو درس فرصتی هستند تا دانش‌آموزان با موضوعات متنوع فرهنگی و اجتماعی آشنا شوند و درباره‌ی آنها تحقیق و گفت‌وگو کنند. در درس ۸، تمرکز بر روی موضوعاتی مانند <strong>شب یلدا</strong>، <strong>سوغات شهرهای ایران</strong> و <strong>مشاغل قدیمی و محلی</strong> است .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>فرهنگ و آداب و رسوم</strong> ایرانی
+                <br>• شناخت <strong>سوغات و صنایع دستی</strong> شهرهای مختلف ایران
+                <br>• آشنایی با <strong>مشاغل قدیمی و محلی</strong> و اهمیت آنها
+                <br>• تقویت مهارت <strong>تحقیق و جمع‌آوری اطلاعات</strong>
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: شب یلدا ===== -->
+        <div class="section">
+            <h2>🌙 شب یلدا</h2>
+            <div class="highlight-blue">
+                <p><strong>📌 شب یلدا (شب چله) چیست؟</strong></p>
+                <p>شب یلدا، <strong>بلندترین شب سال</strong> است که در <strong>آخرین شب پاییز</strong> (۳۰ آذر) واقع می‌شود . ایرانیان از دیرباز این شب را جشن می‌گیرند و دور هم جمع می‌شوند تا با <strong>خواندن شاهنامه، حافظ و قصه‌گویی</strong>، این شب طولانی را به صبح برسانند .</p>
+                <p><strong>خوراکی‌های شب یلدا:</strong> هندوانه، انار، آجیل و شیرینی از خوراکی‌های اصلی این شب هستند که هر کدام نماد و مفهوم خاصی دارند .</p>
+            </div>
+
+            <div class="highlight-gold">
+                <p><strong>💡 نکته مهم:</strong> شب یلدا یکی از کهن‌ترین جشن‌های ایرانی است که نشانه <strong>همبستگی و پیوند خانواده</strong> در فرهنگ ایرانی می‌باشد .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: سوغات شهرهای ایران ===== -->
+        <div class="section">
+            <h2>🎁 سوغات شهرهای ایران</h2>
+            <div class="highlight-green">
+                <p>هر شهر ایران، <strong>سوغات و صنایع دستی</strong> مخصوص به خود دارد که نشانه‌ی <strong>فرهنگ و هنر</strong> آن منطقه است . در این بخش، با تعدادی از آنها آشنا می‌شویم :</p>
+                <ul>
+                    <li><strong>اصفهان:</strong> گز، پولکی، قلم‌زنی، مینیاتور </li>
+                    <li><strong>تبریز:</strong> نقل تبریز، کلوچه، صنایع دستی چرم </li>
+                    <li><strong>یزد:</strong> شیرینی‌های سنتی، پارچه‌های زیلو، سفال </li>
+                    <li><strong>گیلان و مازندران:</strong> برنج، چای، ترشیجات، صنایع چوبی </li>
+                    <li><strong>کردستان:</strong> کلاش (گیوه)، صنایع دستی چوبی </li>
+                    <li><strong>خراسان:</strong> زعفران، پسته، فرش دست‌باف </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: مشاغل قدیمی و محلی ===== -->
+        <div class="section">
+            <h2>🛠️ مشاغل قدیمی و محلی</h2>
+            <div class="highlight-purple">
+                <p>در گذشته، بسیاری از مشاغل با <strong>دست و هنر</strong> انسان‌ها انجام می‌شد . امروزه با پیشرفت تکنولوژی، برخی از این مشاغل کمرنگ شده‌اند، اما هنوز هم در بعضی نقاط ایران رواج دارند :</p>
+                <ul>
+                    <li><strong>مسگری، آهنگری و چل‌نگری:</strong> ساخت ظروف مسی و آهنی </li>
+                    <li><strong>بافندگی و قالی‌بافی:</strong> تولید فرش و گلیم دست‌باف </li>
+                    <li><strong>کوزه‌گری و سفالگری:</strong> ساخت ظروف سفالی </li>
+                    <li><strong>خیاطی و گلدوزی:</strong> پوشاک سنتی و لباس‌های محلی </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 صفحه ۷۴ و ۷۵</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. بلندترین شب سال چیست و ایرانیان آن را چگونه جشن می‌گیرند؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">📗 <strong>پاسخ:</strong> بلندترین شب سال، <strong>شب یلدا</strong> است. ایرانیان در این شب، <strong>دور هم جمع می‌شوند</strong> و با <strong>خواندن شاهنامه و حافظ، قصه‌گویی و خوردن هندوانه و انار</strong>، این شب طولانی را جشن می‌گیرند .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. هر کدام از خوراکی‌های شب یلدا نماد چیست؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">
+                    📗 <strong>پاسخ:</strong> 
+                    <br>• <strong>هندوانه:</strong> نماد <strong>گرما و شادی</strong> است و یادآور تابستان است.
+                    <br>• <strong>انار:</strong> نماد <strong>برکت و خوشبختی</strong> است.
+                    <br>• <strong>آجیل و شیرینی:</strong> نماد <strong>شادی و فراوانی</strong> هستند.
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. سوغات معروف شهر خود را معرفی کنید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">
+                    📗 <strong>پاسخ نمونه:</strong> 
+                    <br>• <strong>اصفهان:</strong> گز، پولکی، صنایع دستی مانند مینیاتور و قلم‌زنی.
+                    <br>• <strong>تبریز:</strong> نقل تبریز، کلوچه و صنایع چرمی.
+                    <br>• <strong>یزد:</strong> شیرینی‌های سنتی و پارچه‌های زیلو.
+                    <br>• <strong>مازندران:</strong> برنج و مرکبات.
+                    <br>• <strong>کردستان:</strong> کلاش (گیوه) و صنایع چوبی.
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴. یک شغل قدیمی و محلی را معرفی کنید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">
+                    📗 <strong>پاسخ نمونه:</strong> 
+                    <br>یکی از مشاغل قدیمی و محلی، <strong>مسگری</strong> است. در مسگری، افراد با استفاده از مس، ظروف مختلفی مانند دیگ، قابلمه، سینی و ... می‌سازند و آنها را می‌کوبند و شکل می‌دهند .
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: کلمات مهم و املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم و املایی</h2>
+            <div class="highlight-gold">
+                <p>یلدا، چله، انار، هندوانه، آجیل، شاهنامه، حافظ، قصه‌گویی، سوغات، صنایع دستی، مسگری، سفالگری، قالی‌بافی، کلاش، گز، پولکی، نقل، زعفران، پسته، مینیاتور، قلم‌زنی، چرم، سفال، زیلو، برنج، چای، ترشیجات </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>شب یلدا</strong> بلندترین شب سال است .</li>
+                    <li>شب یلدا در <strong>آخرین شب پاییز</strong> (۳۰ آذر) واقع می‌شود .</li>
+                    <li>ایرانیان شب یلدا را با <strong>دور هم جمع شدن</strong> و <strong>خواندن شاهنامه و حافظ</strong> جشن می‌گیرند .</li>
+                    <li>خوراکی‌های اصلی شب یلدا عبارتند از: <strong>هندوانه، انار، آجیل و شیرینی</strong>.</li>
+                    <li>هندوانه نماد <strong>گرما و شادی</strong> است.</li>
+                    <li>انار نماد <strong>برکت و خوشبختی</strong> است.</li>
+                    <li>شب یلدا یکی از <strong>کهن‌ترین جشن‌های ایرانی</strong> است.</li>
+                    <li><strong>سوغات</strong> یعنی چیزی که از سفر برای دیگران آورده می‌شود.</li>
+                    <li><strong>صنایع دستی</strong> یعنی محصولاتی که با دست ساخته می‌شوند.</li>
+                    <li>سوغات معروف <strong>اصفهان</strong>: گز، پولکی، مینیاتور، قلم‌زنی.</li>
+                    <li>سوغات معروف <strong>تبریز</strong>: نقل، کلوچه، صنایع چرمی.</li>
+                    <li>سوغات معروف <strong>یزد</strong>: شیرینی‌های سنتی، پارچه‌های زیلو، سفال.</li>
+                    <li>سوغات معروف <strong>مازندران</strong>: برنج، مرکبات، چای.</li>
+                    <li>سوغات معروف <strong>خراسان</strong>: زعفران، پسته، فرش.</li>
+                    <li>سوغات معروف <strong>کردستان</strong>: کلاش (گیوه) و صنایع چوبی.</li>
+                    <li><strong>مسگری</strong> یکی از مشاغل قدیمی است که در آن ظروف مسی ساخته می‌شود.</li>
+                    <li><strong>قالی‌بافی</strong> یکی از صنایع دستی قدیمی ایران است.</li>
+                    <li><strong>سفالگری</strong> یکی از مشاغل قدیمی است که در آن ظروف سفالی ساخته می‌شود.</li>
+                    <li><strong>کوزه‌گری</strong> یعنی ساختن کوزه از گل.</li>
+                    <li><strong>آهنگری</strong> یعنی ساخت وسایل آهنی.</li>
+                    <li><strong>چل‌نگری</strong> یعنی ساخت وسایل فلزی.</li>
+                    <li>بسیاری از مشاغل قدیمی با <strong>پیشرفت تکنولوژی</strong> کمرنگ شده‌اند.</li>
+                    <li>بعضی از مشاغل قدیمی هنوز هم در برخی نقاط ایران رواج دارند.</li>
+                    <li>مشاغل قدیمی نشانه <strong>فرهنگ و هنر</strong> ایرانیان هستند.</li>
+                    <li><strong>گیوه</strong> (کلاش) نوعی کفش سنتی است که در کردستان ساخته می‌شود.</li>
+                    <li><strong>زیلو</strong> نوعی پارچه‌ی سنتی است که در یزد بافته می‌شود.</li>
+                    <li><strong>گز</strong> نوعی شیرینی سنتی است که در اصفهان تولید می‌شود.</li>
+                    <li><strong>نقل تبریز</strong> یکی از معروف‌ترین شیرینی‌های ایران است.</li>
+                    <li>درس آزاد فرصتی است برای <strong>تحقیق و مطالعه</strong> درباره فرهنگ و آداب و رسوم ایرانی.</li>
+                    <li>حفظ و ترویج <strong>فرهنگ و صنایع دستی</strong> ایرانی، وظیفه همه ماست.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>شب یلدا چه شبی است؟</strong> </li>
+                    <li><strong>خوراکی‌های اصلی شب یلدا را نام ببرید.</strong> </li>
+                    <li><strong>هندوانه در شب یلدا نماد چیست؟</strong> </li>
+                    <li><strong>انار در شب یلدا نماد چیست؟</strong> </li>
+                    <li><strong>چرا شب یلدا را جشن می‌گیرند؟</strong> </li>
+                    <li><strong>سوغات معروف اصفهان، تبریز و یزد را بنویسید.</strong> </li>
+                    <li><strong>سوغات یعنی چه؟</strong> </li>
+                    <li><strong>صنایع دستی یعنی چه؟</strong> </li>
+                    <li><strong>مشاغل قدیمی و محلی را نام ببرید.</strong> </li>
+                    <li><strong>مسگری چیست؟</strong> </li>
+                    <li><strong>چرا بعضی از مشاغل قدیمی از بین رفته‌اند؟</strong> </li>
+                    <li><strong>گیوه (کلاش) متعلق به کدام استان است؟</strong> </li>
+                    <li><strong>زیلو متعلق به کدام استان است؟</strong> </li>
+                    <li><strong>نقل تبریز چه ویژگی‌ای دارد؟</strong> </li>
+                    <li><strong>از درس آزاد چه درسی گرفتی؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۸ (درس آزاد ۱):</strong></p>
+                <p>• <strong>موضوع:</strong> آشنایی با شب یلدا، سوغات شهرهای ایران و مشاغل قدیمی و محلی .</p>
+                <p>• <strong>شب یلدا:</strong> بلندترین شب سال، جشنی باستانی با خوراکی‌های هندوانه، انار، آجیل و شیرینی .</p>
+                <p>• <strong>سوغات شهرها:</strong> اصفهان (گز، پولکی)، تبریز (نقل، کلوچه)، یزد (شیرینی، زیلو)، مازندران (برنج، چای)، خراسان (زعفران، پسته)، کردستان (کلاش) .</p>
+                <p>• <strong>مشاغل قدیمی:</strong> مسگری، آهنگری، سفالگری، قالی‌بافی، کوزه‌گری و چل‌نگری .</p>
+                <p>• <strong>نکته مهم:</strong> حفظ و ترویج فرهنگ و صنایع دستی ایرانی، مسئولیت همه ماست .</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۴: آواز گنجشک</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🐦 درس ۴: آواز گنجشک</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس چهارم کتاب فارسی پایه سوم با عنوان <strong>«آواز گنجشک»</strong> به موضوع <strong>آلودگی صوتی</strong> و راه‌های جلوگیری از آن می‌پردازد . در این درس، دانش‌آموزان با مفهوم آلودگی صوتی، منابع تولید آن و نقش خود در کاهش آن آشنا می‌شوند  .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفهوم <strong>آلودگی صوتی</strong>
+                <br>• شناخت <strong>منابع تولید آلودگی صوتی</strong>
+                <br>• یادگیری <strong>نقش خود در کاهش آلودگی صوتی</strong>
+                <br>• آشنایی با <strong>نشانه‌های نگارشی</strong> (دو نقطه و گیومه)
+                <br>• تقویت <strong>مهارت خواندن</strong> و <strong>درک مطلب</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: خلاصه داستان ===== -->
+        <div class="section">
+            <h2>📝 خلاصه داستان</h2>
+            <div class="highlight-blue">
+                <p>خانم مربی در کلاس درس درباره آلودگی صوتی صحبت می‌کند و از دانش‌آموزان می‌خواهد یک روز کاری کنند که سر و صدا نداشته باشند. خانم مربی به آنها می‌گوید که «هرگونه صدایی که انسان را ناراحت کند، آلودگی صوتی است» . دانش‌آموزان تصمیم می‌گیرند در کلاس آرام باشند و آلودگی صوتی ایجاد نکنند [citation:3].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <p><strong>آلودگی صوتی:</strong> هر صدای بدی که انسان را آزار می‌دهد [citation:2][citation:5]</p>
+                <p><strong>آزرده:</strong> رنجیده، ناراحت [citation:2][citation:5]</p>
+                <p><strong>احوال پرسی:</strong> حال و احوال کسی را پرسیدن [citation:2]</p>
+                <p><strong>اطراف:</strong> دور و بر [citation:2]</p>
+                <p><strong>بی‌صبرانه:</strong> بدون تحمل [citation:2][citation:5]</p>
+                <p><strong>ترقه:</strong> نوعی بمب دست‌ساز کوچک [citation:2][citation:5]</p>
+                <p><strong>تشکچه:</strong> تشک کوچک [citation:2][citation:5]</p>
+                <p><strong>روزنامه دیواری:</strong> نوشته‌ای از مطالب گوناگون که دانش‌آموزان در مدرسه تهیه و بر روی دیوار آویزان می‌کنند [citation:2][citation:5]</p>
+                <p><strong>سکوت:</strong> خاموشی [citation:2][citation:5]</p>
+                <p><strong>فرصت:</strong> وقت مناسب برای انجام دادن کاری [citation:2][citation:5]</p>
+                <p><strong>فشفشه:</strong> نوعی اسباب‌بازی که در آن باروت می‌ریزند و هنگام سوختن به هوا می‌رود و نورافشانی می‌کند [citation:2][citation:5]</p>
+                <p><strong>مشورت:</strong> نظر کسی را خواستن [citation:2][citation:5]</p>
+                <p><strong>منتظر:</strong> چشم به راه [citation:2][citation:5]</p>
+                <p><strong>منظم:</strong> مرتب و با نظم [citation:2][citation:5]</p>
+                <p><strong>نماینده:</strong> کسی که از طرف کسی یا گروهی کاری انجام دهد [citation:2][citation:5]</p>
+                <p><strong>گوش خراش:</strong> صدای بسیار شدید و آزاردهنده [citation:2][citation:5]</p>
+                <p><strong>غصه:</strong> غم و اندوه [citation:2][citation:5]</p>
+                <p><strong>ناراضی:</strong> ناخشنود [citation:2][citation:5]</p>
+                <p><strong>گوش نوازی:</strong> صدای خوشایند و دلنشین  </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>خنده</td><td>گریه [citation:2] </td></tr>
+                        <tr><td>قشنگ</td><td>زشت [citation:2] </td></tr>
+                        <tr><td>پایان</td><td>شروع [citation:2] </td></tr>
+                        <tr><td>آرام</td><td>شلوغ [citation:2] </td></tr>
+                        <tr><td>سکوت</td><td>سر و صدا [citation:2] </td></tr>
+                        <tr><td>خواب</td><td>بیدار [citation:2] </td></tr>
+                        <tr><td>کاهش</td><td>افزایش [citation:2] </td></tr>
+                        <tr><td>گوش خراش</td><td>گوش نواز [citation:2] </td></tr>
+                        <tr><td>غصّه</td><td>شادی [citation:2]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>سلامت</td><td>سلام، سلامتی، سالم [citation:2] </td></tr>
+                        <tr><td>مشورت</td><td>شورا، مشاوره، مشاور [citation:2] </td></tr>
+                        <tr><td>موضوع</td><td>وضع، وضعیت، موضوعات [citation:2] </td></tr>
+                        <tr><td>دقّت</td><td>دقیق [citation:2] </td></tr>
+                        <tr><td>موفق</td><td>موفّقیت [citation:2] </td></tr>
+                        <tr><td>منتظر</td><td>انتظار، انتظارات [citation:2] </td></tr>
+                        <tr><td>خنده</td><td>خندیدن، لبخند [citation:2] </td></tr>
+                        <tr><td>انتخاب</td><td>منتخب، انتخابات [citation:2] </td></tr>
+                        <tr><td>بسیار</td><td>بسی، بسا [citation:2] </td></tr>
+                        <tr><td>مشغول</td><td>شغل، مشاغل [citation:2] </td></tr>
+                        <tr><td>اطراف</td><td>طرف [citation:2]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: پاسخ سوالات کتاب ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۳۹)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> آلودگی صوتی باعث ایجاد کم‌شنوایی در کودکان می‌شود.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong> [citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> انسان‌ها در برطرف کردن آلودگی صوتی، نقشی ندارند.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> [citation:3]</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۳۹)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> چند مورد از انواع آلودگی صوتی را نام ببرید.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">
+                    📗 <strong>پاسخ:</strong> بوق اتومبیل، موتورسیکلت و قطار، صدای جوشکاری و جابه‌جایی میله‌های آهنی در ساختمان‌سازی، صدای فروشندگان در کوچه‌ها و خیابان‌ها، صدای دستگاه‌های حفاری [citation:3].
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> دانش‌آموزان چگونه می‌توانند آلودگی صوتی را در کلاس درس و مدرسه کم کنند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">
+                    📗 <strong>پاسخ:</strong> با رعایت نظم و آرامش، صحبت کردن با صدای آرام و یکی‌یکی صحبت کردن [citation:3].
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> تعریف خانم مربّی از آلودگی صوتی چه بود؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">
+                    📗 <strong>پاسخ:</strong> او گفت: «هرگونه صدایی که انسان را ناراحت کند، آلودگی صوتی است» [citation:3].
+                </div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۴۰)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به این نمودار با دقّت نگاه کن و جاهای خالی را با کلمه‌های مناسب کامل کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    بهداشت ← بهداشتِ من، بهداشتِ ما<br>
+                    بهداشتِ من ← بهداشت مو، <strong>بهداشت بدن</strong>، بهداشت دهان<br>
+                    بهداشتِ ما ← بهداشت مدرسه، <strong>بهداشت منزل</strong>، بهداشت کوچه و خیابان<br>
+                    بهداشت مو ← حمّام، <strong>شانه کردن و مرتب نگه داشتن مو</strong>، کوتاه نگه داشتن مو<br>
+                    بهداشت مدرسه ← کلاس، آزمایشگاه، <strong>حیاط</strong> [citation:3]
+                </div>
+            </div>
+
+            <h3>📌 نگاه کن و بگو (صفحه ۴۱)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به تصویرها نگاه کن و درباره‌ی آنها گفت‌وگو کنید.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> انسان نیاز به آرامش دارد، ولی بعضی صداها مثل صدای دستگاه‌های حفاری، صدای بلند ضبط صوت، صدای بلند بوق ماشین‌ها و صدای فریاد فروشنده در بلندگو، انسان را آزار می‌دهد و سلامت روانی جامعه را به خطر می‌اندازد [citation:3].
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۴۱)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به نشانه‌های نگارشی در جمله‌های زیر توجّه کن و درباره‌ی آنها گفت‌وگو کنید.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">
+                    📗 <strong>پاسخ:</strong> در این جمله‌ها از نشانه‌های نگارشی دو نقطه (:)، گیومه («»)، ویرگول (،) و نقطه (.) استفاده شده است [citation:3]. <br>
+                    <strong>نکته:</strong> دو نقطه قبل از نقل قول مستقیم و گیومه برای مشخص کردن سخن کسی استفاده می‌شود.
+                </div>
+            </div>
+
+            <h3>📌 ایستگاه اندیشه (صفحه ۴۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> مورچه‌ریزه برای رفتن از مدرسه به لانه از چه مسیری عبور کرد؟ محل‌های زیر را به ترتیب شماره‌گذاری کن.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a9')">نمایش پاسخ</button>
+                <div id="a9" class="answer-box">
+                    📗 <strong>پاسخ:</strong> ۲- سوراخ تو دیوار، ۳- از کنار فرش قرمز راهرو، ۴- از کنار پیاده‌رو [citation:3]
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> چرا معلّم برای پدر و مادر مورچه‌ریزه نامه فرستاد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a10')">نمایش پاسخ</button>
+                <div id="a10" class="answer-box">
+                    📗 <strong>پاسخ:</strong> می‌خواست پدر و مادر مورچه‌ریزه را ببیند چون اوضاع درس و مشقش نگران‌کننده بود [citation:3].
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> چرا مامان مورچه‌ریزه پس از خواندن نامه دلش برای او سوخت؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a11')">نمایش پاسخ</button>
+                <div id="a11" class="answer-box">
+                    📗 <strong>پاسخ:</strong> زیرا با خود گفت: «مورچه‌ریزه این همه درس می‌خواند، چرا معلّم از او ناراضی است؟» [citation:3]
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴.</strong> مشکل مورچه‌ریزه چه بود؟ از کجا فهمیدی؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a12')">نمایش پاسخ</button>
+                <div id="a12" class="answer-box">
+                    📗 <strong>پاسخ:</strong> مشکل مورچه‌ریزه این بود که چشمانش ضعیف شده بود. وقتی از پشت شیشه عینک آقابزرگ به صفحه کتاب و اطراف نگاه کرد، همه چیز را روشن و درشت دید [citation:3].
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>بی‌صبرانه، منتظر، راهنمایی، تفریح، سر و صدا، مشورت، موضوع، لحظه، پیشنهاد، علمی، علاقه، فرصت، آلودگی صوتی، عضو گروه، کنجکاوی، توضیح، شوخ، خستگی، دقّت، صحبت، بحث، مواظب، گفت و گو، مشغول، ضبط صوت، اضافه، ترقّه، فشفشه، عادت، البته، گوش نوازی، شروع، بوق، تلویزیون [citation:2] </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس بر <strong>اهمیت کاهش آلودگی صوتی</strong> و <strong>حفظ آرامش</strong> در محیط زندگی تأکید دارد. دانش‌آموزان یاد می‌گیرند که هرگونه صدای آزاردهنده، آلودگی صوتی محسوب می‌شود و با رعایت نظم و آرامش می‌توانند در کاهش آن نقش داشته باشند [citation:3] .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۴ (آواز گنجشک):</strong></p>
+                <p>• <strong>موضوع:</strong> آلودگی صوتی و راه‌های کاهش آن</p>
+                <p>• <strong>تعریف آلودگی صوتی:</strong> هر صدایی که انسان را ناراحت کند [citation:3]</p>
+                <p>• <strong>پیام درس:</strong> با رعایت آرامش و نظم می‌توانیم آلودگی صوتی را کاهش دهیم</p>
+                <p>• <strong>نشانه‌های نگارشی:</strong> دو نقطه (:) و گیومه («»)</p>
+                <p>• <strong>ضرب‌المثل:</strong> هرچه کنی به خود کنی</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> آلودگی صوتی چیست؟</p>
+                <p><strong>۲.</strong> چند مورد از انواع آلودگی صوتی را نام ببرید.</p>
+                <p><strong>۳.</strong> دانش‌آموزان چگونه می‌توانند آلودگی صوتی را در کلاس کم کنند؟</p>
+                <p><strong>۴.</strong> هم‌خانواده کلمه «مشورت» چیست؟</p>
+                <p><strong>۵.</strong> متضاد کلمه «سکوت» چیست؟</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

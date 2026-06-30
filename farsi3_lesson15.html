@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۱۵: دریا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🌊 درس ۱۵: دریا</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس پانزدهم کتاب فارسی پایه سوم با عنوان <strong>«دریا»</strong> شعری زیبا از <strong>محمود کیانوش</strong> است که به توصیف <strong>زیبایی‌های دریا</strong> و <strong>لذت شنا کردن در آن</strong> می‌پردازد . این شعر با زبانی ساده و تصاویر شاعرانه، مفاهیم عمیقی مانند <strong>آرامش</strong>، <strong>زیبایی آفرینش</strong> و <strong>شادی</strong> را به دانش‌آموزان منتقل می‌کند .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>شعر</strong> و <strong>وزن</strong> آن
+                <br>• یادگیری <strong>تشبیه</strong> و کاربرد آن در شعر (آب مانند آیینه)
+                <br>• افزایش <strong>دایره واژگان</strong> با کلمات جدید
+                <br>• آشنایی با <strong>هم‌خانواده</strong> و <strong>متضاد</strong> کلمات
+                <br>• تقویت <strong>حس زیبایی‌شناسی</strong> و <strong>درک مفاهیم شعری</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل شعر ===== -->
+        <div class="section">
+            <h2>📜 متن کامل شعر</h2>
+            <div class="highlight-blue" style="text-align:center; line-height:2.8; font-size:1.15rem;">
+                <p>هر کجا چشم می‌رود، آب است</p>
+                <p>از افق تا افق، همه دریاست</p>
+                <p>آب، آیینه‌ای است پهناور</p>
+                <p>صورتِ آسمان، در آن پیداست</p>
+                <br>
+                <p>خنده‌ی گرم و روشنِ خورشید</p>
+                <p>بر تنِ سردِ آب می‌ریزد</p>
+                <p>موج از پشتِ موج می‌آید</p>
+                <p>موج در پیشِ موج می‌خیزد</p>
+                <br>
+                <p>می‌کشد آب، دامنش را نرم</p>
+                <p>بر تنِ پاک ماسه‌های کبود</p>
+                <p>می‌بَرَد لذّت از نوازشِ آب</p>
+                <p>ساحلِ بی‌خیالِ خواب‌آلود</p>
+                <br>
+                <p>می‌شوم شاد و می‌زنم غوطه</p>
+                <p>مثل ماهی، میان آبِ زلال</p>
+                <p>آسمان دل‌گشا و دریا رام</p>
+                <p>زندگی مهربان و من خوشحال</p>
+            </div>
+            <div style="text-align:left; color:rgba(255,255,255,0.2); font-size:0.8rem; margin-top:5px;">
+                سروده‌ی محمود کیانوش [citation:5]
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی و تفسیر شعر (تفسیر ابیات) ===== -->
+        <div class="section">
+            <h2>📚 معنی و تفسیر شعر</h2>
+
+            <div class="highlight-blue">
+                <p><strong>هر کجا چشم می‌رود، آب است / از افق تا افق، همه دریاست</strong></p>
+                <p>📗 دریا آنقدر وسیع و پهناور است که هر کجا را نگاه می‌کنم فقط آب می‌بینم! از یک سوی آسمان تا سوی دیگرش، همچنان دریا ادامه دارد .</p>
+            </div>
+
+            <div class="highlight-green">
+                <p><strong>آب، آیینه‌ای است پهناور / صورتِ آسمان، در آن پیداست</strong></p>
+                <p>📗 آب دریا مانند آیینه‌ای بسیار بزرگ است که صورت آسمان در آن دیده می‌شود. وقتی به آب نگاه می‌کنیم، آسمان را هم در آن می‌بینیم .</p>
+            </div>
+
+            <div class="highlight-purple">
+                <p><strong>خنده‌ی گرم و روشنِ خورشید / بر تنِ سردِ آب می‌ریزد</strong></p>
+                <p>📗 تابش خورشیدِ گرم و فروزان، آب سرد دریا را هم گرم می‌کند .</p>
+            </div>
+
+            <div class="highlight-pink">
+                <p><strong>موج از پشتِ موج می‌آید / موج در پیشِ موج می‌خیزد</strong></p>
+                <p>📗 موج‌های دریا، یکی پس از دیگری می‌آیند و آب را جلو و عقب می‌برند .</p>
+            </div>
+
+            <div class="highlight-red">
+                <p><strong>می‌کشد آب، دامنش را نرم / بر تنِ پاک ماسه‌های کبود</strong></p>
+                <p>📗 آب دریا دامنش را آرام روی ماسه‌های تمیز و تیره‌رنگ کنار دریا می‌کشد. (آب دریا به انسانی تشبیه شده که دامن دارد) .</p>
+            </div>
+
+            <div class="highlight-gold">
+                <p><strong>می‌بَرَد لذّت از نوازشِ آب / ساحلِ بی‌خیالِ خواب‌آلود</strong></p>
+                <p>📗 ساحل هم مانند کودکی که در خواب عمیق فرو رفته و مادرش او را نوازش می‌کند، از کشیده شدن دامن آب بر روی خود لذت می‌برد .</p>
+            </div>
+
+            <div class="highlight-blue">
+                <p><strong>می‌شوم شاد و می‌زنم غوطه / مثل ماهی، میان آبِ زلال</strong></p>
+                <p>📗 من نیز از این فضای زیبا و دلنشین دریا لذت می‌برم و خود را در آب می‌اندازم. مانند ماهی‌ها در آب زلال دریا شنا می‌کنم .</p>
+            </div>
+
+            <div class="highlight-green">
+                <p><strong>آسمان دل‌گشا و دریا رام / زندگی مهربان و من خوشحال</strong></p>
+                <p>📗 آسمان شادی‌بخش و دریا آرام است. زندگی با تمام این آفریده‌های زیبای خداوند با ما انسان‌ها مهربان است و من از تمام این نعمت‌ها لذت می‌برم و خوشحالم .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>افق</td><td>کنار آسمان، اطراف آسمان </td></tr>
+                        <tr><td>پهناور</td><td>گسترده، وسیع  </td></tr>
+                        <tr><td>بی‌خیال</td><td>خونسرد، بیش از حد آرام  </td></tr>
+                        <tr><td>کبود</td><td>رنگ آبی تیره  </td></tr>
+                        <tr><td>غوطه</td><td>فرورفتن در آب  </td></tr>
+                        <tr><td>زلال</td><td>صاف و روشن  </td></tr>
+                        <tr><td>دل‌گشا</td><td>جایی که چشم‌اندازی زیبا دارد، خوش‌منظره و با صفا  </td></tr>
+                        <tr><td>رام</td><td>آرام، مطیع، بی‌آزار </td></tr>
+                        <tr><td>تن</td><td>بدن، پیکر </td></tr>
+                        <tr><td>صورت</td><td>چهره، روی، شکل و قیافه </td></tr>
+                        <tr><td>پیدا</td><td>پیدا، دیده می‌شود، ظاهر </td></tr>
+                        <tr><td>نوازش</td><td>با مهربانی دست کشیدن </td></tr>
+                        <tr><td>دامن</td><td>گوشه لباس که پایین‌تر از کمر قرار دارد </td></tr>
+                        <tr><td>لذت</td><td>حالت خوشایند و خوب </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>پهناور</td><td>تنگ  </td></tr>
+                        <tr><td>رام</td><td>سرکش  </td></tr>
+                        <tr><td>دل‌گشا</td><td>دل‌گیر  </td></tr>
+                        <tr><td>لذت</td><td>ذلت  </td></tr>
+                        <tr><td>پیدا</td><td>گم  </td></tr>
+                        <tr><td>گرم</td><td>سرد  </td></tr>
+                        <tr><td>روشن</td><td>تاریک  </td></tr>
+                        <tr><td>زیبا</td><td>زشت </td></tr>
+                        <tr><td>شاد</td><td>ناراحت </td></tr>
+                        <tr><td>زلال</td><td>کدر </td></tr>
+                        <tr><td>سرد</td><td>گرم </td></tr>
+                        <tr><td>بی‌خیال</td><td>با فکر، نگران </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>افق</td><td>آفاق  </td></tr>
+                        <tr><td>موج</td><td>امواج، مواج  </td></tr>
+                        <tr><td>لذت</td><td>لذیذ  </td></tr>
+                        <tr><td>زلال</td><td>زلاله </td></tr>
+                        <tr><td>پهناور</td><td>پهن </td></tr>
+                        <tr><td>رام</td><td>رامش، آرامش </td></tr>
+                        <tr><td>آب</td><td>آبی، آبشار </td></tr>
+                        <tr><td>دریا</td><td>دریایی </td></tr>
+                        <tr><td>خورشید</td><td>خورشیدی </td></tr>
+                        <tr><td>ماهی</td><td>ماهی‌گیر، ماهی‌گیری </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۱۱۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> نور خورشید باعث شوری آب دریا می‌شود.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong>  </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> موج‌ها به آرامی ماسه‌های ساحل را می‌شویند.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong>  </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۱۱۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> شاعر دریا را مثل «آیینه‌ی آسمان» دیده است. تو دریا را مثل چه می‌بینی؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> مثل یک دشت آبی و بی‌درخت یا آرامبخش قلب‌های تنها .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> هنگام شنا کردن در دریا، چه نکاتی را رعایت می‌کنی؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> در مناطقی که برای شنا مشخص شده است، شنا می‌کنم، به هشدارهای نجات‌غریق‌ها و هواشناسی توجه می‌کنم و از جلیقه نجات استفاده می‌کنم .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> ساحلِ بی‌خیالِ خواب‌آلود از چه چیزی لذّت می‌برد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> از نوازشِ آب .</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۱۱۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به جمله‌های زیر توجه کن و جاهای خالی را پر کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    من زبان دارم؛ اما قفل زبانه دارد.<br>
+                    من چشم دارم؛ اما کوه چشمه دارد.<br>
+                    من گوش دارم؛ اما کلاس گوشه دارد.<br>
+                    <strong>حالا تو بگو:</strong><br>
+                    من دندان دارم؛ اما شانه <strong>دندانه</strong> دارد.<br>
+                    من دهان دارم؛ اما غار <strong>دهانه</strong> دارد.<br>
+                    من پا دارم؛ اما میز <strong>پایه</strong> دارد.<br>
+                    من دست دارم؛ اما صندلی <strong>دسته</strong> دارد. 
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۱۱۳)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به این قسمت از شعر توجه کن و درباره‌ی آن با دوستانت گفت‌وگو کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    «آب آیینه‌ای است پهناور» یعنی آب مثل آینه است. شاعر برای زیبایی شعر خود، از شباهت آب و آینه استفاده کرده است .<br>
+                    <strong>نمونه دیگر:</strong> «می‌زنم غوطه مثل ماهی» یعنی من مثل ماهی غوطه می‌زنم . 
+                </div>
+            </div>
+
+            <h3>📌 گوش کن و بگو (صفحه ۱۱۳)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به داستان گوش کن و آن را برای دوستانت تعریف کن. از این داستان چه درسی گرفتی؟</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    از این داستان به این ضرب‌المثل پی می‌بریم که <strong>«عَدو شود سبب خیر»</strong> یعنی دشمن هم ممکن است باعث خیر شود و اینکه <strong>«هرچه کنی به خود کنی، گر همه نیک و بد کنی»</strong> . 
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>دریا، افق، پهناور، آیینه، صورت، خورشید، موج، ماسه، کبود، نوازش، ساحل، بی‌خیال، خواب‌آلود، غوطه، زلال، دل‌گشا، رام، مهربان، خوشحال، لذت، تن، دامن، چشمه، گوشه، زبانه، دندانه، دهانه، پایه، دسته </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این شعر ما را به <strong>درک زیبایی‌های طبیعت</strong> و <strong>لذت بردن از آفرینش</strong> دعوت می‌کند. شاعر با استفاده از <strong>تشبیهات زیبا</strong> (آب مانند آیینه، انسان مانند ماهی در آب) توانسته است حس <strong>آرامش</strong> و <strong>شادابی</strong> را در کنار دریا به تصویر بکشد .</p>
+                <p>همچنین در بخش واژه‌آموزی، دانش‌آموزان با ساختار کلماتی مانند «زبانه»، «چشمه»، «گوشه»، «دندانه»، «دهانه»، «پایه» و «دسته» آشنا می‌شوند که همگی از اسامی با «ه» در انتها هستند و به معنای «جایی که چیزی قرار دارد» یا «قطعه‌ای از چیزی» می‌باشند .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱۵ (دریا):</strong></p>
+                <p>• <strong>موضوع:</strong> زیبایی‌های دریا و لذت شنا کردن در آن</p>
+                <p>• <strong>سراینده:</strong> محمود کیانوش </p>
+                <p>• <strong>تشبیهات مهم:</strong> آب مانند آیینه، انسان مانند ماهی در آب </p>
+                <p>• <strong>کلمات جدید:</strong> پهناور، غوطه، زلال، دل‌گشا، رام، کبود </p>
+                <p>• <strong>متضادهای مهم:</strong> پهناور/تنگ، رام/سرکش، دل‌گشا/دل‌گیر، گرم/سرد </p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> افق/آفاق، موج/امواج، لذت/لذیذ </p>
+                <p>• <strong>ضرب‌المثل:</strong> عدو شود سبب خیر </p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> شاعر دریا را مانند چه چیزی توصیف کرده است؟</p>
+                <p><strong>۲.</strong> هنگام شنا در دریا چه نکاتی را باید رعایت کرد؟</p>
+                <p><strong>۳.</strong> هم‌خانواده کلمه «موج» چیست؟</p>
+                <p><strong>۴.</strong> متضاد کلمه «پهناور» چیست؟</p>
+                <p><strong>۵.</strong> از داستان «گوش کن و بگو» چه درسی گرفتی؟</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

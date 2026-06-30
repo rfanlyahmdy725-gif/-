@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی اول | نگاره ۱۰: نوروز در خانهٔ ما</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        /* ===== استایل جدید برای تستی ===== */
+        .quiz-option.correct {
+            border-color: #2ecc71 !important;
+            background: rgba(46, 204, 113, 0.2) !important;
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c !important;
+            background: rgba(231, 76, 60, 0.2) !important;
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .quiz-option.disabled:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* وقتی گزینه درست رو نشون میدیم، برای گزینه‌های دیگه که انتخاب نشدن */
+        .quiz-option.show-correct {
+            border-color: #2ecc71 !important;
+            background: rgba(46, 204, 113, 0.1) !important;
+        }
+
+        .quiz-option.show-correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 0.85rem;
+            color: #ffd700;
+            margin: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            .quiz-option { padding: 10px 15px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi1.html" class="back-btn">← بازگشت به فارسی اول</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>🌸 نگاره ۱۰</h1>
+            <p>نوروز در خانهٔ ما</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی کامل ===== -->
+        <div class="section">
+            <h2>🌷 معرفی کامل نگاره</h2>
+            <p>این نگاره درباره <strong>عید نوروز</strong>، جشن باستانی ایرانی‌هاست. در این نگاره، خانواده‌ای دور سفرهٔ <strong>هفت سین</strong> نشسته‌اند و منتظر <strong>تحویل سال</strong> هستند. بچه‌ها با آداب و رسوم نوروز، سفره هفت سین، دید و بازدید، عیدی گرفتن و احترام به بزرگ‌ترها آشنا می‌شوند . هدف این است که دانش‌آموزان با فرهنگ و سنت‌های زیبای ایرانی آشنا شوند و به خانواده و بزرگ‌ترها احترام بگذارند.</p>
+
+            <div class="highlight">
+                <strong>📖 کلمات جدید و معنی آنها:</strong>
+                <br>• <strong>نوروز</strong> = عید باستانی ایرانی‌ها، آغاز سال جدید
+                <br>• <strong>سفرهٔ هفت سین</strong> = سفره‌ای که در آن ۷ چیز با حرف «س» می‌چینند
+                <br>• <strong>تحویل سال</strong> = لحظه‌ای که سال کهنه تمام می‌شود و سال جدید شروع می‌شود
+                <br>• <strong>سبزه</strong> = گیاهی که برای عید می‌کارند، نشانهٔ بهار و طراوت
+                <br>• <strong>سمنو</strong> = خوراکی سنتی که از جوانه گندم درست می‌شود
+                <br>• <strong>سیر</strong> = گیاهی با طعم تند که در سفره هفت سین است
+                <br>• <strong>سنجد</strong> = میوه‌ای کوچک و شیرین
+                <br>• <strong>سیب</strong> = میوه‌ای قرمز و خوشمزه
+                <br>• <strong>سرکه</strong> = مایع ترش که در سفره هفت سین است
+                <br>• <strong>سماق</strong> = چاشنی ترش که روی غذا می‌ریزند
+            </div>
+
+            <div class="example-box">
+                <div class="label">📝 جمله‌سازی با کلمات جدید</div>
+                <p>• <strong>نوروز</strong> عید زیبای ماست.</p>
+                <p>• سر سفرهٔ <strong>هفت سین</strong> نشستیم.</p>
+                <p>• لحظهٔ <strong>تحویل سال</strong> دعا می‌خوانیم.</p>
+                <p>• مادربزرگ <strong>سبزه</strong> کاشته است.</p>
+                <p>• مادرم <strong>سمنو</strong> پخته است.</p>
+                <p>• <strong>سیر</strong> در سفره هفت سین است.</p>
+                <p>• پدربزرگ <strong>سنجد</strong> خرید.</p>
+                <p>• <strong>سیب</strong> را دوست دارم.</p>
+                <p>• <strong>سرکه</strong> در سفره است.</p>
+                <p>• روی غذا <strong>سماق</strong> می‌ریزیم.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: سفره هفت سین ===== -->
+        <div class="section">
+            <h2>🧿 سفرهٔ هفت سین</h2>
+
+            <div class="highlight">
+                <strong>🔴 ۷ سین سفرهٔ نوروزی:</strong>
+                <br>• <strong>سبزه</strong> → نشانهٔ طراوت و بهار
+                <br>• <strong>سمنو</strong> → نشانهٔ قدرت و برکت
+                <br>• <strong>سیر</strong> → نشانهٔ سلامتی
+                <br>• <strong>سنجد</strong> → نشانهٔ عشق و محبت
+                <br>• <strong>سیب</strong> → نشانهٔ زیبایی
+                <br>• <strong>سرکه</strong> → نشانهٔ صبر و بردباری
+                <br>• <strong>سماق</strong> → نشانهٔ چاشنی زندگی
+            </div>
+
+            <div class="example-box">
+                <div class="label">📌 وسایل دیگر سفره هفت سین:</div>
+                <p>• <strong>قرآن</strong> (کتاب آسمانی)</p>
+                <p>• <strong>آینه</strong> (نشانهٔ روشنایی)</p>
+                <p>• <strong>شمعدان</strong> (نشانهٔ روشنایی)</p>
+                <p>• <strong>ماهی قرمز</strong> (نشانهٔ زندگی)</p>
+                <p>• <strong>تخم‌مرغ رنگی</strong> (نشانهٔ تولد و بهار)</p>
+                <p>• <strong>شیرینی</strong> (نشانهٔ شیرینی زندگی)</p>
+                <p>• <strong>آجیل</strong> (نشانهٔ برکت)</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: آداب و رسوم نوروز ===== -->
+        <div class="section">
+            <h2>🎊 آداب و رسوم نوروز</h2>
+            <ul>
+                <li>✅ <strong>خانه‌تکانی:</strong> قبل از عید خانه را تمیز می‌کنیم.</li>
+                <li>✅ <strong>خرید لباس نو:</strong> برای عید لباس نو می‌خریم.</li>
+                <li>✅ <strong>سبزه کاشتن:</strong> سبزه می‌کاریم.</li>
+                <li>✅ <strong>چیدن سفره هفت سین:</strong> سفره هفت سین می‌چینیم.</li>
+                <li>✅ <strong>دعا خواندن هنگام تحویل سال:</strong> دعای تحویل سال می‌خوانیم.</li>
+                <li>✅ <strong>عیدی گرفتن:</strong> از بزرگ‌ترها عیدی می‌گیریم.</li>
+                <li>✅ <strong>دید و بازدید:</strong> به دیدن فامیل و دوستان می‌رویم.</li>
+                <li>✅ <strong>احترام به بزرگ‌ترها:</strong> دست بزرگ‌ترها را می‌بوسیم.</li>
+                <li>✅ <strong>کمک به نیازمندان:</strong> به فقرا کمک می‌کنیم تا عید خوبی داشته باشند.</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 4: سوالات تشریحی ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۱:</strong> عید نوروز چه روزی است؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ جواب: موقعی که سال کهنه می‌رود و سال جدید می‌آید [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۲:</strong> قبل از فرا رسیدن سال نو چه کارهایی انجام می‌دهیم؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ جواب: خانه‌تکانی می‌کنیم، لباس و کفش نو می‌خریم، شیرینی و میوه و آجیل می‌خریم، وسایل سفره هفت سین را تهیه می‌کنیم [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۳:</strong> هفت سین یعنی چه و نام آنها را بگو؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ جواب: هفت سین یعنی هفت چیز که اول اسمشان (س) است: سبزه، سمنو، سیر، سنجد، سیب، سرکه، سماق [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۴:</strong> غیر از هفت سین چه چیزهای دیگری سر سفره می‌گذاریم؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">✅ جواب: قرآن، آینه، شمعدان، ماهی قرمز، شیرینی، تخم‌مرغ رنگی، آجیل [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۵:</strong> هنگام تحویل سال چه کارهایی انجام می‌دهیم؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">✅ جواب: دعا می‌خوانیم، لباس نو می‌پوشیم، از بزرگ‌ترها عیدی می‌گیریم، دست آنها را می‌بوسیم [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۶:</strong> چرا باید به نیازمندان کمک کنیم؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">✅ جواب: چون همه مردم توانایی خرید شب عید را ندارند و ما باید به آنها کمک کنیم تا عید خوبی داشته باشند [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۷:</strong> بعد از تحویل سال مردم چه می‌کنند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">✅ جواب: به دید و بازدید فامیل و آشنایان می‌روند و اولین روز بهار را جشن می‌گیرند [citation:1]</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: سوالات تستی با سیستم سبز و قرمز ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">گزینه درست رو انتخاب کن! ✅ سبز = درست | ❌ قرمز = اشتباه</p>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۱:</strong> عید نوروز چه روزی است؟</p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> روزی که سال نو شروع می‌شود</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> روزی که تابستان شروع می‌شود</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> روزی که پاییز شروع می‌شود</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> روزی که زمستان شروع می‌شود</div>
+                </div>
+                <div id="q1-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۲:</strong> کدام یک از اینها جزو ۷ سین نیست؟</p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> سبزه</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> سنجد</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> شیرینی</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> سمنو</div>
+                </div>
+                <div id="q2-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۳:</strong> هنگام تحویل سال چه کاری انجام می‌دهیم؟</p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> بازی می‌کنیم</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> تلویزیون می‌بینیم</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> می‌خوابیم</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> دعا می‌خوانیم</div>
+                </div>
+                <div id="q3-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۴:</strong> در سفره هفت سین چند چیز با حرف «س» می‌چینیم؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> ۵ تا</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> ۷ تا</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> ۱۰ تا</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> ۳ تا</div>
+                </div>
+                <div id="q4-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۵:</strong> بعد از تحویل سال مردم چه می‌کنند؟</p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> به دید و بازدید می‌روند</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> به مدرسه می‌روند</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> به بازار می‌روند</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> به مسافرت می‌روند</div>
+                </div>
+                <div id="q5-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 6: داستان ===== -->
+        <div class="section">
+            <h2>📖 داستان کوتاه</h2>
+            <div class="highlight">
+                <p><strong>«سفره هفت سین مادربزرگ»</strong></p>
+                <p>نوروز که از راه رسید، مادربزرگ سفره هفت سین را چید. سبزه، سمنو، سیر، سنجد، سیب، سرکه و سماق را روی سفره گذاشت. کنارشان قرآن، آینه و شمعدان هم گذاشت. همه دور سفره نشستند و دعای تحویل سال را خواندند. بعد از تحویل سال، بچه‌ها از پدربزرگ و مادربزرگ عیدی گرفتند و دست آنها را بوسیدند. مادربزرگ گفت: «نوروز یعنی محبت، یعنی عشق، یعنی کنار هم بودن.» همه با هم خندیدند و سال جدید را جشن گرفتند.</p>
+                <p style="margin-top:10px;"><strong>نتیجه:</strong> نوروز فرصتی برای دور هم جمع شدن، محبت کردن و احترام به بزرگ‌ترهاست.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: نکات مهم ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ <strong>نوروز</strong> عید باستانی ایرانی‌هاست.</li>
+                <li>✅ <strong>هفت سین</strong> شامل ۷ چیز با حرف «س» است: سبزه، سمنو، سیر، سنجد، سیب، سرکه، سماق [citation:1]</li>
+                <li>✅ <strong>تحویل سال</strong> لحظه شروع سال جدید است.</li>
+                <li>✅ سر سفره هفت سین <strong>قرآن، آینه، شمعدان، ماهی قرمز، شیرینی و تخم‌مرغ رنگی</strong> هم می‌گذاریم [citation:1]</li>
+                <li>✅ قبل از عید <strong>خانه‌تکانی</strong> می‌کنیم و لباس نو می‌خریم.</li>
+                <li>✅ هنگام تحویل سال <strong>دعا</strong> می‌خوانیم.</li>
+                <li>✅ از بزرگ‌ترها <strong>عیدی</strong> می‌گیریم.</li>
+                <li>✅ به <strong>دید و بازدید</strong> فامیل و دوستان می‌رویم.</li>
+                <li>✅ به <strong>نیازمندان</strong> کمک می‌کنیم.</li>
+                <li>✅ نوروز یعنی <strong>محبت، دوستی و شادی</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 8: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight">
+                <p><strong>📌 خلاصه کامل نگاره ۱۰:</strong></p>
+                <p>• <strong>موضوع اصلی:</strong> عید نوروز، سفره هفت سین، دید و بازدید</p>
+                <p>• <strong>کلمات جدید:</strong> نوروز، هفت سین، تحویل سال، سبزه، سمنو، سیر، سنجد، سیب، سرکه، سماق</p>
+                <p>• <strong>۷ سین:</strong> سبزه، سمنو، سیر، سنجد، سیب، سرکه، سماق [citation:1]</p>
+                <p>• <strong>وسایل سفره:</strong> قرآن، آینه، شمعدان، ماهی قرمز، شیرینی، تخم‌مرغ رنگی</p>
+                <p>• <strong>آداب نوروز:</strong> خانه‌تکانی، خرید لباس نو، دید و بازدید، عیدی گرفتن</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۱۰ نکته طلایی برای شب امتحان:</p>
+                <p><strong>۱.</strong> نوروز عید باستانی ایرانی‌هاست.</p>
+                <p><strong>۲.</strong> هفت سین = ۷ چیز با حرف «س».</p>
+                <p><strong>۳.</strong> ۷ سین: سبزه، سمنو، سیر، سنجد، سیب، سرکه، سماق.</p>
+                <p><strong>۴.</strong> سر سفره قرآن و آینه هم می‌گذاریم.</p>
+                <p><strong>۵.</strong> تحویل سال یعنی شروع سال جدید.</p>
+                <p><strong>۶.</strong> قبل از عید خانه‌تکانی می‌کنیم.</p>
+                <p><strong>۷.</strong> هنگام تحویل سال دعا می‌خوانیم.</p>
+                <p><strong>۸.</strong> از بزرگ‌ترها عیدی می‌گیریم.</p>
+                <p><strong>۹.</strong> به دید و بازدید می‌رویم.</p>
+                <p><strong>۱۰.</strong> به نیازمندان کمک می‌کنیم.</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(0,200,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(0,200,0,0.2);">
+                <p style="color:#2ecc71;">📌 ۷ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> عید نوروز چه روزی است؟</p>
+                <p><strong>۲.</strong> قبل از عید چه کارهایی انجام می‌دهیم؟</p>
+                <p><strong>۳.</strong> هفت سین یعنی چه و نام آنها را بگو.</p>
+                <p><strong>۴.</strong> غیر از هفت سین چه چیزهای دیگری سر سفره می‌گذاریم؟</p>
+                <p><strong>۵.</strong> هنگام تحویل سال چه کارهایی انجام می‌دهیم؟</p>
+                <p><strong>۶.</strong> چرا باید به نیازمندان کمک کنیم؟</p>
+                <p><strong>۷.</strong> بعد از تحویل سال مردم چه می‌کنند؟</p>
+            </div>
+        </div>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به <span style="color:#ffd700; opacity:0.3;">عرفان علی احمد</span> می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        // ===== سیستم تستی جدید با سبز و قرمز =====
+        function checkOption(element) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = container.parentElement.querySelector('.quiz-result');
+
+            // اگر قبلاً جواب داده شده، کاری نکن
+            if (container.classList.contains('answered')) return;
+
+            // قفل کردن همه گزینه‌ها
+            container.classList.add('answered');
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            // جدا کردن گزینه انتخاب شده
+            const selectedValue = parseInt(element.dataset.value);
+
+            // حلقه برای بررسی همه گزینه‌ها
+            options.forEach(opt => {
+                const value = parseInt(opt.dataset.value);
+                if (value === correct) {
+                    // گزینه درست رو سبز کن (حتی اگر انتخاب نشده باشه)
+                    opt.classList.add('correct');
+                } else if (opt === element && value !== correct) {
+                    // گزینه اشتباهی که کاربر زده قرمز میشه
+                    opt.classList.add('wrong');
+                }
+            });
+
+            // نمایش نتیجه
+            resultDiv.classList.add('show');
+            if (selectedValue === correct) {
+                resultDiv.className = 'quiz-result show pass';
+                resultDiv.textContent = '✅ آفرین! پاسخ درست است! 🎉';
+            } else {
+                resultDiv.className = 'quiz-result show fail';
+                resultDiv.textContent = '❌ پاسخ اشتباه! گزینه درست: ' + String.fromCharCode(64 + correct);
+            }
+        }
+
+        // ریست کردن همه آزمون‌ها
+        function resetAllQuizzes() {
+            document.querySelectorAll('.quiz-options').forEach(container => {
+                container.classList.remove('answered');
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                });
+            });
+            document.querySelectorAll('.quiz-result').forEach(el => {
+                el.className = 'quiz-result';
+                el.textContent = '';
+            });
+        }
+
+        // اتصال رویداد کلیک به گزینه‌های تستی
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    checkOption(this);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

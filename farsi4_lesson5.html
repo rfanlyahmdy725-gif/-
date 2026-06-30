@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۵: رهایی از قفس</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🦜 درس ۵: رهایی از قفس</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس پنجم کتاب فارسی پایه چهارم با عنوان <strong>«رهایی از قفس»</strong> یک حکایت و داستان پندآموز از <strong>مولانا</strong> در کتاب ارزشمند <strong>«مثنوی معنوی»</strong> است  [citation:3]. این داستان، روایتگر ماجرای طوطی باهوشی است که در قفس بازرگانی اسیر شده است. طوطی با هوش و زیرکی خود، پیامی برای طوطی‌های آزاد در هندوستان می‌فرستد و از رفتار یکی از آنها، راه <strong>رهایی از قفس</strong> را می‌آموزد  citation:5]. این درس به اهمیت <strong>تفکر، هوش، پشتکار و یافتن راه‌های نوین برای حل مشکلات</strong> اشاره دارد. بخش دوم درس نیز با عنوان <strong>«قدم یازدهم»</strong>، داستان شیر کوچولویی است که با برداشتن یک قدم اضافی، دنیای جدیدی را کشف می‌کند و از ترس خود رها می‌شود [citation:5][citation:7].</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفهوم <strong>رهایی از اسارت</strong> و اهمیت <strong>آزادی</strong>
+                <br>• شناخت <strong>تفکر و هوش</strong> به عنوان ابزاری برای حل مشکلات
+                <br>• درک مفهوم <strong>جسارت</strong> و <strong>عبور از ترس‌ها</strong> برای کشف ناشناخته‌ها
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• آشنایی با <strong>شعر مولانا</strong> و مفاهیم آن
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: معنی ابیات درس ===== -->
+        <div class="section">
+            <h2>📜 معنی ابیات درس (حکایت مولانا)</h2>
+            <p>این بخش از درس، برگرفته از اشعار <strong>مولوی</strong> در کتاب «مثنوی معنوی» است [citation:3]. در ادامه، هر بیت به همراه معنی آن توضیح داده شده است [citation:1] .</p>
+
+            <div class="highlight-blue">
+                <p><strong>بیت ۱:</strong> گفت طوطی را «چه خواهی ارمغان؟ کارمت از خطّهٔ هندوستان»</p>
+                <p>📗 <strong>معنی:</strong> بازرگان به طوطی گفت: «چه سوغاتی می‌خواهی که از سرزمین هندوستان برایت بیاورم؟» [citation:1] </p>
+            </div>
+
+            <div class="highlight-green">
+                <p><strong>بیت ۲:</strong> گفت آن طوطی که «آنجا طوطیان چون ببینی، کن ز حال ما بیان»</p>
+                <p>📗 <strong>معنی:</strong> طوطی گفت: «زمانی که آن‌جا طوطی‌های دیگر را دیدی، وضعیت مرا برای آن‌ها بگو.» [citation:1] </p>
+            </div>
+
+            <div class="highlight-purple">
+                <p><strong>بیت ۳:</strong> «کان فلان طوطی که مشتاق شماست از قضای آسمان در حبس ماست!»</p>
+                <p>📗 <strong>معنی:</strong> بگو که فلان طوطی که آرزوی دیدار شما را دارد، از سرنوشت و تقدیر بد، در اسارت من است. [citation:1] </p>
+            </div>
+
+            <div class="highlight-pink">
+                <p><strong>بیت ۴:</strong> «این، چرا کردم؟ چرا دادم پیام؟ سوختم بیچاره را زین گفت خام!»</p>
+                <p>📗 <strong>معنی:</strong> (بازرگان پس از شنیدن خبر مرگ طوطی هندی) گفت: «این چه کاری بود کردم؟ چرا این پیغام را دادم؟ با این سخن بیهوده و ناپخته، باعث مرگ آن بیچاره شدم.» [citation:1] </p>
+            </div>
+
+            <div class="highlight-gold">
+                <p><strong>بیت ۵:</strong> کرد بازرگان تجارت را تمام باز آمد سوی منزل، شادکام</p>
+                <p>📗 <strong>معنی:</strong> بازرگان، تجارت خود را به پایان رساند و خوشحال به سوی منزل بازگشت. [citation:1] </p>
+            </div>
+
+            <div class="highlight-blue">
+                <p><strong>بیت ۶:</strong> هر غلامی را بیاورد ارمغان هر کنیزک را ببخشید او نشان</p>
+                <p>📗 <strong>معنی:</strong> به هر خدمتکاری و کنیزی، یک سوغاتی یا هدیه داد. [citation:1] </p>
+            </div>
+
+            <div class="highlight-green">
+                <p><strong>بیت ۷:</strong> گفت طوطی:«ارمغان بنده کو؟ آنچه گفتی و آنچه دیدی، بازگو!»</p>
+                <p>📗 <strong>معنی:</strong> طوطی گفت: «پس سوغاتی من کجاست؟ هر چه گفتی و دیدی برایم تعریف کن.» [citation:1] </p>
+            </div>
+
+            <div class="highlight-purple">
+                <p><strong>بیت ۸:</strong> گفت: «گفتم آن شکایت‌های تو با گروهی طوطیان، همتای تو»</p>
+                <p>📗 <strong>معنی:</strong> بازرگان گفت: «درد دل و شکایت‌های تو را برای چند طوطی مثل خودت گفتم.» [citation:1] </p>
+            </div>
+
+            <div class="highlight-pink">
+                <p><strong>بیت ۹:</strong> «آن یکی ز دردت بوی برد زهره‌اش بدرید و لرزید و بمرد!»</p>
+                <p>📗 <strong>معنی:</strong> «یکی از آن طوطی‌ها، درد تو را فهمید و از ترس، لرزید و مرد.» [citation:1] </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <p>در این بخش، معنی تمامی واژگان کلیدی درس (شامل بخش «قدم یازدهم») را برای شما گردآوری کرده‌ایم [citation:1] .</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>بازرگان</td><td>تاجر [citation:1] </td><td>حکمت</td><td>خرد، فلسفه  </td></tr>
+                        <tr><td>ارمغان</td><td>هدیه، سوغات [citation:1] </td><td>خطّه</td><td>سرزمین، منطقه [citation:1] </td></tr>
+                        <tr><td>کارَمَت</td><td>که برای تو بیاورم [citation:1] </td><td>مشتاق</td><td>آرزومند، مشتاق [citation:1] </td></tr>
+                        <tr><td>حبس</td><td>زندان، اسارت [citation:1] </td><td>قضا</td><td>تقدیر، سرنوشت [citation:1][citation:3]</td></tr>
+                        <tr><td>خام</td><td>بیهوده، ناپخته [citation:1] </td><td>اسیر</td><td>زندانی، دربند [citation:1] </td></tr>
+                        <tr><td>شادکام</td><td>خوشحال، شاد [citation:1] </td><td>همتا</td><td>مثل، همانند [citation:1] </td></tr>
+                        <tr><td>غلام</td><td>نوکر، خدمتکار [citation:1] </td><td>کنیزک</td><td>کنیز، خدمتکار زن [citation:1] </td></tr>
+                        <tr><td>زهره بدرید</td><td>بسیار ترسید [citation:1] </td><td>دلتنگ</td><td>غمگین، پریشان [citation:1] </td></tr>
+                        <tr><td>شیرین‌زبان</td><td>خوش‌سخن، شیرین‌گفتار [citation:1] </td><td>تپید</td><td>جنبید، حرکت کرد [citation:1]</td></tr>
+                        <tr><td>غصه</td><td>غم، اندوه [citation:1] </td><td>قافله</td><td>کاروان [citation:1] </td></tr>
+                        <tr><td>پیغام</td><td>پیام، خبر [citation:1] </td><td>ثروتمند</td><td>دارا، پولدار [citation:1] </td></tr>
+                        <tr><td>نفر</td><td>در این درس، واحد شمارش شتر است  </td><td>رأس</td><td>واحد شمارش چهارپایان  </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <p>در این بخش، متضادهای مهم درس را به صورت جدول آورده‌ایم تا درک بهتری از مفاهیم داشته باشید [citation:1] .</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>ثروتمند</td><td>فقیر [citation:1] </td><td>رهایی</td><td>اسارت [citation:1] </td></tr>
+                        <tr><td>اسیر</td><td>آزاد [citation:1] </td><td>خام</td><td>پخته [citation:1] </td></tr>
+                        <tr><td>گران‌بها</td><td>ارزان [citation:1] </td><td>شیرین</td><td>تلخ  </td></tr>
+                        <tr><td>زیبا</td><td>زشت  </td><td>پرسش</td><td>پاسخ [citation:1] </td></tr>
+                        <tr><td>ساکت</td><td>شلوغ  </td><td>کوتاه</td><td>بلند  </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <p>دانستن کلمات هم‌خانواده، دایره واژگان شما را گسترش می‌دهد [citation:1] .</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>حبس</td><td>محبوس [citation:1] </td><td>مشتاق</td><td>اشتیاق، شوق [citation:1] </td></tr>
+                        <tr><td>اسیر</td><td>اسارت [citation:1] </td><td>تجارت</td><td>تاجر، تجّار [citation:1] </td></tr>
+                        <tr><td>علم</td><td>معلّم، عالم [citation:1] </td><td>تعجب</td><td>متعجب [citation:1] </td></tr>
+                        <tr><td>لذت</td><td>لذیذ [citation:1] </td><td>شاکی</td><td>شکایت [citation:1] </td></tr>
+                        <tr><td>حال</td><td>احوال [citation:1] </td><td>وقت</td><td>اوقات [citation:1] </td></tr>
+                        <tr><td>سکوت</td><td>ساکت [citation:1] </td><td>موضوع</td><td>اوضاع [citation:1] </td></tr>
+                        <tr><td>شرمنده</td><td>شرمسار، شرمگین [citation:1] </td><td>پیام</td><td>پیامبر، پیغام [citation:1] </td></tr>
+                        <tr><td>شگفت‌زده</td><td>شگفت‌انگیز [citation:1] </td><td>حس</td><td>احساس [citation:1] </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+            <p>در این بخش، به تمام سوالات کتاب درسی از جمله فعالیت‌های «درست و نادرست»، «درک مطلب»، «واژه‌آموزی» و «درک و دریافت» پاسخ داده شده است  citation:5].</p>
+
+            <h3>📌 درست و نادرست (صفحه ۴۶)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. سوغاتی بازرگان برای طوطی، آزادی از قفس بود.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong>  citation:5]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. طوطی‌ها از شنیدن حرف‌های بازرگان شادی کردند.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong>  citation:5]</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۴۷)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. چرا طوطی از بازرگان خواست از احوالش برای دوستانش بگوید؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> تا دوستانش بتوانند راهی برای آزادی او پیدا کنند و با رفتارشان به او نشان دهند که چگونه از قفس رها شود  citation:5].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. چه رابطه‌ای بین رفتار طوطی در هندوستان و رفتار طوطی بازرگان بود؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> طوطی هندی با رفتارش (تظاهر به مرگ)، راه رهایی از قفس را به طوطی بازرگان آموخت و طوطی بازرگان با زیرکی و تفکر، این پیام را دریافت کرد  citation:5].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. مهمترین ویژگی طوطی داستان چیست؟ از متن دو دلیل بیاورید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">
+                    📗 <strong>پاسخ:</strong> مهمترین ویژگی طوطی، <strong>زیرکی و هوش</strong> او است. 
+                    <br>۱- او از بازرگان خواست تا پیغامش را به طوطی‌های آزاد برساند  citation:5].
+                    <br>۲- او به خوبی منظور طوطی هندی را درک کرد و با تظاهر به مردن، از قفس رهایی یافت  citation:5].
+                </div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۴۷)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>درست مانند مثال‌های کتاب، دو کلمه‌ی دیگر با «نامه» بسازید و معنی آنها را بنویسید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ نمونه:</strong> 
+                    <br>• <strong>روزنامه:</strong> نوشته‌ای که در آن اخبار و وقایع هر روز آورده می‌شود [citation:5] .
+                    <br>• <strong>تشویق‌نامه:</strong> نوشته‌ای که در آن از کسی قدردانی و تشویق می‌شود [citation:5] .
+                    <br>• <strong>تقدیرنامه:</strong> نوشته‌ای که در آن از کسی به خاطر زحماتش تشکر می‌شود  .
+                </div>
+            </div>
+
+            <h3>📌 درک و دریافت (قدم یازدهم - صفحه ۵۱)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. شیر کوچولو برای اینکه سرش به میله‌های قفس نخورد، چه می‌کرد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">📗 <strong>پاسخ:</strong> قدم‌هایش را می‌شمرد و وقتی به قدم دهم می‌رسید، می‌ایستاد و برمی‌گشت  citation:5].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. چرا دیدن بوته یاس برای شیر کوچولو عجیب بود؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">📗 <strong>پاسخ:</strong> چون او همیشه پس از قدم دهم، میله‌های قفس را می‌دید، اما این بار برای اولین بار بوته یاس را دید  citation:5].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. چرا شیر کوچولو به قفس برگشت؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a9')">نمایش پاسخ</button>
+                <div id="a9" class="answer-box">📗 <strong>پاسخ:</strong> نگهبان باغ‌وحش غذا را درون قفس گذاشت و شیر گرسنه، با شمردن قدم‌هایش و به دلیل عادت، از لای در باز قفس، ده قدم دوید و وارد قفس شد [citation:5].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴. آیا شناختن کوه و آسمان با برداشتن قدم یازدهم ارتباطی داشت؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a10')">نمایش پاسخ</button>
+                <div id="a10" class="answer-box">📗 <strong>پاسخ:</strong> بله. اگر شیر کوچولو قدم یازدهم را برمی‌داشت، سرش به میله نمی‌خورد و ترسش از بین می‌رفت و می‌توانست با دنیای بیرون آشنا شود  citation:5].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۵. مَثَلی را که در متن داستان «قدم یازدهم» بود، پیدا کنید و در مورد مفهوم آن گفت‌وگو کنید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a11')">نمایش پاسخ</button>
+                <div id="a11" class="answer-box">📗 <strong>پاسخ:</strong> مَثَل «دسته گل به آب دادن» به معنای «اشتباه کردن» یا «چیزی را خراب کردن» است  citation:5].</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: معرفی مولانا ===== -->
+        <div class="section">
+            <h2>🖋️ درباره مولانا</h2>
+            <div class="highlight-gold">
+                <p>این حکایت از کتاب ارزشمند <strong>«مثنوی معنوی»</strong> اثر <strong>جلال‌الدین محمّد مولوی</strong> (مولانا) برگرفته شده است [citation:3] .</p>
+                <p>• <strong>نام کامل:</strong> جلال‌الدین محمّد بلخی  </p>
+                <p>• <strong>زادگاه:</strong> شهر بلخ (در افغانستان کنونی)  </p>
+                <p>• <strong>وفات:</strong> شهر قونیه (در ترکیه کنونی)  </p>
+                <p>• <strong>آثار معروف:</strong> مثنوی معنوی، دیوان شمس تبریزی، فیه ما فیه  </p>
+                <p>• <strong>لقب‌ها:</strong> مولانا، مولوی، رومی  </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع درس اول (حکایت):</strong> داستان طوطی باهوشی که با پیام فرستادن به طوطی‌های آزاد، راه رهایی از قفس را می‌آموزد.</li>
+                    <li><strong>موضوع درس دوم (قدم یازدهم):</strong> داستان شیر کوچولویی که با برداشتن یک قدم اضافی، دنیای جدیدی را کشف می‌کند.</li>
+                    <li><strong>نویسنده حکایت:</strong> مولانا جلال‌الدین محمّد بلخی از کتاب «مثنوی معنوی» [citation:3].</li>
+                    <li><strong>بازرگان</strong> به معنای تاجر است [citation:1].</li>
+                    <li><strong>ارمغان</strong> به معنای هدیه و سوغات است [citation:1].</li>
+                    <li><strong>کارَمَت</strong> یعنی «که برای تو بیاورم» [citation:1].</li>
+                    <li><strong>حبس</strong> به معنای زندان و اسارت است [citation:1].</li>
+                    <li><strong>قضا</strong> به معنای تقدیر و سرنوشت است [citation:1].</li>
+                    <li><strong>خام</strong> به معنای بیهوده و ناپخته است [citation:1].</li>
+                    <li><strong>شیرین‌زبان</strong> یعنی خوش‌سخن و شیرین‌گفتار [citation:1].</li>
+                    <li><strong>زهره‌اش بدرید</strong> یعنی بسیار ترسید [citation:1].</li>
+                    <li><strong>طوطی هندی</strong> با تظاهر به مردن، راه آزادی را به طوطی بازرگان نشان داد  citation:5].</li>
+                    <li>طوطی بازرگان با <strong>زیرکی و تفکر</strong> این پیام را دریافت کرد  citation:5].</li>
+                    <li>داستان «قدم یازدهم» نشان می‌دهد که گاهی با یک قدم بیشتر می‌توان به موفقیت رسید [citation:5].</li>
+                    <li>مَثَل «دسته گل به آب دادن» یعنی <strong>اشتباه کردن یا چیزی را خراب کردن</strong>  citation:5].</li>
+                    <li>متضاد <strong>ثروتمند</strong>، <strong>فقیر</strong> است [citation:1].</li>
+                    <li>متضاد <strong>اسیر</strong>، <strong>آزاد</strong> است [citation:1].</li>
+                    <li>متضاد <strong>رهایی</strong>، <strong>اسارت</strong> است [citation:1].</li>
+                    <li>هم‌خانواده <strong>حبس</strong>، <strong>محبوس</strong> است [citation:1].</li>
+                    <li>هم‌خانواده <strong>اسیر</strong>، <strong>اسارت</strong> است [citation:1].</li>
+                    <li>هم‌خانواده <strong>مشتاق</strong>، <strong>اشتیاق</strong> و <strong>شوق</strong> است [citation:1].</li>
+                    <li>کلمات مرکب با «نامه»: <strong>شناسنامه، کارنامه، کتابنامه، روزنامه، تشویق‌نامه</strong> [citation:5] .</li>
+                    <li>شناسنامه: نوشته‌ای که اطلاعات شخصی در آن می‌آید [citation:5].</li>
+                    <li>کارنامه: نوشته‌ای که نتیجه کارها در آن می‌آید [citation:5].</li>
+                    <li>روزنامه: نوشته‌ای که اخبار در آن می‌آید [citation:5].</li>
+                    <li>مثنوی معنوی از آثار <strong>مولانا</strong> است [citation:3].</li>
+                    <li>شیر کوچولو از ترس میله‌ها، هرگز قدم یازدهم را برنمی‌داشت  citation:5].</li>
+                    <li>دیدن بوته یاس برای شیر کوچولو <strong>عجیب</strong> بود  citation:5].</li>
+                    <li>پیام اصلی درس: <strong>با تفکر، شجاعت و دوری از عادت‌های غلط می‌توان به آزادی و موفقیت رسید</strong>.</li>
+                    <li>این درس به ما می‌آموزد که نباید از <strong>ترس‌های خود</strong> اسیر شویم و باید برای کشف ناشناخته‌ها جسارت داشته باشیم.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>طوطی بازرگان از بازرگان چه خواست تا برای طوطی‌های هندوستان ببرد؟</strong> </li>
+                    <li><strong>طوطی هندی چه واکنشی به پیام طوطی بازرگان نشان داد و این واکنش چه نتیجه‌ای داشت؟</strong> </li>
+                    <li><strong>چرا بازرگان پس از شنیدن خبر مرگ طوطی هندی، افسوس خورد؟</strong> </li>
+                    <li><strong>مهم‌ترین ویژگی طوطی داستان چه بود و چگونه به او کمک کرد؟</strong> </li>
+                    <li><strong>معنی کلمه «ارمغان» و «خام» چیست؟</strong> [citation:1]</li>
+                    <li><strong>متضاد کلمات «اسیر» و «ثروتمند» را بنویسید.</strong> [citation:1]</li>
+                    <li><strong>هم‌خانواده کلمه «حبس» و «مشتاق» را بنویسید.</strong> [citation:1]</li>
+                    <li><strong>در داستان «قدم یازدهم»، شیر کوچولو برای جلوگیری از برخورد به میله‌های قفس چه عادتی داشت؟</strong> </li>
+                    <li><strong>چرا شیر کوچولو پس از خروج از قفس، دوباره به آن بازگشت؟</strong> </li>
+                    <li><strong>مَثَل «دسته گل به آب دادن» چه معنایی دارد و در چه موقعیتی به کار می‌رود؟</strong>  citation:5]</li>
+                    <li><strong>نویسنده حکایت «رهایی از قفس» کیست و کتاب معروف او چیست؟</strong> [citation:3]</li>
+                    <li><strong>چهار کلمه‌ی مرکب با «نامه» و معنی هر کدام را بنویسید.</strong> [citation:5] </li>
+                    <li><strong>چرا شیر کوچولو دیدن بوته یاس برایش عجیب بود؟</strong> </li>
+                    <li><strong>از داستان «قدم یازدهم» چه نتیجه‌ای می‌گیرید؟</strong> </li>
+                    <li><strong>پاسخ: «موضوع» و «اوقات» از چه کلماتی هم‌خانواده هستند؟</strong>  </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۵ (رهایی از قفس):</strong></p>
+                <p>• <strong>موضوع:</strong> داستانی از مولانا درباره‌ی طوطی باهوشی که با تفکر و پیام‌رسانی، راه رهایی از قفس را می‌آموزد، و داستان «قدم یازدهم» درباره‌ی شیر کوچولویی که با جسارت، دنیای جدیدی را کشف می‌کند.</p>
+                <p>• <strong>نویسنده حکایت:</strong> مولانا (جلال‌الدین محمّد بلخی)، از کتاب «مثنوی معنوی» [citation:3].</p>
+                <p>• <strong>پیام اصلی:</strong> با تفکر، زیرکی، شجاعت و شکستن عادت‌های غلط می‌توان از اسارت‌ها و ترس‌ها رهایی یافت.</p>
+                <p>• <strong>کلمات مهم:</strong> بازرگان، ارمغان، حبس، قضا، خام، اسیر، زهره بدرید، همتا، شیرین‌زبان، پیغام، تجارت [citation:1] .</p>
+                <p>• <strong>متضادهای مهم:</strong> ثروتمند/فقیر، اسیر/آزاد، رهایی/اسارت، خام/پخته [citation:1] .</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> حبس/محبوس، اسیر/اسارت، مشتاق/اشتیاق، تجارت/تاجر [citation:1] .</p>
+                <p>• <strong>ساختمان کلمات:</strong> کلمات مرکب با «نامه» (شناسنامه، کارنامه، روزنامه، تشویق‌نامه) [citation:5] .</p>
+                <p>• <strong>مَثَل:</strong> «دسته گل به آب دادن» به معنای اشتباه کردن  citation:5].</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

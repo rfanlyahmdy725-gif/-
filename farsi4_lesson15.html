@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۱۵: شیر و موش</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🦁 درس ۱۵: شیر و موش</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس پانزدهم کتاب فارسی پایه چهارم با عنوان <strong>«شیر و موش»</strong> یک حکایت پندآموز از <strong>کلیله و دمنه</strong> است که به موضوع <strong>مهربانی، کمک به دیگران و پرهیز از بزرگ‌بینی</strong> می‌پردازد. این داستان، روایتگر ماجرای شیری است که در دام افتاده و موش کوچکی با دندان‌های خود، تارهای دام را می‌جود و شیر را نجات می‌دهد. این داستان به ما می‌آموزد که <strong>هر موجودی، هرچند کوچک، می‌تواند در زندگی دیگران مؤثر باشد</strong> و نباید کسی را به خاطر کوچکی یا ضعفش دست کم گرفت.</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با حکایت <strong>شیر و موش</strong> از کتاب <strong>کلیله و دمنه</strong>
+                <br>• درک مفاهیم <strong>مهربانی، کمک به دیگران و پرهیز از بزرگ‌بینی</strong>
+                <br>• شناخت ارزش <strong>همه موجودات</strong> در طبیعت
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و تحلیل داستان‌های تمثیلی
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue" style="line-height:2.5; font-size:1.1rem;">
+                <p>روزی شیری در جنگل به دام افتاده بود. تارهای دام، او را محکم گرفته بودند و هر چه تلاش می‌کرد، نمی‌توانست خود را رها کند. شیر از شدت خستگی و درماندگی، غرشی بلند سر داد. صدای غرش شیر به گوش موش کوچکی رسید که در نزدیکی زندگی می‌کرد .</p>
+                <p>موش با شنیدن صدای شیر، به سرعت خود را به او رساند. وقتی دید شیر در دام گرفتار شده است، با نهایت مهربانی گفت: «ای شیر توانمند! نترس، من به تو کمک می‌کنم.» شیر با تعجب گفت: «تو ای موجود کوچک! چگونه می‌توانی به من کمک کنی؟»</p>
+                <p>موش بدون اینکه حرفی بزند، با دندان‌های تیز خود، شروع به جویدن تارهای دام کرد. پس از مدتی، تارها پاره شدند و شیر از دام رها شد. شیر که از این کار موش بسیار شگفت‌زده شده بود، از او تشکر کرد و گفت: «ای موش کوچک! تو با وجود جثه‌ی کوچکت، توانستی مرا نجات دهی. این درس بزرگی برای من بود که نباید هیچ موجودی را دست کم بگیرم.»</p>
+                <p>از آن روز به بعد، شیر و موش دوستان صمیمی شدند و در کنار هم زندگی کردند. این داستان به ما یادآوری می‌کند که <strong>هیچ کار نیکی، هرچند کوچک، نباید نادیده گرفته شود</strong> و <strong>هر کس می‌تواند با کمک خود، زندگی دیگران را تغییر دهد.</strong></p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>شیر</td><td>حیوان درنده و قدرتمند </td><td>موش</td><td>حیوان کوچک جوند </td></tr>
+                        <tr><td>دام</td><td>تله، وسیله شکار </td><td>دندان</td><td>آلت جویدن غذا </td></tr>
+                        <tr><td>غرش</td><td>صدای بلند شیر </td><td>درماندگی</td><td>ناتوانی، بی‌چارگی </td></tr>
+                        <tr><td>توانمند</td><td>قوی، نیرومند </td><td>جثه</td><td>اندازه بدن، قامت </td></tr>
+                        <tr><td>صمیمی</td><td>دوستانه، صادقانه </td><td>به یاد آوردن</td><td>یاد کردن از چیزی </td></tr>
+                        <tr><td>تشکر</td><td>سپاس‌گزاری </td><td>دست کم گرفتن</td><td>کم‌اهمیت شمردن </td></tr>
+                        <tr><td>نجات</td><td>رهایی، خلاصی </td><td>حیوان</td><td>جانور </td></tr>
+                        <tr><td>دوست</td><td>رفیق، یار </td><td>کمک</td><td>یاری، مساعدت </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>توانمند</td><td>ضعیف، ناتوان </td><td>دوست</td><td>دشمن </td></tr>
+                        <tr><td>کمک</td><td>بی‌کمکی </td><td>بزرگ</td><td>کوچک </td></tr>
+                        <tr><td>نزدیک</td><td>دور </td><td>گرم</td><td>سرد </td></tr>
+                        <tr><td>آسان</td><td>سخت </td><td>خوب</td><td>بد </td></tr>
+                        <tr><td>زیبا</td><td>زشت </td><td>شیرین</td><td>تلخ </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>شیر</td><td>شیرین (غیرهم‌خانواده) </td><td>موش</td><td>موشی </td></tr>
+                        <tr><td>دام</td><td>دام‌گذار </td><td>دندان</td><td>دندانه، دندانی </td></tr>
+                        <tr><td>توانمند</td><td>توان، توانایی </td><td>جثه</td><td>جثه‌ای </td></tr>
+                        <tr><td>صمیمی</td><td>صمیمیت </td><td>تشکر</td><td>متشکّر، شکر </td></tr>
+                        <tr><td>نجات</td><td>منجی، ناجی </td><td>دوست</td><td>دوستی </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: درباره کلیله و دمنه ===== -->
+        <div class="section">
+            <h2>📚 درباره کلیله و دمنه</h2>
+            <div class="highlight-gold">
+                <p><strong>کلیله و دمنه</strong> یکی از معروف‌ترین کتاب‌های <strong>ادبیات تعلیمی</strong> ایران است که در زمان ساسانیان از هندی به فارسی میانه (پهلوی) ترجمه شد و سپس توسط <strong>نصرالله منشی</strong> در قرن ششم هجری به فارسی دری ترجمه گردید . این کتاب مجموعه‌ای از <strong>حکایت‌های پندآموز</strong> با زبان <strong>تمثیلی و حیوانی</strong> است که هر کدام درسی اخلاقی به خواننده می‌دهند . داستان «شیر و موش» نیز یکی از این حکایت‌هاست.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۱۱۴)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. شیر در دام گرفتار شده بود و نمی‌توانست خود را رها کند.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. موش از دیدن شیر در دام بسیار ترسید و فرار کرد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. شیر پس از نجات، با موش دوست شد و از او تشکر کرد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۱۱۴)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. موش چگونه شیر را از دام نجات داد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> موش با <strong>دندان‌های تیز</strong> خود، تارهای دام را جوید و آنها را پاره کرد تا شیر آزاد شود.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. چرا شیر در ابتدا باور نمی‌کرد که موش بتواند به او کمک کند؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> زیرا شیر فکر می‌کرد که موش به دلیل جثه‌ی بسیار کوچکش، توانایی نجات او را ندارد و از این که یک موجود کوچک بتواند به یک موجود بزرگ کمک کند، تعجب کرده بود.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. این داستان به ما چه درسی می‌دهد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> این داستان به ما می‌آموزد که:
+                    <br>• <strong>نباید هیچ موجودی را به خاطر کوچکی یا ضعفش دست کم بگیریم.</strong>
+                    <br>• <strong>هر کس، هرچند کوچک، می‌تواند در زندگی دیگران مؤثر باشد.</strong>
+                    <br>• <strong>مهربانی و کمک به دیگران، همیشه پاداش دارد.</strong>
+                    <br>• <strong>بزرگ‌بینی و غرور، مانع دیدن توانایی‌های دیگران می‌شود.</strong>
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴. چرا عنوان «شیر و موش» برای این داستان انتخاب شده است؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">📗 <strong>پاسخ:</strong> زیرا دو شخصیت اصلی داستان، شیر و موش هستند و این عنوان به خوبی نشان می‌دهد که داستان درباره‌ی ارتباط و تعامل بین این دو حیوان با دو اندازه‌ی متفاوت است.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع درس:</strong> داستان شیر و موش و اهمیت کمک به دیگران.</li>
+                    <li><strong>شیر</strong> نماد قدرت و بزرگ‌بینی است.</li>
+                    <li><strong>موش</strong> نماد کوچکی و توانایی‌های پنهان است.</li>
+                    <li>موش با <strong>دندان‌های تیز</strong> خود، تارهای دام را جوید.</li>
+                    <li>شیر از توانایی موش برای نجات خود <strong>شگفت‌زده</strong> شد.</li>
+                    <li>داستان به ما می‌آموزد که <strong>نباید کسی را دست کم بگیریم.</strong></li>
+                    <li><strong>هر موجودی، هرچند کوچک، می‌تواند در زندگی دیگران مؤثر باشد.</strong></li>
+                    <li>این داستان از کتاب <strong>کلیله و دمنه</strong> گرفته شده است.</li>
+                    <li>کلیله و دمنه یک کتاب <strong>تعلیمی و اخلاقی</strong> است.</li>
+                    <li><strong>کلیله و دمنه</strong> در زمان ساسانیان از هندی به فارسی ترجمه شد.</li>
+                    <li><strong>نصرالله منشی</strong> این کتاب را به فارسی دری برگرداند.</li>
+                    <li>داستان‌های کلیله و دمنه به زبان <strong>تمثیلی و حیوانی</strong> هستند.</li>
+                    <li>پیام اصلی داستان: <strong>هیچ کار نیکی نباید نادیده گرفته شود.</strong></li>
+                    <li>شیر در داستان، <strong>غرور</strong> خود را کنار گذاشت.</li>
+                    <li>موش با وجود جثه کوچک، <strong>شجاع</strong> بود.</li>
+                    <li><strong>دام</strong> یعنی تله و وسیله شکار.</li>
+                    <li><strong>توانمند</strong> یعنی قوی و نیرومند.</li>
+                    <li><strong>جثه</strong> یعنی اندازه بدن.</li>
+                    <li><strong>صمیمی</strong> یعنی دوستانه و صادقانه.</li>
+                    <li><strong>دست کم گرفتن</strong> یعنی کم‌اهمیت شمردن.</li>
+                    <li>متضاد <strong>توانمند</strong>، <strong>ضعیف</strong> است.</li>
+                    <li>متضاد <strong>دوست</strong>، <strong>دشمن</strong> است.</li>
+                    <li>هم‌خانواده <strong>توانمند</strong>، <strong>توان</strong> است.</li>
+                    <li>هم‌خانواده <strong>نجات</strong>، <strong>منجی</strong> است.</li>
+                    <li>هم‌خانواده <strong>دوست</strong>، <strong>دوستی</strong> است.</li>
+                    <li>شیر پس از نجات، از موش <strong>تشکر</strong> کرد.</li>
+                    <li>شیر و موش پس از این ماجرا، <strong>دوستان صمیمی</strong> شدند.</li>
+                    <li>داستان «شیر و موش» یکی از <strong>معروف‌ترین حکایت‌های کلیله و دمنه</strong> است.</li>
+                    <li>هدف درس: <strong>اهمیت مهربانی و کمک به دیگران</strong> در زندگی.</li>
+                    <li>از این داستان یاد می‌گیریم که <strong>غرور و بزرگ‌بینی، مانع درک توانایی‌های دیگران می‌شود.</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موش چگونه شیر را از دام نجات داد؟</strong> </li>
+                    <li><strong>چرا شیر در ابتدا باور نمی‌کرد که موش بتواند به او کمک کند؟</strong> </li>
+                    <li><strong>این داستان به ما چه درسی می‌دهد؟</strong> </li>
+                    <li><strong>کتاب کلیله و دمنه چیست و چه ویژگی‌هایی دارد؟</strong> </li>
+                    <li><strong>معنی کلمه «دام» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «توانمند» را بنویسید.</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «نجات» را بنویسید.</strong> </li>
+                    <li><strong>چرا شیر از توانایی موش برای نجات خود شگفت‌زده شد؟</strong> </li>
+                    <li><strong>چه پیامی از داستان «شیر و موش» می‌گیریم؟</strong> </li>
+                    <li><strong>مترجم کلیله و دمنه به فارسی دری کیست؟</strong> </li>
+                    <li><strong>معنی کلمه «صمیمی» چیست؟</strong> </li>
+                    <li><strong>چرا عنوان «شیر و موش» برای این داستان انتخاب شده است؟</strong> </li>
+                    <li><strong>شیر پس از نجات چه واکنشی نشان داد؟</strong> </li>
+                    <li><strong>داستان‌های کلیله و دمنه به چه زبانی نوشته شده‌اند؟</strong> </li>
+                    <li><strong>چه ارتباطی بین این داستان و زندگی انسان‌ها وجود دارد؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۱۵ (شیر و موش):</strong></p>
+                <p>• <strong>موضوع:</strong> داستان پندآموز شیر و موش درباره‌ی اهمیت کمک به دیگران و پرهیز از بزرگ‌بینی.</p>
+                <p>• <strong>منبع داستان:</strong> کتاب کلیله و دمنه.</p>
+                <p>• <strong>شخصیت‌های اصلی:</strong> شیر (نماد قدرت) و موش (نماد کوچکی و توانایی).</p>
+                <p>• <strong>پیام اصلی:</strong> هر موجودی، هرچند کوچک، می‌تواند در زندگی دیگران مؤثر باشد و نباید هیچ کس را دست کم گرفت.</p>
+                <p>• <strong>کلمات مهم:</strong> دام، غرش، دندان، توانمند، جثه، صمیمی، تشکر، دست کم گرفتن.</p>
+                <p>• <strong>متضادهای مهم:</strong> توانمند/ضعیف، دوست/دشمن.</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> توانمند/توان، نجات/منجی، دوست/دوستی.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۱۰: یار مهربان</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>📚 درس ۱۰: یار مهربان</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس دهم کتاب فارسی پایه سوم با عنوان <strong>«یار مهربان»</strong> به موضوع <strong>کتاب و کتابخوانی</strong> می‌پردازد و با زبانی صمیمی، اهمیت کتاب را در زندگی انسان‌ها به تصویر می‌کشد . این درس، دانش‌آموزان را با مفهوم <strong>دوستی با کتاب</strong> و نقش آن در <strong>افزایش آگاهی</strong> و <strong>شکوفایی استعدادها</strong> آشنا می‌کند .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفهوم <strong>دوستی با کتاب</strong> و <strong>اهمیت کتابخوانی</strong>
+                <br>• یادگیری <strong>کلمات جدید</strong>، <strong>هم‌خانواده</strong> و <strong>متضاد</strong> آنها
+                <br>• آشنایی با ساختار <strong>کلمات مرکب با «مند»</strong>
+                <br>• تقویت <strong>مهارت خواندن</strong> و <strong>درک مطلب</strong>
+                <br>• یادگیری <strong>صفت</strong> و <strong>موصوف</strong> در جمله‌های فارسی
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue" style="line-height:2.5; font-size:1.1rem;">
+                <p>ای یار مهربان! تو بهترین دوست من هستی. با تو هر روز لحظات قشنگی را می‌گذرانم. تو به من فکر کردن را یاد می‌دهی، به من صبر و شکیبایی را می‌آموزی و هر روز به من کمک می‌کنی تا بهتر از دیروز شوم .</p>
+                <p>برگ‌هایت، مثل بال‌های پروانه‌اند که مرا به دنیای دانایی می‌برند. هر بار که تو را می‌گشایم، هزاران دریچه‌ی تازه به روی دلم باز می‌شود. من با تو سفر می‌کنم به جاهایی که هرگز نرفته‌ام، با قهرمانان تاریخ هم‌نفس می‌شوم و با اندیشمندان بزرگ گفت‌وگو می‌کنم .</p>
+                <p>تو را به مدرسه می‌برم و از صمیم قلب دوستت دارم. بعضی‌ها می‌گویند کتاب‌های قدیمی را باید دور انداخت؛ امّا من می‌دانم که کتاب، حتی کهنه‌ترین کتاب‌ها هم، ارزشمند است. کتاب، دوستی است که هرگز به ما خیانت نمی‌کند و همیشه در کنار ماست. از تو سپاسگزارم که مرا مهربان‌تر و داناتر می‌کنی .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>یار مهربان</td><td>دوست مهربان، منظور کتاب است</td></tr>
+                        <tr><td>برگ</td><td>صفحات کتاب</td></tr>
+                        <tr><td>گشودن</td><td>باز کردن</td></tr>
+                        <tr><td>دریچه</td><td>پنجره کوچک، راه ورود به چیزی</td></tr>
+                        <tr><td>هم‌نفس شدن</td><td>با کسی همراه شدن، همدم شدن</td></tr>
+                        <tr><td>صمیم قلب</td><td>از ته دل، با صداقت</td></tr>
+                        <tr><td>سپاسگزار</td><td>شکرگزار، منت‌شناس</td></tr>
+                        <tr><td>خیانت</td><td>دشمنی، بدعهدی، پیمان‌شکنی</td></tr>
+                        <tr><td>اندیشمند</td><td>دانشمند، متفکر</td></tr>
+                        <tr><td>دانایی</td><td>دانش، آگاهی</td></tr>
+                        <tr><td>صبر</td><td>شکیبایی</td></tr>
+                        <tr><td>شکیبایی</td><td>بردباری</td></tr>
+                        <tr><td>نغمه</td><td>نوا، آهنگ</td></tr>
+                        <tr><td>آغوش</td><td>بغل</td></tr>
+                        <tr><td>قهرمان</td><td>پهلوان، شخصیت بزرگ</td></tr>
+                        <tr><td>تشکر</td><td>سپاس‌گزاری </td></tr>
+                        <tr><td>قشنگ</td><td>زیبا</td></tr>
+                        <tr><td>مهربان</td><td>دوست‌داشتنی، با محبت</td></tr>
+                        <tr><td>لذت</td><td>حالت خوشایند و خوب</td></tr>
+                        <tr><td>آزرده</td><td>ناراحت</td></tr>
+                        <tr><td>حقیقت</td><td>واقعیت</td></tr>
+                        <tr><td>اغلب</td><td>بیشتر</td></tr>
+                        <tr><td>متوجه شدن</td><td>فهمیدن</td></tr>
+                        <tr><td>آسیب</td><td>صدمه</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>دوستی</td><td>دشمنی [citation:3]</td></tr>
+                        <tr><td>بهتر</td><td>بدتر [citation:3]</td></tr>
+                        <tr><td>نو</td><td>کهنه [citation:3]</td></tr>
+                        <tr><td>زیبا</td><td>زشت [citation:3]</td></tr>
+                        <tr><td>نزدیک</td><td>دور [citation:3]</td></tr>
+                        <tr><td>دوست</td><td>دشمن [citation:3]</td></tr>
+                        <tr><td>حقیقت</td><td>دروغ [citation:3]</td></tr>
+                        <tr><td>خوشحال</td><td>ناراحت [citation:3]</td></tr>
+                        <tr><td>باز</td><td>بسته [citation:3]</td></tr>
+                        <tr><td>باسواد</td><td>بی‌سواد [citation:3]</td></tr>
+                        <tr><td>مختلف</td><td>یکسان [citation:3]</td></tr>
+                        <tr><td>گشودن</td><td>بستن [citation:3]</td></tr>
+                        <tr><td>گرما</td><td>سرما [citation:3]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>مهربان</td><td>مهربانی، مهر [citation:3]</td></tr>
+                        <tr><td>سپاسگزار</td><td>سپاس، سپاس‌گذاری</td></tr>
+                        <tr><td>اندیشمند</td><td>اندیشه، متفکر</td></tr>
+                        <tr><td>دانایی</td><td>دانش، دانا</td></tr>
+                        <tr><td>لذت</td><td>لذیذ [citation:3]</td></tr>
+                        <tr><td>تشکر</td><td>شکر، متشکر [citation:3]</td></tr>
+                        <tr><td>حس</td><td>احساس، محسوس، حسّاس [citation:3]</td></tr>
+                        <tr><td>مهربان</td><td>مهر، مهربانی [citation:3]</td></tr>
+                        <tr><td>حقیقت</td><td>حق [citation:3]</td></tr>
+                        <tr><td>مختلف</td><td>اختلاف، مخالف، خلاف [citation:3]</td></tr>
+                        <tr><td>گشودن</td><td>گشایش، گشاد [citation:3]</td></tr>
+                        <tr><td>اغلب</td><td>غالب، مغلوب، غلبه [citation:3]</td></tr>
+                        <tr><td>مراقب</td><td>مراقبت [citation:3]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: کلمات مرکب با «مند» ===== -->
+        <div class="section">
+            <h2>🌟 کلمات مرکب با «مند»</h2>
+            <div class="highlight-pink">
+                <p>در درس «یار مهربان» با کلماتی آشنا می‌شویم که با پسوند «مند» ساخته شده‌اند. این پسوند به کلمه، معنای «دارندگی» می‌دهد.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>دانش‌آموز توانمند</td><td>دانش‌آموزی که توانایی دارد [citation:1]</td></tr>
+                        <tr><td>رفتار ارزشمند</td><td>رفتاری که ارزش دارد [citation:1]</td></tr>
+                        <tr><td>دختر هنرمند</td><td>دختری که هنر دارد [citation:1]</td></tr>
+                        <tr><td>انسان ثروتمند</td><td>انسانی که ثروت دارد [citation:1]</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>💡 نکته:</strong> کلماتی مانند «توانمند»، «ارزشمند»، «هنرمند» و «ثروتمند» با پسوند «مند» ساخته شده‌اند و نشان‌دهنده‌ی دارا بودن صفت در شخص هستند [citation:1].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۸۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> شما مرا دوست دارید و برای اینکه کثیف نشوم، من را جلد می‌کنید.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong> [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> شما همیشه از من خسته می‌شوید و به پدر و مادرتان شکایت می‌کنید.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> [citation:1]</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۸۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> چه زمانی تو کتاب را به سفر می‌بری و کتاب کی تو را به سفر می‌برد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> وقتی من کتاب را در کیفم می‌گذارم و به مدرسه می‌روم، من کتاب را به سفر می‌برم و وقتی کتاب را مطالعه می‌کنم و با حقایقی آشنا می‌شوم، او مرا به سفر می‌برد [citation:1].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> آیا کتاب فارسی خود را دوست داری؟ چرا؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> بله، فارسی زبان مادری و ملی ماست و با مطالعه کتاب فارسی، یاد می‌گیرم که درست بنویسم، درست ببینم، از کلمات در جای درست استفاده کنم و درست بخوانم [citation:1].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> چرا کتاب دوست مهربان ماست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> از وقتی که ما با کتاب آشنا می‌شویم، آشنایی ما با مطالبی که نمی‌دانیم شروع می‌شود و کمکم به دانش ما افزوده می‌شود. ما که بزرگتر می‌شویم، کتاب‌ها و مطالب مورد نیاز ما هم تغییر می‌کند و باز هم به مطالب مفید و جدید درون کتاب نیاز داریم و این دوستی بین ما و کتاب برای همیشه ادامه می‌یابد [citation:1].</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۸۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به جمله‌های زیر توجّه کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    دانش‌آموز توانمند، یعنی دانش‌آموزی که توانایی دارد.<br>
+                    رفتار ارزشمند، یعنی رفتاری که ارزش دارد.<br>
+                    <strong>حالا تو بگو:</strong><br>
+                    دختر هنرمند، یعنی دختری که <strong>هنر دارد</strong>.<br>
+                    انسان ثروتمند یعنی انسانی که <strong>ثروت دارد</strong> [citation:1].
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۸۳)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به مثال‌های زیر دقّت کن و در مورد آنها با دوستانت گفت‌وگو کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    علی رفت ← علی دوید ← علی آمد<br>
+                    نرگس قصّه را نوشت ← نرگس قصّه را خواند ← نرگس قصّه را شنید<br>
+                    <strong>حالا تو بگو:</strong><br>
+                    مریم غذا را خورد ← مریم غذا را چشید ← مریم غذا را هدیه داد [citation:1]<br>
+                    <strong>توضیح:</strong> با تغییر کلمه آخر جمله‌ها می‌توان انجام کارهای مختلفی را برای افراد بیان کرد.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>یار مهربان، برگ، گشودن، دریچه، صمیم قلب، سپاسگزار، خیانت، اندیشمند، دانایی، قهرمان، نغمه، آغوش، حقیقت، اغلب، متوجه، آسیب، لذت، آزرده، نزد، دوش</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس بر <strong>اهمیت کتاب و کتابخوانی</strong> و <strong>دوستی با کتاب</strong> تأکید دارد. دانش‌آموزان یاد می‌گیرند که کتاب، بهترین دوست انسان است که هرگز خیانت نمی‌کند و همیشه در کنار ماست [citation:1]. همچنین با <strong>کلمات مرکب با «مند»</strong> (توانمند، ارزشمند، هنرمند، ثروتمند) آشنا می‌شوند و می‌آموزند که با تغییر کلمه آخر جمله‌ها می‌توانند انجام کارهای مختلفی را برای افراد بیان کنند [citation:1].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱۰ (یار مهربان):</strong></p>
+                <p>• <strong>موضوع:</strong> دوستی با کتاب و اهمیت کتابخوانی</p>
+                <p>• <strong>پیام درس:</strong> کتاب بهترین دوست انسان است و هرگز خیانت نمی‌کند</p>
+                <p>• <strong>کلمات مرکب با «مند»:</strong> توانمند، ارزشمند، هنرمند، ثروتمند [citation:1]</p>
+                <p>• <strong>متضادهای مهم:</strong> دوستی/دشمنی، نو/کهنه، باز/بسته، حقیقت/دروغ [citation:3]</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> مهربان/مهر، تشکر/شکر، لذت/لذیذ، مختلف/اختلاف [citation:3]</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> چرا کتاب را «یار مهربان» می‌نامند؟</p>
+                <p><strong>۲.</strong> چه زمانی کتاب ما را به سفر می‌برد؟</p>
+                <p><strong>۳.</strong> هم‌خانواده کلمه «مهربان» چیست؟</p>
+                <p><strong>۴.</strong> متضاد کلمه «دوستی» چیست؟</p>
+                <p><strong>۵.</strong> کلمات مرکب با «مند» را نام ببرید و معنی هر کدام را بنویسید.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

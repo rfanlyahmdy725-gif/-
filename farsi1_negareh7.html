@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی اول | نگاره ۷: لبخند و مهربانی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.15);
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.15);
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            .quiz-option {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi1.html" class="back-btn">← بازگشت به فارسی اول</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>🖼️ نگاره ۷</h1>
+            <p>لبخند و مهربانی</p>
+        </div>
+
+        <!-- ===== بخش 1: جزوه کامل (با جزییات) ===== -->
+        <div class="section">
+            <h2>📖 معرفی کامل نگاره</h2>
+            <p>در این نگاره، بچه‌ها با لبخند و مهربانی با هم رفتار می‌کنند. آنها به یکدیگر کمک می‌کنند، هدیه می‌دهند و با هم دوست هستند. این نگاره نشان می‌دهد که مهربانی و لبخند چقدر در زندگی مهم است و باعث می‌شود همه خوشحال باشند.</p>
+
+            <div class="highlight">
+                <strong>✅ کلمات جدید و معنی آنها:</strong>
+                <br>• <strong>لبخند</strong> = خندیدن با دهان بسته، نشانه خوشحالی
+                <br>• <strong>مهربانی</strong> = خوب و با محبت بودن با دیگران
+                <br>• <strong>هدیه</strong> = چیزی که به کسی می‌دهیم تا خوشحال شود
+                <br>• <strong>کمک</strong> = یاری دادن به دیگران
+                <br>• <strong>دوستی</strong> = رابطه خوب بین دو نفر
+                <br>• <strong>خوشحالی</strong> = حالت شادی و نشاط
+                <br>• <strong>گل</strong> = گیاهی رنگارنگ و خوشبو
+                <br>• <strong>تشکر</strong> = سپاس‌گزاری از کسی
+                <br>• <strong>بخشش</strong> = گذشت و بزرگواری
+                <br>• <strong>عشق</strong> = محبت شدید به کسی
+            </div>
+
+            <div class="example-box">
+                <div class="label">📝 جمله‌سازی با کلمات جدید</div>
+                <p>• مادرم با <strong>لبخند</strong> به من نگاه کرد.</p>
+                <p>• <strong>مهربانی</strong> را دوست دارم.</p>
+                <p>• برای دوستم یک <strong>هدیه</strong> خریدم.</p>
+                <p>• به مادرم در خانه <strong>کمک</strong> می‌کنم.</p>
+                <p>• <strong>دوستی</strong> ما همیشگی است.</p>
+                <p>• <strong>خوشحالی</strong> در چشمانش بود.</p>
+                <p>• یک <strong>گل</strong> قشنگ به مادرم دادم.</p>
+                <p>• از او <strong>تشکر</strong> کردم.</p>
+                <p>• <strong>بخشش</strong> کار بزرگی است.</p>
+                <p>• <strong>عشق</strong> در قلب همه هست.</p>
+            </div>
+
+            <div class="highlight">
+                <strong>💡 نکات مهم درباره مهربانی:</strong>
+                <br>• همیشه با دیگران مهربان باشیم.
+                <br>• لبخند زدن باعث خوشحالی دیگران می‌شود.
+                <br>• به کسانی که نیاز دارند کمک کنیم.
+                <br>• از کسانی که به ما کمک می‌کنند تشکر کنیم.
+                <br>• با بخشش، قلب‌ها را به هم نزدیک کنیم.
+                <br>• دوستی را با مهربانی حفظ کنیم.
+                <br>• هدیه دادن نشانه محبت است.
+                <br>• با لبخند، روز دیگران را بسازیم.
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: نمونه سوالات تشریحی (با جزییات) ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 1:</strong> بچه‌ها در نگاره ۷ چه کار می‌کنند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ جواب: بچه‌ها با لبخند و مهربانی با هم رفتار می‌کنند</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 2:</strong> مهربانی یعنی چه؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ جواب: خوب و با محبت بودن با دیگران</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 3:</strong> چرا باید لبخند بزنیم؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ جواب: چون لبخند باعث خوشحالی دیگران می‌شود</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 4:</strong> هدیه دادن چه فایده‌ای دارد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">✅ جواب: هدیه دادن نشانه محبت است و دیگران را خوشحال می‌کند</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 5:</strong> چرا باید از دیگران تشکر کنیم؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">✅ جواب: چون تشکر نشانه ادب و سپاس‌گزاری است</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 6:</strong> بخشش یعنی چه؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">✅ جواب: گذشت و بزرگواری کردن</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 7:</strong> چطور می‌توانیم دوستی را حفظ کنیم؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">✅ جواب: با مهربانی، کمک و محبت می‌توانیم دوستی را حفظ کنیم</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: سوالات تستی (با جزییات) ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">گزینه درست رو انتخاب کن و نتیجه رو ببین!</p>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 1:</strong> بچه‌ها در نگاره ۷ چه کار می‌کنند؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q1')"><span class="letter">الف</span> دعوا می‌کنند</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q1')"><span class="letter">ب</span> با مهربانی رفتار می‌کنند</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q1')"><span class="letter">ج</span> تنها هستند</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q1')"><span class="letter">د</span> ناراحت هستند</div>
+                </div>
+                <div id="q1-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 2:</strong> کدام یک نشانه مهربانی است؟</p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q2')"><span class="letter">الف</span> فریاد زدن</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q2')"><span class="letter">ب</span> گریه کردن</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q2')"><span class="letter">ج</span> لبخند زدن</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q2')"><span class="letter">د</span> دعوا کردن</div>
+                </div>
+                <div id="q2-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 3:</strong> هدیه دادن چه فایده‌ای دارد؟</p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q3')"><span class="letter">الف</span> دیگران را خوشحال می‌کند</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q3')"><span class="letter">ب</span> دیگران را ناراحت می‌کند</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q3')"><span class="letter">ج</span> بی‌فایده است</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q3')"><span class="letter">د</span> فقط برای بزرگ‌هاست</div>
+                </div>
+                <div id="q3-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 4:</strong> کدام یک از موارد زیر نشانه بخشش است؟</p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q4')"><span class="letter">الف</span> قهر کردن</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q4')"><span class="letter">ب</span> دعوا کردن</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q4')"><span class="letter">ج</span> غر زدن</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q4')"><span class="letter">د</span> گذشت کردن</div>
+                </div>
+                <div id="q4-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 5:</strong> چرا باید از دیگران تشکر کنیم؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q5')"><span class="letter">الف</span> چون مجبوریم</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q5')"><span class="letter">ب</span> چون نشانه ادب است</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q5')"><span class="letter">ج</span> چون می‌ترسیم</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q5')"><span class="letter">د</span> چون بچه هستیم</div>
+                </div>
+                <div id="q5-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 4: داستان کوتاه (با جزییات) ===== -->
+        <div class="section">
+            <h2>📖 داستان کوتاه</h2>
+            <div class="highlight">
+                <p><strong>«لبخند مهربان»</strong></p>
+                <p>یک روز، سارا در پارک نشسته بود و ناراحت بود. یک پسر کوچک به نام علی نزدیک او آمد و با لبخندی مهربان گفت: «چرا ناراحتی؟ بیا با هم بازی کنیم!» سارا لبخند زد و با علی بازی کرد. بعد از بازی، سارا خوشحال بود و به علی گفت: «ممنون که با من بازی کردی!» علی هم گفت: «مهربانی و لبخند، همه را خوشحال می‌کند!»</p>
+                <p style="margin-top:10px;"><strong>نتیجه:</strong> لبخند و مهربانی می‌تواند روز دیگران را بسازد و دوستی‌های جدیدی ایجاد کند.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: نکات مهم (با جزییات کامل) ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ <strong>مهربانی</strong> یکی از بهترین صفات انسان‌هاست.</li>
+                <li>✅ <strong>لبخند</strong> زدن باعث خوشحالی خود و دیگران می‌شود.</li>
+                <li>✅ به کسانی که به ما <strong>کمک</strong> می‌کنند، <strong>تشکر</strong> کنیم.</li>
+                <li>✅ <strong>هدیه</strong> دادن نشانه محبت و دوستی است.</li>
+                <li>✅ <strong>بخشش</strong> قلب‌ها را به هم نزدیک می‌کند.</li>
+                <li>✅ با <strong>دوستی</strong> و مهربانی می‌توانیم مشکلات را حل کنیم.</li>
+                <li>✅ <strong>خوشحالی</strong> وقتی با دیگران تقسیم شود، دوچندان می‌شود.</li>
+                <li>✅ <strong>عشق</strong> و محبت، زندگی را زیبا می‌کند.</li>
+                <li>✅ همیشه با <strong>ادب</strong> و احترام با دیگران رفتار کنیم.</li>
+                <li>✅ <strong>گل</strong> دادن می‌تواند لبخند را به لب دیگران بیاورد.</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 6: ویژه شب امتحان (با جزییات کامل) ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight">
+                <p><strong>📌 خلاصه کامل نگاره ۷:</strong></p>
+                <p>• <strong>موضوع اصلی:</strong> مهربانی، لبخند و محبت به دیگران</p>
+                <p>• <strong>کلمات جدید:</strong> لبخند، مهربانی، هدیه، کمک، دوستی، خوشحالی، گل، تشکر، بخشش، عشق</p>
+                <p>• <strong>نکات اخلاقی:</strong> مهربانی، کمک به دیگران، تشکر، بخشش، لبخند زدن، محبت کردن</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۱۰ نکته طلایی برای شب امتحان:</p>
+                <p><strong>۱.</strong> مهربانی بهترین صفت انسان‌هاست.</p>
+                <p><strong>۲.</strong> لبخند زدن باعث خوشحالی دیگران می‌شود.</p>
+                <p><strong>۳.</strong> به دیگران کمک کنیم.</p>
+                <p><strong>۴.</strong> از کسانی که به ما کمک می‌کنند تشکر کنیم.</p>
+                <p><strong>۵.</strong> هدیه دادن نشانه محبت است.</p>
+                <p><strong>۶.</strong> بخشش قلب‌ها را به هم نزدیک می‌کند.</p>
+                <p><strong>۷.</strong> دوستی را با مهربانی حفظ کنیم.</p>
+                <p><strong>۸.</strong> خوشحالی را با دیگران تقسیم کنیم.</p>
+                <p><strong>۹.</strong> با ادب و احترام رفتار کنیم.</p>
+                <p><strong>۱۰.</strong> محبت کردن زندگی را زیبا می‌کند.</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(0,200,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(0,200,0,0.2);">
+                <p style="color:#2ecc71;">📌 ۷ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> بچه‌ها در نگاره ۷ چه کار می‌کنند؟</p>
+                <p><strong>۲.</strong> مهربانی یعنی چه؟</p>
+                <p><strong>۳.</strong> چرا باید لبخند بزنیم؟</p>
+                <p><strong>۴.</strong> هدیه دادن چه فایده‌ای دارد؟</p>
+                <p><strong>۵.</strong> چرا باید از دیگران تشکر کنیم؟</p>
+                <p><strong>۶.</strong> بخشش یعنی چه؟</p>
+                <p><strong>۷.</strong> چطور می‌توانیم دوستی را حفظ کنیم؟</p>
+            </div>
+        </div>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به <span style="color:#ffd700; opacity:0.3;">عرفان علی احمد</span> می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        function checkOption(element, selected, quizId) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = document.getElementById(quizId + '-result');
+
+            if (container.classList.contains('answered')) return;
+            container.classList.add('answered');
+
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+                const optValue = parseInt(opt.getAttribute('onclick').match(/\d+/)[0]);
+                if (optValue === correct) {
+                    opt.classList.add('correct');
+                } else if (opt === element && optValue !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            resultDiv.classList.add('show');
+            if (selected === correct) {
+                resultDiv.className = 'quiz-result show pass';
+                resultDiv.textContent = '✅ آفرین! پاسخ درست است! 🎉';
+            } else {
+                resultDiv.className = 'quiz-result show fail';
+                resultDiv.textContent = '❌ پاسخ اشتباه! گزینه درست: ' + String.fromCharCode(64 + correct);
+            }
+        }
+
+        function resetAllQuizzes() {
+            document.querySelectorAll('.quiz-options').forEach(container => {
+                container.classList.remove('answered');
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                });
+            });
+            document.querySelectorAll('.quiz-result').forEach(el => {
+                el.className = 'quiz-result';
+                el.textContent = '';
+            });
+        }
+    </script>
+
+</body>
+</html>

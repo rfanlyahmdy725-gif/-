@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۱۲: اتفاق ساده</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>📖 درس ۱۲: اتفاق ساده</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس دوازدهم کتاب فارسی پایه چهارم با عنوان <strong>«اتفاق ساده»</strong> داستانی است که اهمیت <strong>کمک به دیگران و مهربانی</strong> را به تصویر می‌کشد. این داستان روایتگر ماجرای یک زن و شوهر است که با وجود مشکلات مالی، با <strong>گذشت و فداکاری</strong>، به همسایه‌ای نیازمند کمک می‌کنند و در نهایت، این کار نیک آنها باعث می‌شود که <strong>خیر و برکت</strong> به زندگی آنها بازگردد . این درس بر این نکته تأکید دارد که <strong>کارهای خوب</strong> هرچند کوچک، بازتابی بزرگ در زندگی انسان دارند.</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• درک اهمیت <strong>کمک به دیگران</strong> و <strong>مهربانی</strong> در زندگی
+                <br>• شناخت مفهوم <strong>گذشت و فداکاری</strong> در روابط انسانی
+                <br>• آشنایی با <strong>بازخورد کارهای نیک</strong> در زندگی
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و تحلیل داستان
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: خلاصه داستان ===== -->
+        <div class="section">
+            <h2>📝 خلاصه داستان</h2>
+            <div class="highlight-blue">
+                <p>روزی یخ فروش و همسرش در خانه‌شان نشسته بودند که از خانه همسایه، صدای گریه بلند شد. زن و شوهر به سراغ همسایه رفتند و فهمیدند که او برای تهیه نان شب خود، پول کافی ندارد. زن با دیدن این صحنه، به یاد گذشته افتاد و با همسرش مشورت کرد تا به او کمک کنند. مرد با وجود اینکه خودشان هم پول چندانی نداشتند، موافقت کرد و همسرش از مخفی‌گاه خود، مقداری پول بیرون آورد و به همسایه داد. </p>
+                <p>چند روز بعد، مرد یخ فروش که برای فروش یخ به کوه رفته بود، با یک <strong>اتفاق ساده</strong> روبرو شد. او در راه، مردی را دید که طلاهایش را در کوه گم کرده است. مرد یخ فروش با دقت و مهربانی به او کمک کرد و طلاهایش را پیدا کرد. مرد ثروتمند که بسیار خوشحال شده بود، به پاس این کار نیک، پاداش خوبی به او داد و به این ترتیب، آن فداکاری و کمک کوچک، برکت بزرگی را به زندگی یخ فروش بازگرداند.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>یخ فروش</td><td>کسی که یخ می‌فروشد </td><td>همسایه</td><td>کسی که در خانه مجاور زندگی می‌کند </td></tr>
+                        <tr><td>مخفی‌گاه</td><td>جای پنهان، محلی که چیزی در آن پنهان است </td><td>فداکاری</td><td>از خود گذشتن </td></tr>
+                        <tr><td>مشورت</td><td>همفکری، تبادل نظر </td><td>برکت</td><td>خیر و فراوانی</td></tr>
+                        <tr><td>اتفاق</td><td>رویداد، واقعه </td><td>ساده</td><td>آسان، معمولی </td></tr>
+                        <tr><td>کمک</td><td>یاری، مساعدت </td><td>مهربانی</td><td>دوستی، محبت </td></tr>
+                        <tr><td>گذشت</td><td>بخشش، چشم‌پوشی </td><td>پاداش</td><td>جایزه، مزد نیکی </td></tr>
+                        <tr><td>ثروتمند</td><td>دارا، پولدار </td><td>نیازمند</td><td>فقیر، کسی که به چیزی نیاز دارد </td></tr>
+                        <tr><td>مشکل</td><td>دشواری، گرفتاری </td><td>درمان</td><td>شفا، مداوا </td></tr>
+                        <tr><td>قناعت</td><td>خشنود بودن به اندازه، کم‌دوستی </td><td>گشایش</td><td>آسانی، رهایی </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>ثروتمند</td><td>فقیر، نیازمند </td><td>ساده</td><td>پیچیده، مشکل </td></tr>
+                        <tr><td>مهربانی</td><td>سختی، خشونت </td><td>بخشش</td><td>بخل، تنگ‌نظری </td></tr>
+                        <tr><td>پیدا</td><td>پنهان، گم </td><td>نزدیک</td><td>دور </td></tr>
+                        <tr><td>خوشحال</td><td>ناراحت، غمگین </td><td>گرم</td><td>سرد </td></tr>
+                        <tr><td>سفید</td><td>سیاه </td><td>پر</td><td>خالی </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>یخ فروش</td><td>یخ، یخچال، فروش </td><td>همسایه</td><td>مجاور، نزدیک </td></tr>
+                        <tr><td>مشورت</td><td>مشاور، مشاوره </td><td>فداکاری</td><td>فداکار </td></tr>
+                        <tr><td>برکت</td><td>مبارک، برکت‌آفرین </td><td>اتفاق</td><td>اتفاقی، اتفاقاً </td></tr>
+                        <tr><td>مهربانی</td><td>مهربان </td><td>پاداش</td><td>پاداش‌دهنده </td></tr>
+                        <tr><td>ثروتمند</td><td>ثروت </td><td>نیازمند</td><td>نیاز </td></tr>
+                        <tr><td>قناعت</td><td>قانع </td><td>گشایش</td><td>گشاد، گشودن </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۹۴)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. زن و شوهر از نداری همسایه بسیار خوشحال شدند.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. همسر یخ‌فروش از مخفی‌گاه خود، مقداری پول به همسایه داد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. مرد ثروتمند با دیدن یخ‌فروش، او را سرزنش کرد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۹۴)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. چرا همسر یخ‌فروش از شنیدن صدای گریه همسایه ناراحت شد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> زیرا او روزگاری را تجربه کرده بود که خودش هم در تنگنا بود و می‌دانست که نداری و مشکل مالی چقدر می‌تواند آزاردهنده باشد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. چرا مرد یخ‌فروش با وجود مشکلات مالی، تصمیم به کمک به همسایه گرفت؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> زیرا او با مهربانی و گذشت همسرش موافقت کرد و به این نتیجه رسید که در سختی‌ها باید به هم کمک کرد. او فهمید که کمک به دیگران، خودش هم از برکات آن بهره‌مند خواهد شد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. «اتفاق ساده» که برای یخ فروش افتاد، چه بود؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">📗 <strong>پاسخ:</strong> اتفاق ساده این بود که یخ فروش در کوه با مردی ثروتمند روبرو شد که طلاهایش را گم کرده بود. یخ فروش با دقت و مهربانی، طلاهای او را پیدا کرد و پاداش خوبی دریافت کرد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴. به نظر شما «پاداش» کار نیک یخ‌فروش چه بود؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">📗 <strong>پاسخ:</strong> پاداش کار نیک یخ فروش، اولاً کمک به همسایه‌ای که در تنگنا بود و ثانیاً برکتی بود که به زندگی خودش بازگشت و توانست پاداشی مادی نیز دریافت کند.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع درس:</strong> اهمیت کمک به دیگران و مهربانی در زندگی.</li>
+                    <li><strong>شخصیت‌های اصلی:</strong> یخ فروش، همسرش، همسایه نیازمند و مرد ثروتمند.</li>
+                    <li><strong>یخ فروش</strong> به معنای کسی است که یخ می‌فروشد.</li>
+                    <li><strong>همسایه</strong> کسی است که در خانه‌ی مجاور زندگی می‌کند.</li>
+                    <li><strong>مخفی‌گاه</strong> یعنی جای پنهان.</li>
+                    <li><strong>مشورت</strong> یعنی همفکری و تبادل نظر.</li>
+                    <li><strong>فداکاری</strong> یعنی از خود گذشتن.</li>
+                    <li><strong>برکت</strong> یعنی خیر و فراوانی.</li>
+                    <li><strong>اتفاق ساده</strong> اشاره به ماجرای یافتن طلاهای مرد ثروتمند دارد.</li>
+                    <li>همسر یخ فروش به خاطر <strong>گذشته سخت</strong> خود، به همسایه نیازمند کمک کرد.</li>
+                    <li>یخ فروش با وجود مشکلات مالی، تصمیم به <strong>کمک</strong> به همسایه گرفت.</li>
+                    <li><strong>کار نیک</strong> یخ فروش، باعث شد که در زندگی خود نیز <strong>برکت</strong> ببیند.</li>
+                    <li>مرد ثروتمند به خاطر <strong>دقت و مهربانی</strong> یخ فروش، به او پاداش داد.</li>
+                    <li>پیام درس: <strong>هر کار نیکی، بازتابی نیک در زندگی انسان دارد.</strong></li>
+                    <li>متضاد <strong>ثروتمند</strong>، <strong>نیازمند</strong> است.</li>
+                    <li>متضاد <strong>مهربانی</strong>، <strong>خشونت</strong> است.</li>
+                    <li>متضاد <strong>پیدا</strong>، <strong>گم</strong> است.</li>
+                    <li>هم‌خانواده <strong>یخ فروش</strong>، <strong>یخ</strong> است.</li>
+                    <li>هم‌خانواده <strong>همسایه</strong>، <strong>مجاور</strong> است.</li>
+                    <li>هم‌خانواده <strong>مشورت</strong>، <strong>مشاور</strong> است.</li>
+                    <li>هم‌خانواده <strong>فداکاری</strong>، <strong>فداکار</strong> است.</li>
+                    <li>هم‌خانواده <strong>برکت</strong>، <strong>مبارک</strong> است.</li>
+                    <li>هم‌خانواده <strong>مهربانی</strong>، <strong>مهربان</strong> است.</li>
+                    <li>هم‌خانواده <strong>پاداش</strong>، <strong>پاداش‌دهنده</strong> است.</li>
+                    <li>هم‌خانواده <strong>ثروتمند</strong>، <strong>ثروت</strong> است.</li>
+                    <li>هم‌خانواده <strong>نیازمند</strong>، <strong>نیاز</strong> است.</li>
+                    <li>درس به ما می‌آموزد که <strong>در مشکلات به هم کمک کنیم.</strong></li>
+                    <li>این داستان نشان می‌دهد که <strong>مهربانی و گذشت</strong> چقدر ارزشمند است.</li>
+                    <li>کمک به دیگران، نه تنها به آنها آرامش می‌دهد، بلکه <strong>خودمان را نیز خوشحال می‌کند.</strong></li>
+                    <li>عنوان «اتفاق ساده» برای این داستان مناسب است، زیرا نشان می‌دهد که گاهی <strong>کارهای ساده</strong>، نتایج بزرگی دارند.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>چرا همسر یخ‌فروش از شنیدن صدای گریه همسایه ناراحت شد؟</strong> </li>
+                    <li><strong>یخ‌فروش با وجود مشکلات مالی، چرا تصمیم به کمک به همسایه گرفت؟</strong> </li>
+                    <li><strong>«اتفاق ساده» که برای یخ فروش افتاد، چه بود؟</strong> </li>
+                    <li><strong>به نظر شما «پاداش» کار نیک یخ‌فروش چه بود؟</strong> </li>
+                    <li><strong>معنی کلمه «مخفی‌گاه» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «ثروتمند» را بنویسید.</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «فداکاری» را بنویسید.</strong> </li>
+                    <li><strong>چرا همسر یخ‌فروش به یاد روزهای سخت گذشته افتاد؟</strong> </li>
+                    <li><strong>چه درسی از این داستان می‌گیریم؟</strong> </li>
+                    <li><strong>معنی کلمه «برکت» چیست؟</strong> </li>
+                    <li><strong>چرا عنوان «اتفاق ساده» برای این درس انتخاب شده است؟</strong> </li>
+                    <li><strong>مرد ثروتمند به خاطر چه کاری به یخ فروش پاداش داد؟</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «همسایه» را بنویسید.</strong> </li>
+                    <li><strong>چه ویژگی‌هایی باعث شد که یخ فروش به همسایه خود کمک کند؟</strong> </li>
+                    <li><strong>این داستان به ما چه پیامی می‌دهد؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۱۲ (اتفاق ساده):</strong></p>
+                <p>• <strong>موضوع:</strong> اهمیت کمک به دیگران، مهربانی و فداکاری در زندگی.</p>
+                <p>• <strong>شخصیت‌ها:</strong> یخ فروش، همسرش، همسایه نیازمند، مرد ثروتمند.</p>
+                <p>• <strong>پیام اصلی:</strong> کار نیک هرچند کوچک، بازتابی مثبت در زندگی انسان دارد و برکت را به همراه می‌آورد.</p>
+                <p>• <strong>کلمات مهم:</strong> یخ‌فروش، همسایه، مخفی‌گاه، فداکاری، مشورت، برکت، پاداش، مهربانی.</p>
+                <p>• <strong>متضادهای مهم:</strong> ثروتمند/نیازمند، مهربانی/خشونت، پیدا/گم.</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> یخ‌فروش/یخ، همسایه/مجاور، مشورت/مشاور، فداکاری/فداکار، برکت/مبارک.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۳: آسمان آبی، طبیعت پاک</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🌿 درس ۳: آسمان آبی، طبیعت پاک</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس سوم کتاب فارسی پایه سوم با عنوان <strong>«آسمان آبی، طبیعت پاک»</strong> به موضوع <strong>اهمیت پاکیزگی طبیعت و محیط زیست</strong> می‌پردازد [citation:1][citation:2]. در این درس، دانش‌آموزان با داستان گردش علمی دانش‌آموزان به دامنه‌ی کوه و مشاهده‌ی طبیعت زیبا آشنا می‌شوند و یاد می‌گیرند که چگونه از محیط زیست خود محافظت کنند [citation:3] .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>اهمیت پاکیزگی طبیعت</strong> و محیط زیست
+                <br>• یادگیری <strong>کلمات جدید</strong> و کاربرد آنها در جمله
+                <br>• تقویت <strong>مهارت نوشتن گزارش گروهی</strong>
+                <br>• آشنایی با <strong>هم‌خانواده</strong> و <strong>متضاد</strong> کلمات
+                <br>• تقویت <strong>روان خوانی</strong> و <strong>درست خوانی</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: خلاصه داستان ===== -->
+        <div class="section">
+            <h2>📝 خلاصه داستان</h2>
+            <div class="highlight-blue">
+                <p>دانش‌آموزان با معلم خود برای یک گردش علمی به دامنه‌ی کوه می‌روند. در آنجا طبیعت زیبایی را می‌بینند: آسمان آبی، کوه‌های سرسبز، چشمه‌های زلال و حیوانات وحشی. معلم از آنها می‌خواهد که خوب به اطراف نگاه کنند و هرچه می‌بینند و می‌شنوند را یادداشت کنند تا با همفکری یکدیگر، گزارشی گروهی بنویسند [citation:3] .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <p>آلودگی: کثیفی [citation:1][citation:2]</p>
+                <p>اطراف: دور و بر [citation:1][citation:2]</p>
+                <p>اهمیت: باارزش و مهم بودن [citation:1][citation:2]</p>
+                <p>باعث: دلیل، سبب [citation:1][citation:2]</p>
+                <p>جوی: گذرگاه باریکی که آب از آن می‌گذرد [citation:2]</p>
+                <p>چشمه: جایی که آب از زیر زمین بیرون می‌آید [citation:2]</p>
+                <p>دامنه‌ی کوه: بخش شیب‌دار پایین کوه [citation:1][citation:2]</p>
+                <p>دلپذیر: پسندیده [citation:1][citation:2]</p>
+                <p>دلنشین: خوشایند و پسندیده [citation:1][citation:2]</p>
+                <p>غرق شدن: فرو رفتن و خفه شدن در آب [citation:1][citation:2]</p>
+                <p>گزارش: شرح و بیان کارهای انجام گرفته [citation:1][citation:2]</p>
+                <p>گویا: رسا و روشن، آشکار [citation:1][citation:2]</p>
+                <p>لذت: حالت خوشایند و خوب [citation:1][citation:2]</p>
+                <p>محیط: مکان اطراف شخص یا چیز [citation:1][citation:2]</p>
+                <p>نشاط: شادی، شادابی [citation:1][citation:2]</p>
+                <p>همفکری: با هم درباره موضوعی فکر کردن [citation:1][citation:2]</p>
+                <p>همبازی: دوست، یار [citation:1][citation:2]</p>
+                <p>نگریست: نگاه کرد [citation:1][citation:2]</p>
+                <p>آشغال: زباله [citation:1][citation:2]</p>
+                <p>طبیعت: بخشی از جهان هستی [citation:1][citation:2]</p>
+                <p>قلّه: نوک کوه یا تپه [citation:1][citation:2]</p>
+                <p>روان: رونده، جاری [citation:1][citation:2]</p>
+                <p>نظافت: تمیزی [citation:2]</p>
+                <p>طراوت: تازگی [citation:2]</p>
+                <p>گردش علمی: گردش دسته جمعی دانش‌آموزان برای یادگیری چیزهای جدید [citation:2]</p>
+                <p>ایزد: خداوند [citation:1][citation:2]</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>خوشحال</td><td>ناراحت [citation:1] </td></tr>
+                        <tr><td>نشاط</td><td>ناراحتی [citation:1] </td></tr>
+                        <tr><td>آلودگی</td><td>پاکی، پاکیزگی [citation:1] </td></tr>
+                        <tr><td>تمیز</td><td>کثیف [citation:1] </td></tr>
+                        <tr><td>وحشی</td><td>اهلی [citation:1] </td></tr>
+                        <tr><td>روان</td><td>ساکن [citation:1] </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>اهمیت</td><td>مهم [citation:1] </td></tr>
+                        <tr><td>معلّم</td><td>عالم، علم، علوم، معلوم [citation:1] </td></tr>
+                        <tr><td>اطراف</td><td>طرف [citation:1] </td></tr>
+                        <tr><td>درس</td><td>مدرسه، مدرّس، تدریس [citation:1] </td></tr>
+                        <tr><td>ربط</td><td>رابطه، ارتباط، مرتبط، مربوط [citation:1] </td></tr>
+                        <tr><td>شاکر</td><td>شُکر، متشکّر [citation:3]</td></tr>
+                        <tr><td>ناظم</td><td>نظم، منظّم [citation:3]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: پاسخ سوالات کتاب ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۳۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> دانش‌آموزان برای گردش علمی به جنگل رفته بودند.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> [citation:3] </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> دانش‌آموزان در فصل بهار به گردش علمی رفتند.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong> [citation:3] </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۳۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> آسمان آبی نشانه‌ی چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> نشانه‌ی هوای بسیار پاکیزه و تمیز است [citation:3] .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> چگونه محیط و اطراف خود را پاکیزه نگه می‌دارید؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> آشغال و زباله‌ها را در کوچه و خیابان و جوی آب نمی‌ریزیم، بلکه در کیسه‌ای جمع‌آوری می‌کنیم و در سطل‌های زباله می‌اندازیم تا شهر آلوده نشود و بیمار نشویم [citation:3] .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> به نظر شما نوشتن گزارش گروهی چه فایده‌ای دارد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> برای نوشتن گزارش گروهی، لازم است هر یک از اعضای گروه خوب به اطراف توجه کنند، خوب ببینند و خوب بشنوند و نکات مهمی را که می‌یابند یادداشت کنند. سپس تمام اطلاعات جمع شده را در کنار یکدیگر قرار دهند. در این صورت نکاتی که مورد توجه بعضی از اعضا قرار نگرفته نیز معلوم می‌شود و اطلاعات مهم در اختیار همه اعضای گروه قرار می‌گیرد [citation:3].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴.</strong> وقتی بچه‌ها به دامنه‌ی کوه رسیدند، معلم از آنها چه خواست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">📗 <strong>پاسخ:</strong> از آنها خواست خوب به اطراف نگاه کنند و هرچه را می‌بینند و می‌شنوند، را یادداشت کنند و با همفکری یکدیگر، به صورت گروهی گزارشی بنویسند  .</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۳۳)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>با دقّت به این کلمه‌ها نگاه کن و جاهای خالی را پر کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:3]<br>
+                    <table>
+                        <tr><th>کلمه</th><th>هم‌خانواده</th></tr>
+                        <tr><td>عالم</td><td>علم، معلّم</td></tr>
+                        <tr><td>شاکر</td><td>شُکر، متشکّر</td></tr>
+                        <tr><td>ناظم</td><td>نظم، منظّم</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <h3>📌 نگاه کن و بگو (صفحه ۳۳)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به تصویرها نگاه کن و درباره‌ی آنها گفت‌وگو کنید.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:3] <br>
+                    تصویر ۱: بچه‌ها با پدر و مادرشان برای تفریح به طبیعت رفته بودند که دیدند زباله‌ها در طبیعت رها شده‌اند بنابراین تعجب کردند.<br>
+                    تصویر ۲: آنها تصمیم گرفتند محلی که قرار است استراحت کنند و از طبیعت لذت ببرند را تمیز کنند.<br>
+                    تصویر ۳: آنها با همکاری یکدیگر زباله‌ها را جمع‌آوری کردند.<br>
+                    تصویر ۴: سپس بچه‌ها مشغول بازی شدند و پدر و مادر با هم صحبت کردند و چای نوشیدند.
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۳۴)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به این جمله‌ها دقّت کن و جاهای خالی را پر کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a9')">نمایش پاسخ</button>
+                <div id="a9" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:3] <br>
+                    آموزگار بِهِش گفت: «خوشحالم که به پاکیزگی اهمّیت می‌دی.»<br>
+                    آموزگار به او گفت: «خوشحالم که به پاکیزگی اهمیت می‌دهی.»<br>
+                    <strong>حالا تو بگو:</strong><br>
+                    انسان عادت داره خونه‌ی خودشو تمیز کنه. → انسان عادت دارد خانه‌ی خود را تمیز کند.<br>
+                    خوب نیگاه کنین تا زیبایی‌های طبیعت را بهتر ببینین. → خوب نگاه کنید تا زیبایی‌های طبیعت را بهتر ببینید.
+                </div>
+            </div>
+
+            <h3>📌 نمایش بیکلام (صفحه ۳۴)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>متن این نمایش‌نامه را در گروه کامل و در کلاس اجرا کنید.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a10')">نمایش پاسخ</button>
+                <div id="a10" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:3] <br>
+                    گل: «ای درخت زیبا! چرا اینقدر خوشحالی؟»<br>
+                    درخت [با خوشحالی می‌گوید]: «دانش‌آموزانی که برای گردش علمی به باغ آمده‌اند، بسیار به پاکیزگی اهمیت می‌دهند.»<br>
+                    پرنده: «آنها به من و طبیعت آسیبی نمی‌رسانند و از صدای من لذت می‌برند. کاش همه مردم مثل این دانش‌آموزان دوستدار طبیعت بودند و همانطور که به سلامتی خودشان و پاکیزگی منزلشان اهمیت می‌دادند، سلامتی و پاکیزگی طبیعت هم برایشان مهم بود.» [citation:3]
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>همفکری، اطراف، محیط، زندگی، فقط، آشغال، زباله، باعث، دلپذیر، علاوه‌بر، آلودگی، چه‌قدر، لذّت‌بخش، وحشی، غرق شادی، نشاط، طبیعت، پاکیزگی، اهمیت، آفریده‌های، دلنشین، دامنه‌ی کوه، قلّه، حیوانات، پونه‌ها، گذشته، یادداشت [citation:1]</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس بر <strong>اهمیت پاکیزگی طبیعت</strong> و <strong>حفاظت از محیط زیست</strong> تأکید دارد. دانش‌آموزان یاد می‌گیرند که با <strong>همفکری</strong> و <strong>همکاری</strong> می‌توانند به پاکیزگی محیط کمک کنند و در قبال طبیعت مسئولیت‌پذیر باشند [citation:3] .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۳ (آسمان آبی، طبیعت پاک):</strong></p>
+                <p>• <strong>موضوع:</strong> اهمیت پاکیزگی طبیعت</p>
+                <p>• <strong>پیام درس:</strong> با همفکری و همکاری می‌توان محیط زیست را پاکیزه نگه داشت</p>
+                <p>• <strong>کلمات جدید:</strong> آلودگی، طبیعت، محیط، نشاط، همفکری، دامنه، چشمه، جوی</p>
+                <p>• <strong>متضادها:</strong> خوشحال/ناراحت، آلودگی/پاکی، تمیز/کثیف</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> اهمیت/مهم، معلّم/عالم، اطراف/طرف</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> آسمان آبی نشانه‌ی چیست؟</p>
+                <p><strong>۲.</strong> چگونه محیط و اطراف خود را پاکیزه نگه می‌دارید؟</p>
+                <p><strong>۳.</strong> نوشتن گزارش گروهی چه فایده‌ای دارد؟</p>
+                <p><strong>۴.</strong> هم‌خانواده کلمه «اهمیت» چیست؟</p>
+                <p><strong>۵.</strong> متضاد کلمه «آلودگی» چیست؟</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی اول | نگاره ۴: به مدرسه رسیدیم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.15);
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.15);
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            .quiz-option {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi1.html" class="back-btn">← بازگشت به فارسی اول</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>🖼️ نگاره ۴</h1>
+            <p>به مدرسه رسیدیم • با هم بخوانیم: راه مدرسه</p>
+        </div>
+
+        <!-- ===== بخش 1: جزوه کامل (با جزییات) ===== -->
+        <div class="section">
+            <h2>📖 معرفی کامل نگاره</h2>
+            <p>در این نگاره، بچه‌ها به مدرسه رسیده‌اند. حیاط مدرسه، کلاس‌ها، زنگ مدرسه و دوستان جدید را می‌بینیم.</p>
+
+            <div class="highlight">
+                <strong>✅ کلمات جدید و معنی آنها:</strong>
+                <br>• <strong>مدرسه</strong> = جایی که درس می‌خوانیم
+                <br>• <strong>حیاط</strong> = فضای باز جلوی کلاس‌ها
+                <br>• <strong>کلاس</strong> = اتاقی که در آن درس می‌دهند
+                <br>• <strong>نیمکت</strong> = جای نشستن دانش‌آموزان
+                <br>• <strong>تخته</strong> = جایی که معلم روی آن می‌نویسد
+                <br>• <strong>زنگ</strong> = صدایی که شروع و پایان کلاس را نشان می‌دهد
+                <br>• <strong>معلم</strong> = کسی که به ما درس می‌دهد
+                <br>• <strong>دانش‌آموز</strong> = کسی که درس می‌خواند
+            </div>
+
+            <div class="example-box">
+                <div class="label">📝 جمله‌سازی با کلمات جدید</div>
+                <p>• <strong>مدرسه</strong> من بزرگ است.</p>
+                <p>• در <strong>حیاط</strong> مدرسه بازی می‌کنیم.</p>
+                <p>• <strong>کلاس</strong> ما پاکیزه است.</p>
+                <p>• روی <strong>نیمکت</strong> می‌نشینیم.</p>
+                <p>• <strong>معلم</strong> ما مهربان است.</p>
+                <p>• <strong>زنگ</strong> مدرسه به صدا درآمد.</p>
+            </div>
+
+            <div class="highlight">
+                <strong>💡 نکات مهم درباره مدرسه:</strong>
+                <br>• مدرسه خانه دوم ماست.
+                <br>• باید به مدرسه احترام بگذاریم.
+                <br>• وسایل مدرسه را سالم نگه داریم.
+                <br>• با دوستانمان مهربان باشیم.
+                <br>• به حرف معلم گوش دهیم.
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: نمونه سوالات تشریحی (با جزییات) ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 1:</strong> در نگاره ۴ بچه‌ها به کجا رسیده‌اند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ جواب: به مدرسه رسیده‌اند.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 2:</strong> در مدرسه چه چیزهایی وجود دارد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ جواب: حیاط، کلاس، نیمکت، تخته، معلم، دانش‌آموزان</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 3:</strong> معلم در کلاس چه کاری انجام می‌دهد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ جواب: معلم به ما درس می‌دهد، روی تخته می‌نویسد و به سوالات ما پاسخ می‌دهد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 4:</strong> چرا باید به مدرسه احترام بگذاریم؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">✅ جواب: چون مدرسه جای یادگیری است و باید از آن مراقبت کنیم.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 5:</strong> زنگ مدرسه چه فایده‌ای دارد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">✅ جواب: زنگ شروع و پایان کلاس را به ما نشان می‌دهد.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: سوالات تستی ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">گزینه درست رو انتخاب کن و نتیجه رو ببین!</p>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 1:</strong> در نگاره ۴ بچه‌ها به کجا رسیده‌اند؟</p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q1')"><span class="letter">الف</span> به مدرسه</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q1')"><span class="letter">ب</span> به خانه</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q1')"><span class="letter">ج</span> به پارک</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q1')"><span class="letter">د</span> به مسجد</div>
+                </div>
+                <div id="q1-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 2:</strong> کدام یک در مدرسه وجود ندارد؟</p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q2')"><span class="letter">الف</span> کلاس</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q2')"><span class="letter">ب</span> نیمکت</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q2')"><span class="letter">ج</span> معلم</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q2')"><span class="letter">د</span> جنگل</div>
+                </div>
+                <div id="q2-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 3:</strong> معلم در کلاس چه کاری انجام می‌دهد؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q3')"><span class="letter">الف</span> بازی می‌کند</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q3')"><span class="letter">ب</span> درس می‌دهد</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q3')"><span class="letter">ج</span> غذا می‌خورد</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q3')"><span class="letter">د</span> می‌خوابد</div>
+                </div>
+                <div id="q3-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 4: نکات مهم (با جزییات کامل) ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ <strong>مدرسه</strong> جای درس خواندن و یادگیری است.</li>
+                <li>✅ باید به <strong>معلم</strong> خود احترام بگذاریم.</li>
+                <li>✅ با <strong>دوستان</strong> خود مهربان باشیم.</li>
+                <li>✅ <strong>نیمکت</strong> و <strong>تخته</strong> را تمیز نگه داریم.</li>
+                <li>✅ <strong>زنگ</strong> مدرسه را جدی بگیریم.</li>
+                <li>✅ کیف و وسایل مدرسه را مرتب کنیم.</li>
+                <li>✅ در <strong>حیاط</strong> مدرسه با احتیاط بازی کنیم.</li>
+                <li>✅ <strong>کلاس</strong> را پاکیزه نگه داریم.</li>
+                <li>✅ <strong>کتاب</strong> و دفتر را سالم نگه داریم.</li>
+                <li>✅ به <strong>مدرسه</strong> عشق بورزیم.</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 5: ویژه شب امتحان (با جزییات کامل) ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight">
+                <p><strong>📌 خلاصه کامل نگاره ۴:</strong></p>
+                <p>• <strong>موضوع اصلی:</strong> رسیدن به مدرسه و آشنایی با محیط مدرسه</p>
+                <p>• <strong>کلمات جدید:</strong> مدرسه، حیاط، کلاس، نیمکت، تخته، زنگ، معلم، دانش‌آموز</p>
+                <p>• <strong>نکات اخلاقی:</strong> احترام به معلم، دوستی با همکلاسی‌ها، مراقبت از وسایل مدرسه</p>
+                <p>• <strong>بخش‌های مدرسه:</strong> حیاط، کلاس‌ها، دفتر، کتابخانه، نمازخانه</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۱۰ نکته طلایی برای شب امتحان:</p>
+                <p><strong>۱.</strong> مدرسه جای یادگیری است، به آن احترام بگذار.</p>
+                <p><strong>۲.</strong> معلم را دوست داشته باش و به حرفش گوش کن.</p>
+                <p><strong>۳.</strong> با دوستانت مهربان باش.</p>
+                <p><strong>۴.</strong> نیمکت و تخته را تمیز نگه دار.</p>
+                <p><strong>۵.</strong> زنگ مدرسه را جدی بگیر.</p>
+                <p><strong>۶.</strong> وسایل مدرسه را مرتب و سالم نگه دار.</p>
+                <p><strong>۷.</strong> در حیاط مدرسه با احتیاط بازی کن.</p>
+                <p><strong>۸.</strong> کلاس را پاکیزه نگه دار.</p>
+                <p><strong>۹.</strong> کتاب و دفتر را سالم نگه دار.</p>
+                <p><strong>۱۰.</strong> مدرسه را خانه دوم خود بدان و به آن عشق بورز.</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(0,200,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(0,200,0,0.2);">
+                <p style="color:#2ecc71;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> در مدرسه چه چیزهایی وجود دارد؟</p>
+                <p><strong>۲.</strong> معلم چه کاری انجام می‌دهد؟</p>
+                <p><strong>۳.</strong> چرا باید به مدرسه احترام بگذاریم؟</p>
+                <p><strong>۴.</strong> زنگ مدرسه چه فایده‌ای دارد؟</p>
+                <p><strong>۵.</strong> ما در کلاس چه کارهایی انجام می‌دهیم؟</p>
+            </div>
+        </div>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به <span style="color:#ffd700; opacity:0.3;">عرفان علی احمد</span> می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        function checkOption(element, selected, quizId) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = document.getElementById(quizId + '-result');
+
+            if (container.classList.contains('answered')) return;
+            container.classList.add('answered');
+
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+                opt.style.cursor = 'default';
+            });
+
+            options.forEach((opt, index) => {
+                const num = index + 1;
+                if (num === correct) {
+                    opt.classList.add('correct');
+                } else if (num === selected && num !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            const isCorrect = (selected === correct);
+            resultDiv.textContent = isCorrect ? '✅ پاسخ شما درست است! آفرین!' : '❌ پاسخ شما نادرست است. گزینه صحیح سبز شد.';
+            resultDiv.className = 'quiz-result show ' + (isCorrect ? 'pass' : 'fail');
+        }
+
+        function resetAllQuizzes() {
+            const containers = document.querySelectorAll('.quiz-options');
+            containers.forEach(container => {
+                container.classList.remove('answered');
+                const options = container.querySelectorAll('.quiz-option');
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                    opt.style.cursor = 'pointer';
+                });
+                const parentSection = container.closest('div');
+                const resultDiv = parentSection.querySelector('.quiz-result');
+                if (resultDiv) {
+                    resultDiv.className = 'quiz-result';
+                    resultDiv.textContent = '';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

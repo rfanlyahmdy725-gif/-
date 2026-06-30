@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۴: ارزش علم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>📚 درس ۴: ارزش علم</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس چهارم کتاب فارسی پایه چهارم با عنوان <strong>«ارزش علم»</strong> داستانی است که اهمیت و ارزش <strong>علم و دانش</strong> را در زندگی انسان به تصویر می‌کشد. این داستان روایتگر ماجرای حکیمی است که در یک سفر دریایی، همه دارایی مادی خود را از دست می‌دهد، اما علم و دانشی که دارد، سرمایه‌ای می‌شود که نه تنها او را نجات می‌دهد، بلکه باعث می‌شود در شهری جدید به مقام والایی دست یابد [citation:1] . درس بر این نکته تأکید دارد که علم و دانش، سرمایه‌ای ماندگار و از بین‌نرفتنی است که هیچ حادثه‌ای نمی‌تواند آن را از انسان بگیرد [citation:1] .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>ارزش علم و دانش</strong> در زندگی انسان
+                <br>• درک مفهوم <strong>سرمایه‌ی ماندگار</strong> و تفاوت آن با دارایی‌های مادی
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong> آنها
+                <br>• آشنایی با <strong>انواع جمله</strong> (خبری، پرسشی، عاطفی و امری)
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و تحلیل داستان
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue" style="line-height:2.5; font-size:1.1rem;">
+                <p><strong>ارزش علم</strong></p>
+                <p>در زمان‌های قدیم، حکیمی قصد سفر کرد؛ کنار دریا رفت و سوار کشتی شد. خیلی زود کشتی با بادبان‌های برافراشته، حرکت کرد. کشتی، چند روزی به راه خود ادامه داد. در این مدت، حکیم آرام و شادمان بود و به زندگی و مردمان فکر می‌کرد [citation:1].</p>
+                <p>روزی، کشتی گرفتار توفان شد. موج‌های دریا یکی بعد از دیگری از راه می‌رسیدند و خود را به کشتی می‌کوبیدند. ناخدا هرچه کرد، نتوانست کشتی را از میان امواج نجات دهد. چیزی نگذشت که کشتی چند تکه شد و مسافران در میان امواج گرفتار شدند. حکیم هم به تخته‌پاره‌ای چسبید و دل به خدا سپرد تا چه پیش آید. ساعتی در این حال بود که از هوش رفت [citation:1].</p>
+                <p>وقتی چشم باز کرد، خود را در ساحلی دور، تنها دید. حکیم فهمید که از بلای توفان نجات یافته است و باید برای زنده ماندن خود چاره‌ای بیندیشد؛ درحالی که هیچ چیز نداشت و آنچه را با خود آورده بود در توفان دریا از دست داده بود. حکیم، کم‌کم به خود آمد و چون به خواندن و نوشتن، بسیار علاقه داشت روی ماسه‌های نرم کنار دریا می‌نوشت [citation:1].</p>
+                <p>مردی ماهیگیر، حکیم را دید و از کار او تعجب کرد؛ وقتی به شهر بازگشت، درباره‌ی حکیم با دیگران صحبت کرد. خبر، خیلی زود درمیان مردم شهر پخش شد و به گوش امیر رسید. کوچک و بزرگ به دیدن حکیم آمدند. امیر شهر از او پرسید: «تو مرد دانایی هستی. اینجا چه می‌کنی؟ چرا این سخنان را روی زمین می‌نویسی؟» حکیم پاسخ داد: «سفر می‌کردم. کشتی، گرفتار توفان شد و هرچه داشتم، توفان با خود برد» [citation:1].</p>
+                <p>امیر گفت: «ما به دانش و آگاهی تو نیاز داریم. حاضری به جوانان ما چیزی بیاموزی؟» حکیم گفت: «اگر جایی برای این کار، آماده کنید، حاضرم». امیر، فرمان داد تا هرچه مرد دانا می‌خواهد، برایش آماده کنند. چند روز بعد، حکیم در آن شهر، سرگرم تعلیم جوانان شد و روز به روز بر شهرت و نیکنامی وی افزوده می‌شد [citation:1].</p>
+                <p>ماه‌ها گذشت. روزی امیر شهر، نزد حکیم رفت و گفت: «ای مرد دانا! هرچه می‌دانستی به جوانان ما آموختی. اکنون چیزی هم به من بیاموز!» حکیم، قلمش را تراشید و در جوهر زد و نوشت: «بیاموزید، آنچه را آموختنی است. به دست آورید، آنچه را ماندنی است. سرمایه‌ای با خود داشته باشید که اگر در دریا هم کشتی شما غرق شد و به تخته‌پاره‌ای چسبیدید یا در شهری دور افتاده گم شدید، آن را از دست ندهید!» [citation:1]</p>
+                <p>محمّد میرکیانی، با تغییر</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <p>در این بخش، به صورت جدول‌بندی شده، معنی تمامی واژگان کلیدی درس را برای شما گردآوری کرده‌ایم تا با اطمینان کامل از معنی هر کلمه، متن را به خوبی درک کنید [citation:2][citation:3] .</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>حکیم</td><td>دانشمند، فیلسوف، پزشک، مرد دانا [citation:2][citation:3] </td></tr>
+                        <tr><td>قصد</td><td>اراده کردن، نیت، تصمیم [citation:2][citation:3] </td></tr>
+                        <tr><td>برافراشته</td><td>بالا برده، افراشته شده، بالا گرفته شده [citation:2][citation:3] </td></tr>
+                        <tr><td>شادمان</td><td>خوشحال، شاد [citation:2][citation:3] </td></tr>
+                        <tr><td>توفان</td><td>طوفان، باد و باران شدید [citation:1][citation:2][citation:3]</td></tr>
+                        <tr><td>امواج</td><td>موج‌ها، جمع موج [citation:2][citation:3] </td></tr>
+                        <tr><td>ناخدا</td><td>کشتی‌بان، کسی که کشتی را می‌راند [citation:2][citation:3]</td></tr>
+                        <tr><td>تخته‌پاره</td><td>تکه‌چوب، تخته‌ای شکسته [citation:2][citation:3] </td></tr>
+                        <tr><td>چاره</td><td>راه حل، تدبیر [citation:2][citation:3] </td></tr>
+                        <tr><td>امیر</td><td>فرمانروا، حاکم، شاهزاده [citation:2][citation:3] </td></tr>
+                        <tr><td>تعلیم</td><td>آموزش دادن، یاد دادن [citation:2][citation:3] </td></tr>
+                        <tr><td>شهرت</td><td>معروفیت، آوازه، نام‌آوری [citation:2][citation:3] </td></tr>
+                        <tr><td>نیک‌نامی</td><td>معروف بودن به خوبی، خوش‌نامی [citation:2][citation:3] </td></tr>
+                        <tr><td>آموختنی</td><td>آنچه قابل یاد گرفتن باشد [citation:2][citation:3] </td></tr>
+                        <tr><td>ماندنی</td><td>چیزی که قابل ماندن باشد، پایدار و جاودان [citation:2][citation:3] </td></tr>
+                        <tr><td>سرمایه</td><td>اندوخته، دارایی، ثروت [citation:2][citation:3] </td></tr>
+                        <tr><td>دل به خدا سپرد</td><td>به خدا توکل کرد [citation:2][citation:3] </td></tr>
+                        <tr><td>چیزی نگذشت</td><td>مدت زیادی نگذشت، زمانی کوتاه [citation:2][citation:3] </td></tr>
+                        <tr><td>قضا</td><td>تقدیر، سرنوشت [citation:2][citation:3] </td></tr>
+                        <tr><td>اندوخت</td><td>جمع کرد، ذخیره کرد [citation:2][citation:3] </td></tr>
+                        <tr><td>تعجب</td><td>شگفت‌زده شدن، حیرت [citation:1][citation:2][citation:3]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <p>در این بخش، متضادهای مهم درس را به صورت جدول و توضیحات کامل آورده‌ایم تا درک بهتری از مفاهیم داشته باشید [citation:2][citation:3] .</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>قدیم</td><td>جدید [citation:2][citation:3] </td></tr>
+                        <tr><td>سوار</td><td>پیاده [citation:2][citation:3] </td></tr>
+                        <tr><td>زندگی</td><td>مرگ [citation:2][citation:3] </td></tr>
+                        <tr><td>نیک‌نامی</td><td>بدنامی [citation:2][citation:3] </td></tr>
+                        <tr><td>افزوده می‌شد</td><td>کم می‌شد [citation:2][citation:3] </td></tr>
+                        <tr><td>شادمان</td><td>غمگین، ناراحت [citation:2][citation:3] </td></tr>
+                        <tr><td>دانا</td><td>نادان [citation:2]</td></tr>
+                        <tr><td>باز</td><td>بسته</td></tr>
+                    </tbody>
+                </table>
+                <div class="highlight-gold" style="margin-top:10px;">
+                    <p><strong>💡 نکته مهم:</strong> متضادها به ما کمک می‌کنند تا معنای دقیق‌تری از کلمات داشته باشیم و درک متن برایمان عمیق‌تر شود. برای مثال، «نیک‌نامی» (معروف بودن به خوبی) نقطه‌ی مقابل «بدنامی» (معروف بودن به بدی) است و نشان می‌دهد که شهرت می‌تواند دو وجه داشته باشد [citation:2][citation:3] .</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <p>دانستن کلمات هم‌خانواده، دایره واژگان شما را گسترش می‌دهد و به شما کمک می‌کند تا کلمات جدید را راحت‌تر به خاطر بسپارید و معنی آنها را حدس بزنید [citation:2][citation:3] .</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>قصد</td><td>مقصود، مقصد، قاصد [citation:2][citation:3] </td></tr>
+                        <tr><td>قدیم</td><td>قدمت، قدیمی، قدما [citation:2][citation:3] </td></tr>
+                        <tr><td>فکر</td><td>افکار، متفکّر، تفکر [citation:2][citation:3] </td></tr>
+                        <tr><td>موج</td><td>امواج [citation:2][citation:3] </td></tr>
+                        <tr><td>تعلیم</td><td>علم، معلّم، تعلیمات [citation:2][citation:3] </td></tr>
+                        <tr><td>حاضر</td><td>حضور، محضر، حضرت، احضار [citation:2][citation:3] </td></tr>
+                        <tr><td>حال</td><td>احوال، حالت [citation:2][citation:3] </td></tr>
+                        <tr><td>حرکت</td><td>تحرّک، متحرّک [citation:2][citation:3] </td></tr>
+                        <tr><td>حکیم</td><td>حکمت، حکمت‌آموز [citation:2][citation:3] </td></tr>
+                        <tr><td>نجات</td><td>منجی، ناجی [citation:2]</td></tr>
+                        <tr><td>شهرت</td><td>مشهور، شهر [citation:2]</td></tr>
+                    </tbody>
+                </table>
+                <div class="highlight-gold" style="margin-top:10px;">
+                    <p><strong>💡 نکته مهم:</strong> کلمه «تعلیم» با «علم» و «معلّم» هم‌خانواده است. این نشان می‌دهد که تعلیم (آموزش دادن) ریشه در علم (دانش) دارد و معلم کسی است که علم را تعلیم می‌دهد [citation:2][citation:3] .</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: دانش زبانی (انواع جمله) ===== -->
+        <div class="section">
+            <h2>✍️ دانش زبانی (انواع جمله)</h2>
+            <div class="highlight-blue">
+                <p><strong>جمله چیست؟</strong></p>
+                <p>جمله، کلامی است که یک <strong>پیام کامل</strong> را از گوینده به شنونده منتقل می‌کند. جمله می‌تواند از یک یا چند کلمه ساخته شود، اما برای کامل بودن نیاز به <strong>فعل</strong> دارد [citation:1][citation:2].</p>
+                <p>مثال: «علی رفت.» (جمله کامل) و «علی به خانه» (جمله ناقص، چون فعل ندارد) [citation:2].</p>
+            </div>
+
+            <div class="highlight-purple">
+                <p><strong>📌 انواع جمله از نظر محتوا:</strong></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>نوع جمله</th>
+                            <th>کاربرد</th>
+                            <th>نشانه</th>
+                            <th>مثال</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>خبری</td>
+                            <td>برای بیان یک خبر یا رویداد</td>
+                            <td>نقطه (.) در پایان</td>
+                            <td>حکیم به سفر رفت. [citation:2]</td>
+                        </tr>
+                        <tr>
+                            <td>پرسشی</td>
+                            <td>برای پرسیدن یک سوال</td>
+                            <td>علامت سوال (؟) در پایان</td>
+                            <td>تو کی به مدرسه رفتی؟ [citation:2]</td>
+                        </tr>
+                        <tr>
+                            <td>عاطفی (تعجبی)</td>
+                            <td>برای بیان احساسات (تعجب، شادی، غم)</td>
+                            <td>علامت تعجب (!) در پایان</td>
+                            <td>چه هوای خوبی! [citation:2]</td>
+                        </tr>
+                        <tr>
+                            <td>امری</td>
+                            <td>برای درخواست، دستور یا خواهش</td>
+                            <td>نقطه (.) در پایان</td>
+                            <td>کتابت را بخوان.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="highlight-gold" style="margin-top:10px;">
+                    <p><strong>💡 نکته مهم:</strong> گاهی یک کلمه به تنهایی می‌تواند یک جمله کامل باشد. مانند: «رفتم.»، «بله!» [citation:2].</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+            <p>در این بخش، به تمام سوالات کتاب درسی از جمله فعالیت‌های «درست و نادرست»، «درک مطلب» و سایر فعالیت‌ها پاسخ داده شده است. این پاسخ‌ها بر اساس معیارهای آموزشی و محتوای کتاب درسی تهیه شده‌اند  [citation:7][citation:8].</p>
+
+            <h3>📌 درست و نادرست (صفحه ۴۰)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. حکیم برای اندوختن دانش به سفر رفت.</strong> [citation:1] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> (حکیم به قصد سفر رفت، نه به قصد اندوختن دانش)  [citation:7]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. کشتی بر اثر برخورد به صخره چند تکه شد.</strong> [citation:1] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> (کشتی بر اثر توفان چند تکه شد، نه برخورد به صخره)  [citation:7]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. علم و دانش سرمایه‌ای است که هیچ گاه از بین نمی‌رود.</strong> [citation:1] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ <strong>پاسخ: درست</strong>  [citation:7]</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۴۰)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. اتّفاق‌های مهمّی را که در طول سفر برای حکیم پیش آمد به ترتیب بیان کنید.</strong> [citation:1] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">
+                    📗 <strong>پاسخ:</strong>  [citation:7][citation:8]
+                    <br>۱. تصمیم به سفر گرفت و سوار کشتی شد.
+                    <br>۲. کشتی گرفتار طوفان شد.
+                    <br>۳. کشتی چند تکه شد و حکیم به تخته‌پاره چسبید.
+                    <br>۴. حکیم از هوش رفت و در ساحلی به هوش آمد.
+                    <br>۵. روی ماسه‌های ساحل شروع به نوشتن کرد.
+                    <br>۶. مردی ماهیگیر او را دید و خبر را به شهر برد.
+                    <br>۷. امیر شهر از او خواست که به جوانان تعلیم دهد.
+                    <br>۸. حکیم تجربه خود را به امیر آموخت.
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. حکیم برای زنده ماندن خود چه چاره‌ای اندیشید؟</strong> [citation:1] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> حکیم چون به خواندن و نوشتن علاقه داشت، روی ماسه‌های نرم کنار دریا شروع به نوشتن کرد تا توجه دیگران را جلب کند [citation:1][citation:7][citation:8].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. منظور حکیم از اینکه گفت: «به دست آورید، آنچه را ماندنی است» چیست؟</strong> [citation:1] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">📗 <strong>پاسخ:</strong> منظور حکیم <strong>علم و دانش</strong> است. علم و دانش سرمایه‌ای است که در ذهن و دل انسان باقی می‌ماند و هیچ حادثه‌ای نمی‌تواند آن را از بین ببرد. برخلاف دارایی‌های مادی که ممکن است از دست بروند، علم و دانش همیشه همراه انسان است  [citation:7][citation:8].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴. به نظر شما کدام یک از عنوان‌های زیر برای درس مناسب‌تر است؟ چرا؟</strong>  </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> عنوان <strong>«ارزش علم»</strong> مناسب‌تر است  .
+                    <br>دلیل: این عنوان به خوبی نشان می‌دهد که موضوع اصلی درس، ارزش علم و دانش است و پیام داستان بر این نکته تأکید دارد که علم سرمایه‌ای ماندگار و از بین‌نرفتنی است  .
+                </div>
+            </div>
+
+            <h3>📌 گوش کن و بگو (صفحه ۴۰)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>به گفت‌وگوی «گوسفند مادر و برّه‌اش» گوش دهید. به لحن خواندن کلمه‌هایی که مشخّص شده‌اند، توجّه کنید.</strong> [citation:1]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">
+                    📗 <strong>پاسخ:</strong>
+                    <br>در این گفت‌وگو، لحن گوسفند مادر <strong>نگران و عصبانی</strong> است و لحن برّه کوچولو <strong>معصوم و ترسیده</strong> است. خواندن کلمات با لحن مناسب به بهتر انتقال دادن مفهوم جمله کمک می‌کند [citation:1].
+                    <br>مثال: کلمه «آفرین! مرحبا!» با لحن تعجب و سرزنش و کلمه «خیلی!» با لحن درد و ناراحتی خوانده می‌شود [citation:1].
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۳۵ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۵ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع درس:</strong> ارزش علم و دانش در زندگی انسان [citation:1] .</li>
+                    <li><strong>پیام اصلی:</strong> علم و دانش سرمایه‌ای ماندگار است که از بین نمی‌رود [citation:1] .</li>
+                    <li><strong>حکیم</strong> به معنای دانشمند و فیلسوف است [citation:2][citation:3] .</li>
+                    <li><strong>قصد</strong> به معنای اراده و نیت است [citation:2][citation:3] .</li>
+                    <li><strong>برافراشته</strong> به معنای بالا برده شده است [citation:2][citation:3] .</li>
+                    <li><strong>شادمان</strong> یعنی خوشحال و شاد [citation:2][citation:3] .</li>
+                    <li><strong>توفان</strong> یعنی طوفان، باد و باران شدید [citation:2][citation:3] .</li>
+                    <li><strong>امواج</strong> جمع موج است [citation:2][citation:3] .</li>
+                    <li><strong>ناخدا</strong> کسی است که کشتی را می‌راند [citation:2][citation:3].</li>
+                    <li><strong>تخته‌پاره</strong> یعنی تکه‌چوب [citation:2][citation:3] .</li>
+                    <li><strong>چاره</strong> یعنی راه حل و تدبیر [citation:2][citation:3] .</li>
+                    <li><strong>امیر</strong> یعنی فرمانروا و حاکم [citation:2][citation:3] .</li>
+                    <li><strong>تعلیم</strong> یعنی آموزش دادن و یاد دادن [citation:2][citation:3] .</li>
+                    <li><strong>شهرت</strong> یعنی معروفیت و آوازه [citation:2][citation:3] .</li>
+                    <li><strong>نیک‌نامی</strong> یعنی معروف بودن به خوبی [citation:2][citation:3] .</li>
+                    <li><strong>آموختنی</strong> یعنی چیزی که قابل یاد گرفتن است [citation:2][citation:3] .</li>
+                    <li><strong>ماندنی</strong> یعنی چیزی که پایدار و جاودان است [citation:2][citation:3] .</li>
+                    <li><strong>سرمایه</strong> در این درس به معنی علم و دانش است [citation:2][citation:3] .</li>
+                    <li>متضاد <strong>قدیم</strong>، <strong>جدید</strong> است [citation:2][citation:3] .</li>
+                    <li>متضاد <strong>سوار</strong>، <strong>پیاده</strong> است [citation:2][citation:3] .</li>
+                    <li>متضاد <strong>نیک‌نامی</strong>، <strong>بدنامی</strong> است [citation:2][citation:3] .</li>
+                    <li>هم‌خانواده <strong>حکیم</strong>، <strong>حکمت</strong> است [citation:2][citation:3] .</li>
+                    <li>هم‌خانواده <strong>تعلیم</strong>، <strong>علم</strong> و <strong>معلّم</strong> است [citation:2][citation:3] .</li>
+                    <li><strong>جمله</strong> پیامی کامل است که به شنونده منتقل می‌شود [citation:1][citation:2].</li>
+                    <li>جمله برای کامل بودن به <strong>فعل</strong> نیاز دارد [citation:2].</li>
+                    <li>انواع جمله: <strong>خبری، پرسشی، عاطفی و امری</strong> [citation:1][citation:2].</li>
+                    <li>جمله خبری با <strong>نقطه</strong> (.) تمام می‌شود [citation:2].</li>
+                    <li>جمله پرسشی با <strong>علامت سوال</strong> (؟) تمام می‌شود [citation:2].</li>
+                    <li>جمله عاطفی با <strong>علامت تعجب</strong> (!) تمام می‌شود [citation:2].</li>
+                    <li>حکیم پس از توفان، همه چیز خود را از دست داد [citation:1] .</li>
+                    <li>حکیم با نوشتن روی ماسه‌ها، توجه مردم را جلب کرد [citation:1] .</li>
+                    <li>امیر از حکیم خواست که به جوانان تعلیم دهد [citation:1] .</li>
+                    <li>حکیم در آن شهر به شهرت و نیکنامی رسید [citation:1] .</li>
+                    <li>حکیم به امیر گفت: «سرمایه‌ای با خود داشته باشید که در دریا هم از بین نرود» [citation:1] .</li>
+                    <li>این درس توسط <strong>محمّد میرکیانی</strong> نوشته شده است [citation:1].</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>حکیم در این درس چه کسی است و چه ویژگی‌هایی دارد؟</strong> [citation:1] </li>
+                    <li><strong>علت سفر حکیم چه بود؟</strong> [citation:1] </li>
+                    <li><strong>در سفر حکیم چه اتفاق مهمی رخ داد؟</strong> [citation:1] </li>
+                    <li><strong>حکیم پس از نجات یافتن از توفان، چه کاری انجام داد؟</strong> [citation:1] </li>
+                    <li><strong>چرا ماهیگیر از کار حکیم تعجب کرد؟</strong> [citation:1] </li>
+                    <li><strong>امیر شهر از حکیم چه درخواستی کرد؟</strong> [citation:1] </li>
+                    <li><strong>منظور حکیم از «سرمایه» در آخرین جمله‌اش چه بود؟</strong> [citation:1] </li>
+                    <li><strong>متضاد کلمه «شادمان» چیست؟</strong> [citation:2][citation:3] </li>
+                    <li><strong>هم‌خانواده کلمه «تعلیم» را بنویسید.</strong> [citation:2][citation:3] </li>
+                    <li><strong>جمله خبری چیست؟ یک مثال بزنید.</strong> [citation:2]</li>
+                    <li><strong>جمله پرسشی چیست؟ یک مثال بزنید.</strong> [citation:2]</li>
+                    <li><strong>علامت پایان جمله‌ی عاطفی چیست؟</strong> [citation:2]</li>
+                    <li><strong>چرا علم و دانش را «سرمایه‌ی ماندگار» می‌نامند؟</strong> [citation:1] </li>
+                    <li><strong>در متن درس، حکیم چه زمانی از هوش رفت؟</strong> [citation:1] </li>
+                    <li><strong>نتیجه‌گیری نهایی از درس «ارزش علم» چیست؟</strong> [citation:1] </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۴ (ارزش علم):</strong></p>
+                <p>• <strong>موضوع:</strong> ارزش و اهمیت علم و دانش در زندگی انسان</p>
+                <p>• <strong>شخصیت اصلی:</strong> حکیم (دانشمند و فیلسوف) که در یک سفر دریایی، همه دارایی مادی خود را از دست می‌دهد اما با تکیه بر علم و دانش خود، موفق می‌شود [citation:1] .</p>
+                <p>• <strong>پیام درس:</strong> علم و دانش سرمایه‌ای ماندگار است که هیچ حادثه‌ای نمی‌تواند آن را از انسان بگیرد. برخلاف دارایی‌های مادی، علم و دانش همیشه همراه انسان است [citation:1] .</p>
+                <p>• <strong>کلمات مهم:</strong> حکیم، قصد، شادمان، توفان، امواج، تخته‌پاره، چاره، امیر، تعلیم، شهرت، نیک‌نامی، ماندنی، سرمایه [citation:2][citation:3] .</p>
+                <p>• <strong>متضادهای مهم:</strong> قدیم/جدید، سوار/پیاده، نیک‌نامی/بدنامی، شادمان/غمگین، دانا/نادان [citation:2][citation:3] .</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> حکیم/حکمت، تعلیم/علم/معلّم، قصد/مقصود، موج/امواج [citation:2][citation:3] .</p>
+                <p>• <strong>انواع جمله:</strong> خبری، پرسشی، عاطفی، امری [citation:1][citation:2].</p>
+                <p>• <strong>نکته طلایی:</strong> علم و دانش بهترین سرمایه‌ای است که انسان می‌تواند داشته باشد، زیرا هیچ حادثه‌ای نمی‌تواند آن را از بین ببرد [citation:1] .</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

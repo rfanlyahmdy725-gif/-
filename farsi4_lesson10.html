@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۱۰: باغچه اطفال</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🌱 درس ۱۰: باغچه اطفال</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس دهم کتاب فارسی پایه چهارم با عنوان <strong>«باغچه اطفال»</strong> شعری زیبا و پرمعنا از <strong>ملک‌الشعرای بهار</strong> است که به اهمیت <strong>کودکان و آموزش و پرورش</strong> آن‌ها می‌پردازد . در این شعر، کودکان به <strong>گل‌های باغچه</strong> تشبیه شده‌اند که معلمان، باغبانانی مهربان هستند که با تلاش و محبت خود، این گل‌ها را پرورش می‌دهند تا به درختانی تنومند و پربار تبدیل شوند .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>شعر ملک‌الشعرای بهار</strong> و مفاهیم آن
+                <br>• درک مفهوم <strong>تشبیه کودکان به گل</strong> و معلم به باغبان
+                <br>• شناخت اهمیت <strong>آموزش و پرورش</strong> در زندگی انسان
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و تحلیل شعر
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل شعر ===== -->
+        <div class="section">
+            <h2>📜 متن کامل شعر</h2>
+            <div class="highlight-blue" style="text-align:center; line-height:2.8; font-size:1.15rem;">
+                <p>ای باغچه اطفال، وی مزرعه نوباوگان!</p>
+                <p>هر یک گلی خندان از این باغ، جوانه‌ای</p>
+                <p>بر خاک تو خواهند شکفتن به امید</p>
+                <p>زیرا که تو سیراب کنی خار و گیاهان را</p>
+                <br>
+                <p>ای باغچه اطفال، تو را بار خداست</p>
+                <p>آینده می‌خواهد از این گلشن، شاخ و برگ</p>
+                <p>باید که غنچه‌ها همه باز و شکفته شوند</p>
+                <p>گلشن همه پر شاخ و شکوفه شود</p>
+                <br>
+                <p>این شاخه که امروز گلی نرم و لطیف است</p>
+                <p>فردا شود آن سرو بلند و رسا</p>
+                <p>این برگ که امروز ز باران و نسیم است</p>
+                <p>فردا شود آن شاخه پربار و عطا</p>
+                <br>
+                <p>آری، تو بکوش و تو به فریاد رس</p>
+                <p>خواهی که رهید از غم و از درد، جهان</p>
+                <p>زیرا که در این باغ، بزرگ وطن است</p>
+                <p>این باغ، امید وطن است</p>
+            </div>
+            <div style="text-align:left; color:rgba(255,255,255,0.2); font-size:0.8rem; margin-top:5px;">
+                سروده‌ی ملک‌الشعرای بهار
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی و تفسیر شعر ===== -->
+        <div class="section">
+            <h2>📚 معنی و تفسیر شعر</h2>
+
+            <div class="highlight-blue">
+                <p><strong>بیت ۱ و ۲:</strong> ای باغچه کودکان! ای مزرعه نوگلان! هر کدام از شما یک گل خندان و یک جوانه‌ی تازه از این باغ هستید.</p>
+                <p>📗 شاعر کودکان را به گل‌های خندان و جوانه‌های تازه تشبیه کرده است که در باغچه مدرسه یا محیط آموزشی رشد می‌کنند.</p>
+            </div>
+
+            <div class="highlight-green">
+                <p><strong>بیت ۳ و ۴:</strong> بر خاک تو خواهند شکفتن به امید، زیرا که تو سیراب کنی خار و گیاهان را.</p>
+                <p>📗 کودکان در این محیط آموزشی (باغچه) با امید و آرزو رشد می‌کنند، زیرا معلمان و مربیان (باغبانان) مانند آب و نور، آنها را پرورش می‌دهند .</p>
+            </div>
+
+            <div class="highlight-purple">
+                <p><strong>بیت ۵ و ۶:</strong> ای باغچه کودکان! تو را بار خداست. آینده می‌خواهد از این گلشن، شاخ و برگ.</p>
+                <p>📗 شاعر می‌گوید که این کودکان سرمایه‌های الهی هستند و آینده کشور به آنها نیاز دارد. آنها باید رشد کنند و شکوفا شوند .</p>
+            </div>
+
+            <div class="highlight-pink">
+                <p><strong>بیت ۷ و ۸:</strong> این شاخه که امروز گلی نرم و لطیف است، فردا شود آن سرو بلند و رسا.</p>
+                <p>📗 کودکان امروز، مانند شاخه‌های نرم و لطیف هستند، اما با تلاش و آموزش، فردا به سروهای بلند و تنومندی تبدیل می‌شوند که برای جامعه مفید هستند .</p>
+            </div>
+
+            <div class="highlight-red">
+                <p><strong>بیت ۹ و ۱۰:</strong> آری، تو بکوش و تو به فریاد رس، خواهی که رهید از غم و از درد، جهان.</p>
+                <p>📗 شاعر به ما می‌گوید که باید تلاش کنیم و به فریاد نیازمندان برسیم تا جهان از غم و درد رها شود .</p>
+            </div>
+
+            <div class="highlight-gold">
+                <p><strong>بیت ۱۱ و ۱۲:</strong> زیرا که در این باغ، بزرگ وطن است، این باغ، امید وطن است.</p>
+                <p>📗 این باغ (کودکان)، بزرگ‌ترین سرمایه‌ی کشور است و امید آینده‌ی وطن در آن نهفته است .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: معرفی ملک‌الشعرای بهار ===== -->
+        <div class="section">
+            <h2>🖋️ درباره ملک‌الشعرای بهار</h2>
+            <div class="highlight-blue">
+                <p><strong>نام کامل:</strong> محمّدتقی بهار (ملک‌الشعرا)</p>
+                <p><strong>زادگاه:</strong> مشهد</p>
+                <p><strong>زمان زندگی:</strong> ۱۲۶۵ تا ۱۳۳۰ شمسی</p>
+                <p><strong>لقب:</strong> ملک‌الشعرای بهار (لقبی که از طرف احمدشاه قاجار به او داده شد)</p>
+                <p><strong>آثار معروف:</strong> دیوان اشعار، سبک‌شناسی، تاریخ احزاب سیاسی و... </p>
+                <p><strong>سبک شعری:</strong> سبک خراسانی (با تأثیر از سبک عراقی)</p>
+                <p><strong>ویژگی شعر:</strong> زبان روان، ساده و پرمعنی، توجه به مسائل ملی و میهنی و مفاهیم اخلاقی .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>اطفال</td><td>جمع طفل، کودکان </td><td>نوباوگان</td><td>جمع نوباوه، نوزادان، کودکان </td></tr>
+                        <tr><td>شکفتن</td><td>باز شدن گل، باز شدن </td><td>سیراب</td><td>آب فراوان، سیراب شده </td></tr>
+                        <tr><td>گلشن</td><td>جای گل‌ها، باغ گل </td><td>غنچه</td><td>گل نیمه‌باز </td></tr>
+                        <tr><td>لطیف</td><td>نرم، ملایم، ظریف </td><td>سرو</td><td>درخت سرو، نماد آزادگی و بلندی </td></tr>
+                        <tr><td>رسا</td><td>رسنده، موثر </td><td>عطا</td><td>بخشش، هدیه </td></tr>
+                        <tr><td>رهید</td><td>نجات یافت، خلاص شد </td><td>امید</td><td>آرزو، چشم‌داشت </td></tr>
+                        <tr><td>وطن</td><td>میهن، کشور </td><td>مزرعه</td><td>کشتزار، زمین کشاورزی </td></tr>
+                        <tr><td>بار</td><td>میوه </td><td>شاخ و برگ</td><td>شاخه‌ها و برگ‌ها </td></tr>
+                        <tr><td>نسیم</td><td>باد ملایم و خنک </td><td>فریاد رس</td><td>کمک‌رسان </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>نرم</td><td>سخت، زبر </td><td>باز</td><td>بسته </td></tr>
+                        <tr><td>امید</td><td>ناامیدی </td><td>شکفته</td><td>پژمرده </td></tr>
+                        <tr><td>بلند</td><td>کوتاه </td><td>رسا</td><td>نارسا </td></tr>
+                        <tr><td>پربار</td><td>بی‌بار </td><td>روشن</td><td>تاریک </td></tr>
+                        <tr><td>آب</td><td>خشکی </td><td>زنده</td><td>مرده </td></tr>
+                        <tr><td>گرم</td><td>سرد </td><td>خوشحال</td><td>ناراحت </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>شکفتن</td><td>گلشکوفه، شکوفه </td><td>لطیف</td><td>لطف، لطافت </td></tr>
+                        <tr><td>سیراب</td><td>سیرابی، آب </td><td>رسا</td><td>رسیدن </td></tr>
+                        <tr><td>عطا</td><td>عطیه، عطا کردن </td><td>رهید</td><td>رهایی، رها </td></tr>
+                        <tr><td>امید</td><td>امیدوار، ناامید </td><td>وطن</td><td>وطنی، وطن‌پرست </td></tr>
+                        <tr><td>باغ</td><td>باغبان، باغچه </td><td>مزرعه</td><td>مزارع، زارع </td></tr>
+                        <tr><td>غنچه</td><td>غنچه‌زنی، غنچه‌های </td><td>گلشن</td><td>گل، گلستان </td></tr>
+                        <tr><td>بار</td><td>بارور، باردهی </td><td>نسیم</td><td>نَسیمی </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: تشبیه و استعاره در شعر ===== -->
+        <div class="section">
+            <h2>🎨 تشبیه و استعاره در شعر</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 تشبیهات مهم شعر:</strong></p>
+                <ul>
+                    <li><strong>کودکان به گل:</strong> شاعر کودکان را به گل‌های خندان تشبیه کرده است تا زیبایی و لطافت آنها را نشان دهد .</li>
+                    <li><strong>معلم به باغبان:</strong> معلمانی که کودکان را پرورش می‌دهند، مانند باغبانی هستند که از گل‌ها مراقبت می‌کند .</li>
+                    <li><strong>مدرسه به باغچه:</strong> محیط آموزشی مانند باغچه‌ای است که گل‌های زیبا در آن رشد می‌کنند .</li>
+                    <li><strong>آینده به سرو:</strong> کودکان امروز، آینده‌ی کشور هستند و مانند سروهای بلند و رسا خواهند شد .</li>
+                </ul>
+            </div>
+
+            <div class="highlight-blue">
+                <p><strong>📌 استعارات مهم شعر:</strong></p>
+                <ul>
+                    <li><strong>«ای باغچه اطفال»:</strong> باغچه، استعاره از مدرسه یا محیط آموزشی است.</li>
+                    <li><strong>«این باغ، امید وطن است»:</strong> باغ، استعاره از کودکان و نسل آینده است که امید و سرمایه‌ی کشور هستند.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۸۰)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. باغچه اطفال، مزرعه کودکان است.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. این باغ، خار و گیاهان را خشک می‌کند.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. باغ کودکان، امید و آرزوی وطن است.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۸۱)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. منظور از «باغچه اطفال» چیست؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> منظور از «باغچه اطفال»، مدرسه، محیط آموزشی و به طور کلی فضایی است که کودکان در آن رشد و پرورش می‌یابند .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. آینده وطن به نظر شاعر به چه چیزی وابسته است؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> آینده وطن به پرورش و آموزش کودکان وابسته است. زیرا آنها سرمایه‌های اصلی کشور هستند و آینده در دستان آنهاست .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. شاعر برای کودکان چه آرزویی دارد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">📗 <strong>پاسخ:</strong> شاعر آرزو دارد که کودکان، رشد کنند، شکوفا شوند و به سروهای بلند و پرباری تبدیل شوند که برای جامعه مفید باشند .</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: ۳۵ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۵ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع شعر:</strong> اهمیت کودکان و آموزش و پرورش آنها .</li>
+                    <li><strong>سراینده:</strong> ملک‌الشعرای بهار .</li>
+                    <li><strong>کودکان</strong> به گل‌های باغچه تشبیه شده‌اند .</li>
+                    <li><strong>معلمان</strong> به باغبان تشبیه شده‌اند .</li>
+                    <li><strong>باغچه اطفال</strong> یعنی محیط آموزشی و مدرسه .</li>
+                    <li><strong>نوباوگان</strong> یعنی کودکان و نوزادان .</li>
+                    <li><strong>اطفال</strong> جمع طفل است .</li>
+                    <li><strong>شکفتن</strong> یعنی باز شدن گل .</li>
+                    <li><strong>سیراب کردن</strong> یعنی آب دادن و پرورش دادن .</li>
+                    <li><strong>گلشن</strong> یعنی جای گل‌ها و باغ گل .</li>
+                    <li><strong>غنچه</strong> یعنی گل نیمه‌باز .</li>
+                    <li><strong>لطیف</strong> یعنی نرم، ملایم و ظریف .</li>
+                    <li><strong>سرو</strong> درخت سرو، نماد آزادگی و بلندی .</li>
+                    <li><strong>رسا</strong> یعنی رسنده و موثر .</li>
+                    <li><strong>عطا</strong> یعنی بخشش و هدیه .</li>
+                    <li><strong>رهید</strong> یعنی نجات یافت .</li>
+                    <li><strong>وطن</strong> یعنی میهن و کشور .</li>
+                    <li><strong>نسیم</strong> یعنی باد ملایم .</li>
+                    <li><strong>فریاد رس</strong> یعنی کمک‌رسان .</li>
+                    <li>متضاد <strong>نرم</strong>، <strong>سخت</strong> است. </li>
+                    <li>متضاد <strong>امید</strong>، <strong>ناامیدی</strong> است. </li>
+                    <li>متضاد <strong>شکفته</strong>، <strong>پژمرده</strong> است. </li>
+                    <li>متضاد <strong>پربار</strong>، <strong>بی‌بار</strong> است. </li>
+                    <li>هم‌خانواده <strong>شکفتن</strong>، <strong>شکوفه</strong> است. </li>
+                    <li>هم‌خانواده <strong>لطیف</strong>، <strong>لطف</strong> و <strong>لطافت</strong> است. </li>
+                    <li>هم‌خانواده <strong>امید</strong>، <strong>امیدوار</strong> است. </li>
+                    <li>هم‌خانواده <strong>وطن</strong>، <strong>وطنی</strong> است. </li>
+                    <li>هم‌خانواده <strong>باغ</strong>، <strong>باغبان</strong> است. </li>
+                    <li>تشبیه: کودکان مانند <strong>گل</strong> هستند. </li>
+                    <li>تشبیه: معلم مانند <strong>باغبان</strong> است. </li>
+                    <li>استعاره: باغچه، استعاره از <strong>مدرسه</strong> .</li>
+                    <li>پیام شعر: کودکان، آینده‌سازان و سرمایه‌های اصلی کشور هستند. </li>
+                    <li>شاعر از ما می‌خواهد که به <strong>آموزش کودکان</strong> اهمیت دهیم. </li>
+                    <li>ملک‌الشعرای بهار از شاعران معروف <strong>دوره مشروطه</strong> است. </li>
+                    <li>این شعر، سبک <strong>خراسانی</strong> دارد و زبان آن روان و ساده است. </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>سراینده شعر «باغچه اطفال» کیست؟</strong> </li>
+                    <li><strong>منظور از «باغچه اطفال» چیست؟</strong> </li>
+                    <li><strong>شاعر کودکان را به چه چیزی تشبیه کرده است؟</strong> </li>
+                    <li><strong>معلمان در این شعر به چه چیزی تشبیه شده‌اند؟</strong> </li>
+                    <li><strong>چرا شاعر می‌گوید که «این باغ، امید وطن است»؟</strong> </li>
+                    <li><strong>معنی کلمه «نوباوگان» چیست؟</strong> </li>
+                    <li><strong>معنی کلمه «لطیف» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «پربار» را بنویسید.</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «امید» را بنویسید.</strong> </li>
+                    <li><strong>در بیت «این شاخه که امروز گلی نرم و لطیف است، فردا شود آن سرو بلند و رسا»، منظور شاعر چیست؟</strong> </li>
+                    <li><strong>چرا شاعر می‌گوید که باید به باغچه اطفال اهمیت داد؟</strong> </li>
+                    <li><strong>تفاوت «غنچه» و «گل» چیست؟</strong> </li>
+                    <li><strong>معنی «رسا» چیست؟</strong> </li>
+                    <li><strong>ملک‌الشعرای بهار در چه دوره‌ای می‌زیسته است؟</strong> </li>
+                    <li><strong>چرا شاعر از واژه «سرو» برای آینده کودکان استفاده کرده است؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 12: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۱۰ (باغچه اطفال):</strong></p>
+                <p>• <strong>موضوع:</strong> اهمیت کودکان و آموزش و پرورش آنها در ساختن آینده‌ی کشور .</p>
+                <p>• <strong>سراینده:</strong> ملک‌الشعرای بهار .</p>
+                <p>• <strong>تشبیهات کلیدی:</strong> کودکان به گل، معلم به باغبان، مدرسه به باغچه .</p>
+                <p>• <strong>پیام اصلی:</strong> کودکان سرمایه‌های اصلی کشور هستند و باید برای پرورش آنها تلاش کرد .</p>
+                <p>• <strong>کلمات مهم:</strong> اطفال، نوباوگان، شکفتن، سیراب، گلشن، غنچه، لطیف، سرو، رسا، عطا، رهید، وطن .</p>
+                <p>• <strong>متضادهای مهم:</strong> نرم/سخت، امید/ناامیدی، شکفته/پژمرده، پربار/بی‌بار .</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> شکفتن/شکوفه، لطیف/لطف، امید/امیدوار، وطن/وطنی، باغ/باغبان .</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۱۴: ادب از که آموختی؟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>📚 درس ۱۴: ادب از که آموختی؟</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس چهاردهم کتاب فارسی پایه چهارم با عنوان <strong>«ادب از که آموختی؟»</strong> داستانی پندآموز درباره‌ی <strong>اهمیت ادب و احترام به والدین</strong> است. این داستان با زبانی ساده و روان، به دانش‌آموزان یادآوری می‌کند که <strong>ادب و احترام به پدر و مادر</strong> یکی از مهم‌ترین اصول اخلاقی است و در زندگی هر انسانی تأثیر زیادی دارد. عنوان درس، برگرفته از یک ضرب‌المثل معروف است که نشان می‌دهد <strong>فرهنگ و ادب</strong> از خانواده و والدین به فرزندان منتقل می‌شود.</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با اهمیت <strong>ادب و احترام به والدین</strong>
+                <br>• درک مفهوم <strong>تأثیر خانواده</strong> در تربیت فرزندان
+                <br>• شناخت <strong>ضرب‌المثل‌های مرتبط با ادب</strong> و کاربرد آنها
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و تحلیل داستان
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: خلاصه داستان ===== -->
+        <div class="section">
+            <h2>📝 خلاصه داستان</h2>
+            <div class="highlight-blue">
+                <p>در روزگاران قدیم، پسر جوانی با پدر خود برای تجارت به سفر می‌رود. در بین راه، پدر به پسرش درس‌های زندگی و <strong>ادب</strong> را یاد می‌دهد. در یکی از منزلگاه‌ها، پسر متوجه می‌شود که پدرش با وجود اینکه فردی ثروتمند است، با خادمان خود بسیار <strong>متواضع و مهربان</strong> رفتار می‌کند. پسر از این رفتار پدر تعجب می‌کند و می‌پرسد: «پدر! چرا با وجود ثروت و جایگاهت، با این افراد اینقدر مهربان هستی؟»</p>
+                <p>پدر پاسخ می‌دهد: «پسرم! <strong>ادب</strong> و احترام به دیگران، به ثروت و مقام ربطی ندارد. ادب از <strong>قلب</strong> سرچشمه می‌گیرد و نشانه‌ی شخصیت و بزرگواری هر انسانی است. من این <strong>ادب</strong> را از پدر بزرگوارم آموخته‌ام و او نیز از پدرش. این درس، میراث گران‌بهای خانواده‌ی ماست.»</p>
+                <p>پسر تحت تأثیر این سخنان قرار می‌گیرد و تصمیم می‌گیرد که در زندگی خود، <strong>ادب و احترام</strong> را سرلوحه‌ی کارهایش قرار دهد. او می‌فهمد که ادب، سرمایه‌ای است که هیچ‌گاه از بین نمی‌رود و در همه‌جا باعث محبوبیت و موفقیت انسان می‌شود.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>ادب</td><td>خوش‌رفتاری، احترام، تواضع </td><td>حیا</td><td>شرم، خجالت </td></tr>
+                        <tr><td>احترام</td><td>بزرگ‌داشت، تکریم </td><td>تواضع</td><td>فروتنی، بزرگی </td></tr>
+                        <tr><td>متواضع</td><td>فروتن، بزرگوار </td><td>میراث</td><td>ارث، یادگار </td></tr>
+                        <tr><td>سرچشمه</td><td>منشأ، خاستگاه </td><td>شخصیت</td><td>ویژگی‌های اخلاقی و رفتاری </td></tr>
+                        <tr><td>بزرگواری</td><td>بزرگ‌منشی، کرامت </td><td>تربیت</td><td>پرورش، آموزش </td></tr>
+                        <tr><td>خادم</td><td>خدمتکار، کارگر </td><td>مقام</td><td>جایگاه، موقعیت </td></tr>
+                        <tr><td>ثروت</td><td>دارایی، مال </td><td>فرزند</td><td>پسر، دختر </td></tr>
+                        <tr><td>قلب</td><td>دل، جان </td><td>سرمایه</td><td>دارایی، اندوخته </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>ادب</td><td>بی‌ادبی، گستاخی </td><td>احترام</td><td>بی‌احترامی </td></tr>
+                        <tr><td>تواضع</td><td>غرور، تکبر </td><td>دوست</td><td>دشمن </td></tr>
+                        <tr><td>ثروت</td><td>فقر </td><td>تربیت</td><td>بی‌تربیتی </td></tr>
+                        <tr><td>آرامش</td><td>نا آرامی </td><td>خوب</td><td>بد </td></tr>
+                        <tr><td>بزرگ</td><td>کوچک </td><td>زیبا</td><td>زشت </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>ادب</td><td>مؤدّب، ادبیات </td><td>احترام</td><td>محترم، احترامی </td></tr>
+                        <tr><td>تواضع</td><td>متواضع، تواضع‌آمیز </td><td>ثروت</td><td>ثروتمند </td></tr>
+                        <tr><td>تربیت</td><td>مربی، تربیت‌کننده </td><td>خادم</td><td>خدمت، خدمتگزار </td></tr>
+                        <tr><td>میراث</td><td>وارث، ارث </td><td>شخصیت</td><td>شخص </td></tr>
+                        <tr><td>حیا</td><td>شرم، شرمنده </td><td>بزرگواری</td><td>بزرگ </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: ضرب‌المثل‌های مرتبط ===== -->
+        <div class="section">
+            <h2>📝 ضرب‌المثل‌های مرتبط با ادب</h2>
+            <div class="highlight-gold">
+                <ul>
+                    <li><strong>«ادب از که آموختی؟»</strong> → یعنی فرهنگ و ادب را از چه کسی یاد گرفته‌ای؟ (معمولاً پاسخ می‌دهند: از بی‌ادبان!)</li>
+                    <li><strong>«هر که بامش بیش، برفش بیشتر»</strong> → یعنی هر کس مسئولیت بیشتری دارد، باید ادب و حوصله‌ی بیشتری هم داشته باشد.</li>
+                    <li><strong>«با ادب، بی‌ادب را ادب می‌کند»</strong> → یعنی انسان با ادب، حتی بی‌ادبان را هم به ادب وا می‌دارد.</li>
+                    <li><strong>«ادب از که آموختی؟ از بی‌ادبان»</strong> → یعنی انسان با دیدن رفتار بد دیگران، یاد می‌گیرد که چه کارهایی را انجام ندهد.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۱۰۸)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. پسر از رفتار پدر خود ناراحت شد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. پدر به پسرش یاد داد که ادب را از پدر بزرگوارش آموخته است.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. ادب و احترام به دیگران، سرمایه‌ای پایدار و ماندگار است.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۱۰۸)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. پدر به پسر خود چه درسی داد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> پدر به پسر خود یاد داد که <strong>ادب و احترام به دیگران</strong> به ثروت و مقام ربطی ندارد و از <strong>قلب</strong> انسان سرچشمه می‌گیرد. همچنین به او گفت که ادب، میراث خانواده و سرمایه‌ای ماندگار است.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. چرا پسر از رفتار پدر خود تعجب کرد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> زیرا پسر فکر می‌کرد که افراد ثروتمند و دارای مقام، نباید با خادمان خود اینقدر مهربان و متواضع باشند، اما پدرش با وجود ثروت، بسیار مهربان بود.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. به نظر شما «ادب» چه تأثیری در زندگی انسان دارد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> ادب و احترام در زندگی انسان تأثیرات مثبت زیادی دارد:
+                    <br>• باعث <strong>محبوبیت</strong> انسان در میان دیگران می‌شود.
+                    <br>• <strong>احترام</strong> دیگران را برای انسان به ارمغان می‌آورد.
+                    <br>• در <strong>موفقیت</strong> و پیشرفت انسان تأثیر زیادی دارد.
+                    <br>• انسان را به <strong>خداوند</strong> نزدیک‌تر می‌کند.
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴. چرا عنوان «ادب از که آموختی؟» برای این درس انتخاب شده است؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">📗 <strong>پاسخ:</strong> زیرا داستان نشان می‌دهد که ادب، از خانواده و والدین به فرزندان منتقل می‌شود و این عنوان، پرسشی است که نشان می‌دهد ادب یک رفتار اکتسابی است و از دیگران (به ویژه پدر و مادر) آموخته می‌شود.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع درس:</strong> اهمیت ادب و احترام به والدین و دیگران.</li>
+                    <li><strong>ادب</strong> یعنی خوش‌رفتاری و احترام.</li>
+                    <li><strong>احترام</strong> یعنی بزرگ‌داشت و تکریم.</li>
+                    <li><strong>تواضع</strong> یعنی فروتنی و بزرگی.</li>
+                    <li><strong>ادب از که آموختی؟</strong> یک ضرب‌المثل معروف است.</li>
+                    <li>پدر در داستان، ادب را از <strong>پدر بزرگوار</strong> خود آموخته بود.</li>
+                    <li>ادب یک <strong>میراث گران‌بها</strong> و <strong>سرمایه‌ی ماندگار</strong> است.</li>
+                    <li>ادب از <strong>قلب</strong> انسان سرچشمه می‌گیرد.</li>
+                    <li>ادب به <strong>ثروت و مقام</strong> ربطی ندارد.</li>
+                    <li>متضاد <strong>ادب</strong>، <strong>بی‌ادبی</strong> است.</li>
+                    <li>متضاد <strong>تواضع</strong>، <strong>غرور</strong> است.</li>
+                    <li>هم‌خانواده <strong>ادب</strong>، <strong>مؤدّب</strong> و <strong>ادبیات</strong> است.</li>
+                    <li>هم‌خانواده <strong>احترام</strong>، <strong>محترم</strong> است.</li>
+                    <li>هم‌خانواده <strong>ثروت</strong>، <strong>ثروتمند</strong> است.</li>
+                    <li>ضرب‌المثل «ادب از که آموختی؟ از بی‌ادبان» یعنی با دیدن رفتار بد دیگران، یاد می‌گیریم که چه کارهایی را انجام ندهیم.</li>
+                    <li>ضرب‌المثل «هر که بامش بیش، برفش بیشتر» یعنی هر کس مسئولیت بیشتری دارد، باید ادب بیشتری داشته باشد.</li>
+                    <li>ضرب‌المثل «با ادب، بی‌ادب را ادب می‌کند» یعنی انسان با ادب، حتی بی‌ادبان را هم به ادب وا می‌دارد.</li>
+                    <li>پسر در داستان، از رفتار پدر خود <strong>تعجب</strong> کرد.</li>
+                    <li>پدر، <strong>مهربان و متواضع</strong> بود.</li>
+                    <li>درس به ما می‌آموزد که <strong>به والدین خود احترام بگذاریم.</strong></li>
+                    <li>ادب باعث <strong>محبوبیت و موفقیت</strong> انسان در زندگی می‌شود.</li>
+                    <li>خانواده، اولین مکتب <strong>آموزش ادب</strong> است.</li>
+                    <li>ادب، سرمایه‌ای است که <strong>هیچ‌گاه از بین نمی‌رود.</strong></li>
+                    <li>در داستان، پدر به پسرش یاد داد که با <strong>همه مردم</strong> با ادب رفتار کند.</li>
+                    <li>ادب نشانه‌ی <strong>بزرگواری</strong> انسان است.</li>
+                    <li>با ادب بودن، <strong>احترام</strong> دیگران را به همراه دارد.</li>
+                    <li>ادب، یک <strong>مهارت اجتماعی</strong> مهم است.</li>
+                    <li>پیام درس: <strong>ادب و احترام، رمز موفقیت و سعادت در زندگی است.</strong></li>
+                    <li>عنوان درس، یک <strong>پرسش</strong> است که مخاطب را به تفکر درباره منشأ ادب وامیدارد.</li>
+                    <li>ادب از <strong>خانواده</strong> و <strong>والدین</strong> آموخته می‌شود.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>پدر در این داستان به پسر خود چه درسی داد؟</strong> </li>
+                    <li><strong>چرا پسر از رفتار پدر خود تعجب کرد؟</strong> </li>
+                    <li><strong>معنی کلمه «ادب» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «تواضع» را بنویسید.</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «احترام» را بنویسید.</strong> </li>
+                    <li><strong>ضرب‌المثل «ادب از که آموختی؟» یعنی چه؟</strong> </li>
+                    <li><strong>چرا ادب یک سرمایه‌ی ماندگار است؟</strong> </li>
+                    <li><strong>ادب و احترام چه تأثیری در زندگی انسان دارد؟</strong> </li>
+                    <li><strong>چرا عنوان «ادب از که آموختی؟» برای این درس انتخاب شده است؟</strong> </li>
+                    <li><strong>معنی ضرب‌المثل «با ادب، بی‌ادب را ادب می‌کند» چیست؟</strong> </li>
+                    <li><strong>خانواده چه نقشی در آموزش ادب به فرزندان دارد؟</strong> </li>
+                    <li><strong>چه ارتباطی بین ادب و احترام وجود دارد؟</strong> </li>
+                    <li><strong>پدر در این داستان چه ویژگی‌های اخلاقی داشت؟</strong> </li>
+                    <li><strong>آیا ادب به ثروت و مقام ربط دارد؟ توضیح دهید.</strong> </li>
+                    <li><strong>از این داستان چه درسی می‌گیریم؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۱۴ (ادب از که آموختی؟):</strong></p>
+                <p>• <strong>موضوع:</strong> اهمیت ادب و احترام به والدین و دیگران.</p>
+                <p>• <strong>شخصیت‌های اصلی:</strong> پدر و پسر.</p>
+                <p>• <strong>پیام اصلی:</strong> ادب و احترام، سرمایه‌ای ماندگار است که از خانواده و والدین به فرزندان منتقل می‌شود و باعث محبوبیت و موفقیت انسان در زندگی می‌گردد.</p>
+                <p>• <strong>کلمات مهم:</strong> ادب، احترام، تواضع، متواضع، میراث، سرچشمه، شخصیت، تربیت، خادم.</p>
+                <p>• <strong>متضادهای مهم:</strong> ادب/بی‌ادبی، تواضع/غرور، احترام/بی‌احترامی.</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> ادب/مؤدّب، احترام/محترم، تواضع/متواضع، ثروت/ثروتمند، تربیت/مربی.</p>
+                <p>• <strong>ضرب‌المثل‌ها:</strong> «ادب از که آموختی؟»، «با ادب، بی‌ادب را ادب می‌کند»، «هر که بامش بیش، برفش بیشتر».</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

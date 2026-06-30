@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۱۶: پرسشگری</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>❓ درس ۱۶: پرسشگری</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس شانزدهم کتاب فارسی پایه چهارم با عنوان <strong>«پرسشگری»</strong> یکی از درس‌های بسیار مهم و ارزشمند این کتاب است که به موضوع <strong>اهمیت پرسش کردن و کنجکاوی علمی</strong> می‌پردازد. این درس، دانش‌آموزان را به <strong>تفکر، پرسش و جستجوی دانش</strong> تشویق می‌کند و به آنان می‌آموزد که برای یادگیری، باید سوال بپرسند و از پاسخ‌ها برای درک بهتر دنیای اطراف خود استفاده کنند. درس «پرسشگری» با زبانی ساده و با استفاده از مثال‌های ملموس، نقش <strong>کنجکاوی و پرسش</strong> را در پیشرفت علم و دانش بشری به تصویر می‌کشد.</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با اهمیت <strong>پرسشگری</strong> و <strong>کنجکاوی</strong> در یادگیری
+                <br>• درک نقش <strong>پرسش</strong> در پیشرفت علم و دانش
+                <br>• تشویق به <strong>تفکر و سوال پرسیدن</strong> درباره‌ی پدیده‌های اطراف
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و تحلیل متن
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue" style="line-height:2.5; font-size:1.1rem;">
+                <p>از دوران کودکی، انسان‌ها با <strong>پرسش</strong>‌های زیادی روبرو هستند. چرا آسمان آبی است؟ چرا برگ‌ها در پاییز زرد می‌شوند؟ چرا ستاره‌ها می‌درخشند؟ این پرسش‌ها، نشانه‌ی <strong>کنجکاوی</strong> و <strong>علاقه به دانستن</strong> هستند. کسانی که در طول تاریخ، پیشرفت‌های بزرگی ایجاد کرده‌اند، همیشه <strong>پرسشگر</strong> بوده‌اند و از پاسخ‌ها برای کشف حقایق جدید استفاده کرده‌اند.</p>
+                <p>پرسشگری، نه تنها در علوم، بلکه در <strong>همه ابعاد زندگی</strong> اهمیت دارد. وقتی سوال می‌پرسیم، در واقع به دنبال <strong>درک بهتر</strong> و <strong>یافتن راه‌های جدید</strong> هستیم. پرسشگری به ما کمک می‌کند تا <strong>نکات پنهان</strong> را کشف کنیم و <strong>مشکلات</strong> را حل کنیم.</p>
+                <p>در این درس، از دانش‌آموزان خواسته می‌شود که مانند یک <strong>پژوهشگر</strong> عمل کنند و با پرسش‌های خود، به کشف حقایق جدید بپردازند. آنها یاد می‌گیرند که <strong>هیچ سوالی، کوچک یا بزرگ نیست</strong> و همه سوال‌ها می‌توانند به یادگیری بیشتر کمک کنند.</p>
+                <p>به یاد داشته باشیم که <strong>دانش، با پرسش آغاز می‌شود</strong> و هر پرسشی، دریچه‌ای به سوی <strong>آگاهی</strong> است. پس بیایید همیشه پرسشگر باشیم و از جهان اطراف خود، چیزهای جدیدی بیاموزیم.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>پرسشگری</td><td>سوال کردن، پرسیدن </td><td>کنجکاوی</td><td>علاقه به دانستن </td></tr>
+                        <tr><td>پرسشگر</td><td>کسی که سوال می‌پرسد </td><td>تفکر</td><td>اندیشه کردن </td></tr>
+                        <tr><td>علم</td><td>دانش </td><td>پیشرفت</td><td>ترقی، رشد </td></tr>
+                        <tr><td>دانش</td><td>آگاهی، علم </td><td>حقیقت</td><td>واقعیت </td></tr>
+                        <tr><td>کشف</td><td>پیدا کردن، به دست آوردن </td><td>پژوهشگر</td><td>محقق، کاوشگر </td></tr>
+                        <tr><td>آگاهی</td><td>دانستن، فهمیدن </td><td>درک</td><td>فهمیدن </td></tr>
+                        <tr><td>ابعاد</td><td>جمع بُعد، جنبه‌ها </td><td>مشکل</td><td>دشواری، گرفتاری </td></tr>
+                        <tr><td>حل</td><td>برطرف کردن، گشودن </td><td>نکته</td><td>موضوع، مطلب مهم </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>پرسش</td><td>پاسخ </td><td>دانش</td><td>جهل، نادانی </td></tr>
+                        <tr><td>پیشرفت</td><td>عقب‌ماندگی </td><td>آگاهی</td><td>بی‌خبری </td></tr>
+                        <tr><td>آسان</td><td>سخت </td><td>نظم</td><td>بی‌نظمی </td></tr>
+                        <tr><td>بزرگ</td><td>کوچک </td><td>خوب</td><td>بد </td></tr>
+                        <tr><td>دوست</td><td>دشمن </td><td>شیرین</td><td>تلخ </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>پرسش</td><td>پرسیدن، پرسشگر </td><td>دانش</td><td>دانشمند، دانشگاه </td></tr>
+                        <tr><td>کنجکاوی</td><td>کنجکاو </td><td>پیشرفت</td><td>پیشرفته </td></tr>
+                        <tr><td>علم</td><td>عالم، معلّم </td><td>حقیقت</td><td>حقیقی </td></tr>
+                        <tr><td>کشف</td><td>کاشف، مکشوف </td><td>پژوهشگر</td><td>پژوهش </td></tr>
+                        <tr><td>آگاهی</td><td>آگاه، آگاهانه </td><td>درک</td><td>مدرک </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۱۲۱)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. پرسشگری فقط در علوم اهمیت دارد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. دانش با پرسش آغاز می‌شود.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. پرسشگری به حل مشکلات کمک می‌کند.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۱۲۱)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. چرا پرسشگری در زندگی اهمیت دارد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">
+                    📗 <strong>پاسخ:</strong> پرسشگری در زندگی اهمیت دارد زیرا:
+                    <br>• به <strong>درک بهتر</strong> از جهان اطراف کمک می‌کند.
+                    <br>• باعث <strong>پیشرفت</strong> علم و دانش می‌شود.
+                    <br>• به <strong>حل مشکلات</strong> کمک می‌کند.
+                    <br>• <strong>نکات پنهان</strong> را آشکار می‌سازد.
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. پرسشگری چگونه به پیشرفت علم کمک کرده است؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> پیشرفت‌های بزرگ در تاریخ، توسط افرادی ایجاد شده است که <strong>پرسشگر</strong> بوده‌اند. آنها با پرسیدن سوالات جدید، به دنبال پاسخ‌های جدید گشته‌اند و این پاسخ‌ها منجر به <strong>کشف حقایق علمی</strong> و <strong>اختراعات جدید</strong> شده است.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. شما چه سوال‌هایی دربارهٔ طبیعت دارید؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ نمونه:</strong> 
+                    <br>• چرا رنگ آسمان در شب تاریک است؟
+                    <br>• چرا فصل‌های سال تغییر می‌کنند؟
+                    <br>• چرا پرندگان مهاجرت می‌کنند؟
+                    <br>• چرا بعضی از گیاهان در شب گل می‌دهند؟
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع درس:</strong> اهمیت پرسشگری و کنجکاوی در یادگیری.</li>
+                    <li><strong>پرسشگری</strong> یعنی سوال کردن و پرسیدن.</li>
+                    <li><strong>کنجکاوی</strong> یعنی علاقه به دانستن.</li>
+                    <li><strong>پرسشگر</strong> کسی است که سوال می‌پرسد.</li>
+                    <li><strong>دانش با پرسش آغاز می‌شود.</strong></li>
+                    <li>پرسشگری نه تنها در علوم، بلکه در <strong>همه ابعاد زندگی</strong> اهمیت دارد.</li>
+                    <li>پرسشگری به ما کمک می‌کند تا <strong>نکات پنهان</strong> را کشف کنیم.</li>
+                    <li>پرسشگری به <strong>حل مشکلات</strong> کمک می‌کند.</li>
+                    <li>پیشرفت‌های بزرگ توسط <strong>پرسشگران</strong> ایجاد شده است.</li>
+                    <li>پرسشگری باعث <strong>درک بهتر</strong> از جهان می‌شود.</li>
+                    <li><strong>پرسش</strong> نشانه‌ی <strong>علاقه به دانستن</strong> است.</li>
+                    <li>هیچ سوالی کوچک یا بزرگ نیست.</li>
+                    <li>هر پرسشی، دریچه‌ای به سوی <strong>آگاهی</strong> است.</li>
+                    <li>پرسشگری به ما کمک می‌کند تا <strong>یاد بگیریم</strong>.</li>
+                    <li>پرسشگری باعث <strong>پیشرفت علم</strong> می‌شود.</li>
+                    <li>متضاد <strong>پرسش</strong>، <strong>پاسخ</strong> است.</li>
+                    <li>متضاد <strong>دانش</strong>، <strong>جهل</strong> است.</li>
+                    <li>متضاد <strong>پیشرفت</strong>، <strong>عقب‌ماندگی</strong> است.</li>
+                    <li>هم‌خانواده <strong>پرسش</strong>، <strong>پرسیدن</strong> است.</li>
+                    <li>هم‌خانواده <strong>دانش</strong>، <strong>دانشمند</strong> است.</li>
+                    <li>هم‌خانواده <strong>علم</strong>، <strong>عالم</strong> است.</li>
+                    <li>هم‌خانواده <strong>پژوهشگر</strong>، <strong>پژوهش</strong> است.</li>
+                    <li>پرسشگری، یک <strong>مهارت</strong> مهم در زندگی است.</li>
+                    <li>پرسشگری به ما کمک می‌کند تا <strong>نکات جدید</strong> را بیاموزیم.</li>
+                    <li>پرسشگری، <strong>تفکر</strong> را تقویت می‌کند.</li>
+                    <li>پرسشگری باعث <strong>خلاقیت</strong> می‌شود.</li>
+                    <li>با پرسشگری می‌توانیم <strong>راه‌های جدید</strong> را کشف کنیم.</li>
+                    <li>پرسشگری، <strong>یادگیری مادام‌العمر</strong> را ممکن می‌سازد.</li>
+                    <li>هدف درس: تشویق دانش‌آموزان به <strong>پرسش و تفکر</strong>.</li>
+                    <li>هر کس می‌تواند با پرسشگری، به <strong>کشف حقایق جدید</strong> کمک کند.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>پرسشگری یعنی چه؟</strong> </li>
+                    <li><strong>چرا پرسشگری در زندگی اهمیت دارد؟</strong> </li>
+                    <li><strong>پرسشگری چگونه به پیشرفت علم کمک کرده است؟</strong> </li>
+                    <li><strong>معنی کلمه «کنجکاوی» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «دانش» را بنویسید.</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «پژوهشگر» را بنویسید.</strong> </li>
+                    <li><strong>چرا دانش با پرسش آغاز می‌شود؟</strong> </li>
+                    <li><strong>پرسشگری چه تأثیری بر حل مشکلات دارد؟</strong> </li>
+                    <li><strong>چه کسانی در تاریخ با پرسشگری خود، پیشرفت ایجاد کرده‌اند؟</strong> </li>
+                    <li><strong>معنی کلمه «آگاهی» چیست؟</strong> </li>
+                    <li><strong>چه سوال‌هایی دربارهٔ طبیعت دارید؟ (دو مثال)</strong> </li>
+                    <li><strong>چرا پرسشگری یک مهارت مهم در زندگی است؟</strong> </li>
+                    <li><strong>چه ارتباطی بین پرسشگری و خلاقیت وجود دارد؟</strong> </li>
+                    <li><strong>چگونه می‌توانیم پرسشگری را در خود تقویت کنیم؟</strong> </li>
+                    <li><strong>چه پیامی از این درس می‌گیرید؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۱۶ (پرسشگری):</strong></p>
+                <p>• <strong>موضوع:</strong> اهمیت پرسشگری و کنجکاوی در یادگیری و پیشرفت علم.</p>
+                <p>• <strong>پیام اصلی:</strong> دانش با پرسش آغاز می‌شود و پرسشگری به ما کمک می‌کند تا درک بهتری از جهان داشته باشیم و مشکلات را حل کنیم.</p>
+                <p>• <strong>کلمات مهم:</strong> پرسشگری، کنجکاوی، پرسشگر، دانش، علم، پیشرفت، حقیقت، آگاهی، پژوهشگر.</p>
+                <p>• <strong>متضادهای مهم:</strong> پرسش/پاسخ، دانش/جهل، پیشرفت/عقب‌ماندگی.</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> پرسش/پرسیدن، دانش/دانشمند، علم/عالم، پژوهشگر/پژوهش.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

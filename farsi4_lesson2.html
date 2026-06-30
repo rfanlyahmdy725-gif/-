@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۲: کوچ پرستوها</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🐦 درس ۲: کوچ پرستوها</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس دوم کتاب فارسی پایه چهارم با عنوان <strong>«کوچ پرستوها»</strong> نثری علمی و ادبی است که به بررسی زندگی پرستوها، عادات آنها و شگفتی‌های آفرینش در این پرندگان کوچک می‌پردازد. این درس با توصیف آغاز بهار و بازگشت پرستوها از سفر، مراحل زندگی آنها از لانه‌سازی تا تغذیه جوجه‌ها و سپس کوچ در پاییز را توضیح می‌دهد و در پایان، خواننده را به تفکر در مورد قدرت شگفت‌انگیز راه‌یابی پرستوها دعوت می‌کند.</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>چرخه زندگی پرستوها</strong> از بهار تا پاییز
+                <br>• درک مفهوم <strong>کوچ</strong> و علل آن در پرندگان
+                <br>• شناخت <strong>شگفتی‌های آفرینش</strong> در رفتار پرستوها
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و <strong>نتیجه‌گیری</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <p>در این بخش، به صورت جدول‌بندی شده، معنی تمامی واژگان کلیدی درس را برای شما گردآوری کرده‌ایم تا با اطمینان کامل از معنی هر کلمه، متن را به خوبی درک کنید.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>کوچ</td><td>مهاجرت، جابه‌جایی از یک منطقه به منطقه دیگر [citation:1]</td></tr>
+                        <tr><td>جامه</td><td>لباس، پوشش [citation:1]</td></tr>
+                        <tr><td>لطیف</td><td>نرم، ملایم، خوشایند [citation:1]</td></tr>
+                        <tr><td>آسیب</td><td>صدمه، خرابی [citation:1]</td></tr>
+                        <tr><td>عهده</td><td>مسئولیت، وظیفه [citation:1]</td></tr>
+                        <tr><td>راه و رسم</td><td>شیوه زندگی، روش [citation:1]</td></tr>
+                        <tr><td>آسودگی</td><td>آرامش، راحتی [citation:1]</td></tr>
+                        <tr><td>کمیاب</td><td>کم‌یاب، نادر [citation:1]</td></tr>
+                        <tr><td>معتدل</td><td>نه زیاد سرد و نه زیاد گرم [citation:1]</td></tr>
+                        <tr><td>ناچار</td><td>مجبور، ناگریز [citation:1]</td></tr>
+                        <tr><td>جنب و جوش</td><td>تلاش و فعالیت بسیار [citation:1]</td></tr>
+                        <tr><td>پی در پی</td><td>پیوسته، پشت سر هم [citation:1]</td></tr>
+                        <tr><td>شگفتی</td><td>تعجب، امر شگفت‌انگیز [citation:1]</td></tr>
+                        <tr><td>سپری شدن</td><td>گذشتن، تمام شدن [citation:1]</td></tr>
+                        <tr><td>پیمودن</td><td>طی کردن، پشت سر گذاشتن [citation:1]</td></tr>
+                        <tr><td>نهاده است</td><td>قرار داده است، آفریده است [citation:1]</td></tr>
+                        <tr><td>دل‌نشین</td><td>جذاب، زیبا و خوشایند [citation:1]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>اوایل</td><td>اواخر [citation:1]</td></tr>
+                        <tr><td>طولانی</td><td>کوتاه [citation:1]</td></tr>
+                        <tr><td>قوی</td><td>ضعیف [citation:1]</td></tr>
+                        <tr><td>دور</td><td>نزدیک [citation:1]</td></tr>
+                        <tr><td>آغاز</td><td>پایان [citation:1]</td></tr>
+                        <tr><td>کمیاب</td><td>زیاد [citation:1]</td></tr>
+                        <tr><td>دشواری</td><td>راحتی، آسانی [citation:1]</td></tr>
+                        <tr><td>دوست</td><td>دشمن [citation:1]</td></tr>
+                        <tr><td>معلوم</td><td>مجهول [citation:1]</td></tr>
+                        <tr><td>لطف</td><td>نامهربانی [citation:1]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <p>دانستن کلمات هم‌خانواده، دایره واژگان شما را گسترش می‌دهد و به شما کمک می‌کند تا کلمات جدید را راحت‌تر به خاطر بسپارید و معنی آنها را حدس بزنید.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>لطیف</td><td>لطف، لطافت [citation:1]</td></tr>
+                        <tr><td>معلوم</td><td>علم، عالم، معلّم [citation:1]</td></tr>
+                        <tr><td>طولانی</td><td>طول، طویل [citation:1]</td></tr>
+                        <tr><td>تعجب</td><td>عجب، عجیب [citation:1]</td></tr>
+                        <tr><td>اعتراض</td><td>معترض [citation:1]</td></tr>
+                        <tr><td>عهده</td><td>تعهد، عهد [citation:1]</td></tr>
+                        <tr><td>جمع</td><td>مجموع، جامع [citation:1]</td></tr>
+                        <tr><td>سفر</td><td>مسافر، مسافرت [citation:1]</td></tr>
+                        <tr><td>عشق</td><td>عاشق، معشوق [citation:1]</td></tr>
+                        <tr><td>موقع</td><td>موقعیت، مواقع [citation:1]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+            <p>در این بخش، به تمام سوالات کتاب درسی از جمله فعالیت‌های «درست و نادرست»، «درک مطلب» و «واژه‌آموزی» پاسخ داده شده است. این پاسخ‌ها بر اساس معیارهای آموزشی و محتوای کتاب درسی تهیه شده‌اند.</p>
+
+            <h3>📌 درست و نادرست (صفحه ۲۱)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. پرستوها هر سال لانه‌ای جدید برای خود می‌سازند.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> (آنها لانه‌های سال گذشته را تعمیر می‌کنند) [citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. بیشتر پرستوها به دلیل حمله پرندگان شکاری سفر خود را به سلامت به پایان نمی‌رسانند.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> (بیشتر پرستوها سفر خود را به سلامت به پایان می‌رسانند) [citation:3]</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۲۱)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. جنب و جوش پرستوها در آغاز پاییز نشانه چیست؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> نشانه آماده شدن برای کوچ کردن است. [citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. چرا بازگشت پرستوها یکی از شگفتی‌های آفرینش است؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> زیرا این پرندگان کوچک پس از سپری شدن زمان دراز و پیمودن راهی طولانی و با وجود خطرات بسیار، بدون اینکه اشتباه کنند به لانه پیشین خود باز می‌گردند. [citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. پرستوهای جوان چگونه لانه‌سازی را می‌آموزند؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> این توانایی را خداوند بزرگ در این پرستوها نهاده است و بدون داشتن معلم به آن آگاه هستند. [citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴. پرستوها در آغاز پاییز با چه مشکلی روبرو می‌شوند؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">📗 <strong>پاسخ:</strong> حشرات کمیاب می‌شوند و هوا کم‌کم سرد می‌شود. [citation:3]</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li>پرستوها در <strong>اوایل بهار</strong> از سفر باز می‌گردند. [citation:3]</li>
+                    <li>اولین کار پرستوها پس از بازگشت، پیدا کردن لانه‌های سال گذشته است. [citation:3]</li>
+                    <li>پرستوهای جوان لانه‌سازی را <strong>خودشان به عهده می‌گیرند</strong> و از والدین نمی‌آموزند. [citation:3]</li>
+                    <li>هر پرستو <strong>چهار تا شش</strong> تخم سفید می‌گذارد. [citation:3]</li>
+                    <li>پرستوها <strong>دوازده روز</strong> روی تخم‌ها می‌خوابند. [citation:3]</li>
+                    <li>جوجه‌ها پس از <strong>سه هفته</strong> به دنبال پدر و مادر پرواز می‌کنند. [citation:3]</li>
+                    <li>پرستوها در <strong>آغاز پاییز</strong> به جاهای معتدل‌تر کوچ می‌کنند. [citation:3]</li>
+                    <li><strong>کمیاب شدن حشرات</strong> و <strong>سرد شدن هوا</strong> باعث کوچ پرستوها می‌شود. [citation:3]</li>
+                    <li>پرستوها قبل از کوچ، روی بام‌ها یا سیم‌های برق جمع می‌شوند. [citation:3]</li>
+                    <li><strong>تغییرات هوا</strong> و <strong>حمله پرندگان شکاری</strong> از خطرهای سفر پرستوهاست. [citation:3]</li>
+                    <li><strong>عقاب، شاهین و قرقی</strong> از پرندگان شکاری هستند که به پرستوها حمله می‌کنند. [citation:3]</li>
+                    <li>بیشتر پرستوها سفر خود را به <strong>سلامت</strong> به پایان می‌رسانند. [citation:3]</li>
+                    <li>برخی پرستوها سال‌های <strong>پی در پی</strong> کوچ کرده و به لانه خود بازگشته‌اند. [citation:3]</li>
+                    <li>بازگشت پرستوها یکی از <strong>شگفتی‌های</strong> آفرینش است. [citation:3]</li>
+                    <li>این شگفتی نشان‌دهنده <strong>قدرت خداوند</strong> در آفرینش است. [citation:3]</li>
+                    <li><strong>«کوچ»</strong> به معنای مهاجرت است. [citation:1]</li>
+                    <li><strong>«جامه»</strong> به معنای لباس است. [citation:1]</li>
+                    <li><strong>«لطیف»</strong> به معنای نرم و ملایم است. [citation:1]</li>
+                    <li><strong>«عهده»</strong> به معنای مسئولیت است. [citation:1]</li>
+                    <li><strong>«معتدل»</strong> به معنای نه زیاد سرد و نه زیاد گرم است. [citation:1]</li>
+                    <li><strong>«ناچار»</strong> به معنای مجبور است. [citation:1]</li>
+                    <li><strong>«جنب و جوش»</strong> به معنای تلاش و فعالیت بسیار است. [citation:1]</li>
+                    <li><strong>«پی در پی»</strong> به معنای پیوسته و پشت سر هم است. [citation:1]</li>
+                    <li>مخالف <strong>«اوایل»</strong>، <strong>«اواخر»</strong> است. [citation:1]</li>
+                    <li>مخالف <strong>«طولانی»</strong>، <strong>«کوتاه»</strong> است. [citation:1]</li>
+                    <li>مخالف <strong>«دشواری»</strong>، <strong>«راحتی»</strong> است. [citation:1]</li>
+                    <li><strong>هم‌خانواده</strong> کلمه «لطیف»، «لطف» و «لطافت» است. [citation:1]</li>
+                    <li><strong>هم‌خانواده</strong> کلمه «معلوم»، «علم»، «عالم» و «معلّم» است. [citation:1]</li>
+                    <li><strong>هم‌خانواده</strong> کلمه «سفر»، «مسافر» و «مسافرت» است. [citation:1]</li>
+                    <li>هدف از این درس، آشنا شدن با <strong>شگفتی‌های آفرینش</strong> و <strong>قدرت خداوند</strong> در طبیعت است. [citation:3]</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: ۱۰ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۰ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>پرستوها در چه فصلی به محل زندگی خود باز می‌گردند؟</strong> </li>
+                    <li><strong>علت کوچ پرستوها در پاییز چیست؟</strong> </li>
+                    <li><strong>خطرهای سفر پرستوها را نام ببرید.</strong> </li>
+                    <li><strong>چرا بازگشت پرستوها یکی از شگفتی‌های آفرینش است؟</strong> </li>
+                    <li><strong>مخالف کلمه «دشواری» چیست؟</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «معلوم» را بنویسید.</strong> </li>
+                    <li><strong>پرستوهای جوان چگونه لانه‌سازی را یاد می‌گیرند؟</strong> </li>
+                    <li><strong>پرستوها چه تعداد تخم می‌گذارند؟</strong> </li>
+                    <li><strong>معنی کلمه «معتدل» چیست؟</strong> </li>
+                    <li><strong>به نظر شما، چه کسی قدرت راه‌یابی را به پرستوها داده است؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۲ (کوچ پرستوها):</strong></p>
+                <p>• <strong>موضوع:</strong> زندگی پرستوها از بهار تا پاییز و کوچ آن‌ها</p>
+                <p>• <strong>پیام درس:</strong> شگفتی‌های آفرینش در رفتار پرستوها نشانه قدرت خداوند است</p>
+                <p>• <strong>مراحل زندگی:</strong> بازگشت در بهار → تعمیر لانه → تخم‌گذاری → تغذیه جوجه‌ها → کوچ در پاییز</p>
+                <p>• <strong>کلمات مهم:</strong> کوچ، جامه، لطیف، عهده، معتدل، ناچار، شگفتی</p>
+                <p>• <strong>متضادهای مهم:</strong> اوایل/اواخر، طولانی/کوتاه، دشواری/راحتی</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> لطیف/لطف، معلوم/علم، سفر/مسافر</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

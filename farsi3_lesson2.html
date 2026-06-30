@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۲: زنگِ ورزش</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🏃 درس ۲: زنگِ ورزش</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس دوم کتاب فارسی پایه سوم با عنوان <strong>«زنگِ ورزش»</strong> به موضوع <strong>اهمیت ورزش و تمرین</strong> در زندگی می‌پردازد [citation:1]. این درس شامل بخش‌های مختلفی از جمله <strong>«بخوان و بیندیش»</strong>، تمرینات واژه‌آموزی، <strong>«بیاموز و بگو»</strong> و همچنین داستان <strong>«قصه‌ی تنگ بلور»</strong> است [citation:1][citation:2].</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>اهمیت ورزش</strong> و <strong>تمرین مداوم</strong> برای موفقیت
+                <br>• یادگیری <strong>کلمات جدید</strong> و کاربرد آنها در جمله
+                <br>• تقویت <strong>مهارت خواندن</strong> و <strong>درک مطلب</strong>
+                <br>• آشنایی با انواع <strong>مکان‌ها</strong> و کاربردهای آنها
+                <br>• آشنایی با داستان <strong>«تنگ بلور»</strong> و پیام‌های آن
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <p>ورزش، تمرین، مهارت، مسابقه، شنا، اسکی، سرماخوردگی، گرمازدگی، باستان‌شناس، موزه، فرهنگی، بهداشتی، دینی، آموزشی</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: پاسخ سوالات کتاب ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۲۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> بارانِ بهاری، نرم نرمک می‌بارید.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> [citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> برای یادگیری یک رشته‌ی ورزشی، تمرین زیاد لازم است.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong> [citation:2]</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۲۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> چگونه می‌توانی در یک رشته‌ی ورزشی مهارت پیدا کنی؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> اوّل باید رشته‌ی ورزشی مورد علاقه‌ی خود را انتخاب کنم، سپس در آن رشته، آموزش ببینم و تمرین کنم و آن ورزش را با نظم و ترتیب و پیوسته انجام دهم. [citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> کدام رشته‌ی ورزشی را بیشتر دوست داری؟ چرا؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> ورزش دو میدانی، زیرا دویدن باعث کنترل وزن می‌شود، اراده و اعتماد به نفس را تقویت می‌کند و برای سلامت قلب و ایمنی بدن نیز مفید است. [citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> چگونه می‌توانیم خوب شنا کنیم؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> باید دوره‌ی آموزشیِ شنا را زیر نظر مربّی ماهر بگذرانیم و به راهنمایی‌های او توجه کنیم و پیوسته تمرین داشته باشیم. [citation:2]</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۲۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>با دقّت به جدول نگاه کن و جاهای خالی را با کلمه‌هایِ مناسب پر کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:2]<br>
+                    <table>
+                        <tr><th>زمستان</th><th>تابستان</th></tr>
+                        <tr><td>سرما</td><td>گرما</td></tr>
+                        <tr><td>اسکی</td><td>شنا</td></tr>
+                        <tr><td>سرماخوردگی</td><td>گرمازدگی</td></tr>
+                        <tr><td>برف بازی</td><td>آب بازی</td></tr>
+                        <tr><td>بخاری</td><td>کولر</td></tr>
+                        <tr><td>چای داغ</td><td>شربت خنک</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <h3>📌 نگاه کن و بگو (صفحه ۲۳)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به تصویرها نگاه کن و درباره‌ی آنها گفت‌وگو کنید.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:2]<br>
+                    ۱- سعید مدت زیادی زیر نظر مربّی خود تمرین ورزش دو میدانی می‌کرد.<br>
+                    ۲- بالاخره روز مسابقه فرا رسید و او همراه دیگر شرکت‌کنندگان پشت خط آغاز مسابقه منتظر شنیدن صدای سوت داور شدند.<br>
+                    ۳- در مسیر مسابقه تماشاگران زیادی شرکت‌کنندگان را تشویق می‌کردند.<br>
+                    ۴- سعید در این مسابقه تلاش زیادی کرد و سرانجام نفر اول شد و پاداش مدتها تلاش و تمرین خود را گرفت.
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۲۴)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>جاهای خالی را با کلمه‌های مناسب پُر کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:2]<br>
+                    من <strong>استخر</strong> را مکانِ ورزشی می‌دانم.<br>
+                    تو <strong>مدرسه</strong> را مکانِ آموزشی می‌دانی.<br>
+                    علی <strong>محلّه</strong> را مکانِ اجتماعی می‌داند.<br>
+                    ما <strong>مسجد</strong> را مکانِ دینی می‌دانیم.<br>
+                    شما <strong>سینما</strong> را مکانِ فرهنگی می‌دانید.<br>
+                    بچّه‌ها <strong>«خانه‌ی سلامت»</strong> را مکانِ بهداشتی می‌دانند.
+                </div>
+            </div>
+
+            <h3>📌 ایستگاه اندیشه (قصه‌ی تنگ بلور)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> وقتی صنوبر از دهانه‌ی تُنگ به داخل آن نگاه کرد چه چیزهایی دید؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a9')">نمایش پاسخ</button>
+                <div id="a9" class="answer-box">📗 <strong>پاسخ:</strong> یک میز و یک تختخواب کوچک بود و یک قوری و یک سماور خیلی کوچولو روی میز. [citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> چرا صنوبر نمی‌توانست به خانه‌ی دختر تُنگ بلور برود؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a10')">نمایش پاسخ</button>
+                <div id="a10" class="answer-box">📗 <strong>پاسخ:</strong> چون خانه‌اش بسیار کوچک بود و صنوبر نمی‌توانست داخل آن برود. [citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> خانه‌ی دختر تُنگ بلور چگونه شکست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a11')">نمایش پاسخ</button>
+                <div id="a11" class="answer-box">📗 <strong>پاسخ:</strong> باد تندی وزید و تنگ بلور را انداخت و شگست. [citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴.</strong> چرا صنوبر، دختر تُنگ بلور را به موزه برد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a12')">نمایش پاسخ</button>
+                <div id="a12" class="answer-box">📗 <strong>پاسخ:</strong> تا ظرف‌ها و تنگ‌های بلوری و سفالی قدیمی را از نزدیک ببیند. [citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۵.</strong> چرا ظرف‌های سفالیِ قدیمی را در موزه نگهداری می‌کنند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a13')">نمایش پاسخ</button>
+                <div id="a13" class="answer-box">📗 <strong>پاسخ:</strong> موزه‌ها این ظرف‌ها را در شرایط خاصی نگهداری می‌کنند تا سالم بمانند و مردم برای اینکه بدانند که گذشتگان چگونه زندگی می‌کردند و چه آداب و رسومی داشتند و از چه وسیله‌هایی استفاده می‌کردند، برای بازدید به موزه‌ها می‌روند. [citation:2]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۶.</strong> چه کسانی ظرف‌های قدیمی موزه را از زیر خاک بیرون آورده‌اند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a14')">نمایش پاسخ</button>
+                <div id="a14" class="answer-box">📗 <strong>پاسخ:</strong> باستان‌شناسان آنها را از زیر خاک، بیرون آورده‌اند و در موزه‌ها به نمایش گذاشته‌اند. [citation:2]</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>ورزش، تمرین، مهارت، مسابقه، شنا، اسکی، سرماخوردگی، گرمازدگی، باستان‌شناس، موزه، فرهنگی، بهداشتی، دینی، آموزشی، استخر، مدرسه، محلّه، مسجد، سینما، خانه‌ی سلامت</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: نکته کلیدی ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس بر <strong>اهمیت ورزش و تمرین مداوم</strong> برای رسیدن به موفقیت تأکید دارد [citation:2]. همچنین دانش‌آموزان با انواع <strong>مکان‌ها</strong> (ورزشی، آموزشی، اجتماعی، دینی، فرهنگی، بهداشتی) آشنا می‌شوند و با داستان <strong>«تنگ بلور»</strong> با <strong>باستان‌شناسی</strong> و <strong>موزه</strong> آشنا می‌شوند [citation:2].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۲ (زنگِ ورزش):</strong></p>
+                <p>• <strong>موضوع:</strong> اهمیت ورزش و تمرین</p>
+                <p>• <strong>پیام درس:</strong> با تمرین و پشتکار می‌توان موفق شد</p>
+                <p>• <strong>کلمات جدید:</strong> ورزش، تمرین، مهارت، مسابقه، موزه، باستان‌شناس</p>
+                <p>• <strong>داستان:</strong> قصه‌ی تنگ بلور و آشنایی با موزه</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> چگونه می‌توانیم در یک رشته‌ی ورزشی مهارت پیدا کنیم؟</p>
+                <p><strong>۲.</strong> مکان‌های ورزشی، آموزشی، دینی، فرهنگی و بهداشتی را نام ببرید.</p>
+                <p><strong>۳.</strong> داستان «تنگ بلور» درباره‌ی چیست؟</p>
+                <p><strong>۴.</strong> باستان‌شناسان چه کاری انجام می‌دهند؟</p>
+                <p><strong>۵.</strong> چرا ظرف‌های قدیمی را در موزه نگهداری می‌کنند؟</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

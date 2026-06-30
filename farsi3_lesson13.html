@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۱۳: درس آزاد (اردبیل)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🗺️ درس ۱۳: درس آزاد (اردبیل)</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس سیزدهم کتاب فارسی پایه سوم با عنوان <strong>«درس آزاد»</strong> فرصتی است برای آشنایی با <strong>شهر اردبیل</strong> و <strong>ویژگی‌های جغرافیایی و فرهنگی</strong> آن [citation:1]. این درس به دانش‌آموزان کمک می‌کند تا با یکی از شهرهای مهم و تاریخی ایران آشنا شوند و اطلاعات خود را درباره استان‌های کشور افزایش دهند.</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>شهر اردبیل</strong> و <strong>موقعیت جغرافیایی</strong> آن
+                <br>• شناخت <strong>جاذبه‌های گردشگری</strong> و <strong>آثار تاریخی</strong> اردبیل
+                <br>• یادگیری <strong>کلمات جدید</strong> و <strong>پسوند «زار»</strong> برای اسم مکان
+                <br>• آشنایی با <strong>سوغات معروف</strong> اردبیل (عسل طبیعی سبلان)
+                <br>• آشنایی با <strong>پسوند «زار»</strong> برای ساختن اسم مکان
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس (اردبیل)</h2>
+            <div class="highlight-blue" style="line-height:2.5; font-size:1.1rem;">
+                <p>اردبیل، با واقع شدن در دامنه‌ی رشته کوه مرتفع سبلان و بارندگی در تمام فصل‌ها، یکی از مناطق سردسیر ایران است. در زمان‌های قدیم به اردبیل آرتاویل، می‌گفتند که به معنای شهر مقدس می‌باشد. مردم اردبیل به زبان ترکی آذری صحبت می‌کنند [citation:1].</p>
+                <p>یکی از ویژگی‌های استان اردبیل طبیعت زیبا و چشمه‌های آب گرم است. اردبیل از مناطق با اهمیت ایران است. این شهر دارای آثار و بناهای تاریخی و جاذبه‌های طبیعی بسیار زیادی است. از آثار تاریخی اردبیل می‌توان به دهکده‌ی آشگاه، شهر هیر، شهریور و مسجد جامع اردبیل و همچنین آرامگاه شیخ صفی الدین اردبیلی اشاره کرد [citation:1].</p>
+                <p>اردبیل جاهای دیدنی و گردشگری زیبایی مانند دریاچه‌ی شورابیل، جنگل فندقلو، گردنه‌ی حیران و پیست اسکی آلوارس دارد [citation:1].</p>
+                <p>یکی از معروف‌ترین سوغاتی‌های اردبیل، عسل طبیعی است که در دامنه‌ی کوه سبلان توسط زنبورداران زحمت‌کش تهیه شده و به سراسر جهان صادر می‌گردد [citation:1].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>اردبیل</td><td>شهری در شمال غرب ایران، مرکز استان اردبیل</td></tr>
+                        <tr><td>سبلان</td><td>کوه مرتفع و معروف در استان اردبیل</td></tr>
+                        <tr><td>سردسیر</td><td>منطقه‌ای که هوای سرد دارد</td></tr>
+                        <tr><td>آرتاویل</td><td>نام قدیم اردبیل به معنای شهر مقدس</td></tr>
+                        <tr><td>آثار تاریخی</td><td>بناها و اشیای قدیمی و ارزشمند</td></tr>
+                        <tr><td>جاذبه‌های طبیعی</td><td>مکان‌های زیبای طبیعی مانند دریاچه، جنگل، کوه</td></tr>
+                        <tr><td>شیخ صفی الدین</td><td>عرفان بزرگ و جد پادشاهان صفوی</td></tr>
+                        <tr><td>سوغات</td><td>چیزی که از سفر برای دیگران می‌آورند، یادگاری</td></tr>
+                        <tr><td>دامنه</td><td>پایین کوه، قسمت شیب‌دار کوه</td></tr>
+                        <tr><td>زنبوردار</td><td>کسی که زنبور عسل پرورش می‌دهد</td></tr>
+                        <tr><td>صادر</td><td>فرستادن کالا به کشورهای دیگر</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>سردسیر</td><td>گرمسیر </td></tr>
+                        <tr><td>قدیم</td><td>جدید </td></tr>
+                        <tr><td>طبیعی</td><td>مصنوعی </td></tr>
+                        <tr><td>بیرون</td><td>داخل </td></tr>
+                        <tr><td>زیبا</td><td>زشت </td></tr>
+                        <tr><td>مرتفع</td><td>پست، کوتاه </td></tr>
+                        <tr><td>مقدس</td><td>نامقدس </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>مقدس</td><td>قدس، تقدیس، قدسی</td></tr>
+                        <tr><td>طبیعت</td><td>طبیعی </td></tr>
+                        <tr><td>تاریخ</td><td>تاریخی، تاریخ‌دان </td></tr>
+                        <tr><td>زیارت</td><td>زائر، آرامگاه </td></tr>
+                        <tr><td>سوغات</td><td>سوغ، سوغاتی </td></tr>
+                        <tr><td>صادر</td><td>صادرات، صادرکننده </td></tr>
+                        <tr><td>باران</td><td>بارندگی، بارانی</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: کلمات با پسوند «زار» ===== -->
+        <div class="section">
+            <h2>🌸 کلمات با پسوند «زار»</h2>
+            <div class="highlight-pink">
+                <p>در این درس با پسوند <strong>«زار»</strong> آشنا می‌شویم که برای ساختن اسم مکان از کلماتی که به «الف» ختم می‌شوند، استفاده می‌شود [citation:1].</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>گلزار</td><td>جایی که گل فراوان است</td></tr>
+                        <tr><td>چمنزار</td><td>جایی که چمن فراوان است</td></tr>
+                        <tr><td>علفزار</td><td>جایی که علف فراوان است</td></tr>
+                        <tr><td>لاله‌زار</td><td>جایی که لاله فراوان است</td></tr>
+                        <tr><td>نیزار</td><td>جایی که نی فراوان است</td></tr>
+                        <tr><td>مزار</td><td>جایی که گل می‌کارند</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>💡 نکته:</strong> پسوند «زار» به معنای «جایی که چیزی فراوان است» می‌باشد و به کلماتی که به «الف» ختم می‌شوند، اضافه می‌شود [citation:1].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: پاسخ سوالات کتاب ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۹۹) [citation:1]</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> اردبیل از شهرهای گرم ایران است.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> اردبیل از مناطق سردسیر ایران است زیرا در دامنه کوه سبلان واقع شده است [citation:1].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> مسجد جامع اردبیل از جاهای دیدنی این شهر است.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong> مسجد جامع اردبیل یکی از آثار تاریخی و جاهای دیدنی این شهر است [citation:1].</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۹۹) [citation:1]</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> چرا اردبیل از مناطق سردسیر می‌باشد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> چون اردبیل در دامنه‌ی رشته کوه مرتفع سبلان قرار گرفته است و بارندگی در تمام فصل‌های سال دارد [citation:1].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> کدام ویژگی‌ها استان اردبیل را معروف کرده است؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> طبیعت زیبا و چشمه‌های آب گرم [citation:1].</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۹۹) [citation:1]</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به این عبارت‌ها توجه کن و جاهای خالی را پر کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    گلزار یعنی جایی که گل فراوان است.<br>
+                    چمنزار یعنی جایی که چمن فراوان است.<br>
+                    <strong>حالا تو بگو:</strong><br>
+                    علفزار یعنی <strong>جایی که علف فراوان است</strong>.<br>
+                    <strong>لاله‌زار</strong> یعنی جایی که لاله فراوان است [citation:1].
+                </div>
+            </div>
+
+            <h3>📌 صندلی صمیمیت (صفحه ۱۰۰) [citation:1]</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>روی صندلی صمیمیت بنشین و درباره‌ی زادگاه پدر و مادر خود صحبت کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ نمونه:</strong> <br>
+                    زادگاه پدر و مادرم، شهر اصفهان است. اصفهان یکی از شهرهای بزرگ و تاریخی ایران است که به «نصف جهان» معروف است. از جاهای دیدنی آن می‌توان به میدان نقش جهان، سی‌وسه‌پل و پل خواجو اشاره کرد. اصفهان دارای صنایع دستی معروفی مانند مینیاتور، قلم‌زنی و کاشی‌کاری است و سوغاتی‌های آن شامل گز و پولکی می‌شود [citation:1].
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>اردبیل، سبلان، سردسیر، آرتاویل، مقدس، جاذبه‌های طبیعی، دهکده، مسجد جامع، آرامگاه، شیخ صفی‌الدین، شورابیل، فندقلو، گردنه حیران، پیست اسکی، زنبوردار، صادر، عسل طبیعی، سوغات</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: آشنایی با اردبیل ===== -->
+        <div class="section">
+            <h2>🗺️ آشنایی با استان اردبیل</h2>
+            <div class="highlight-gold">
+                <p><strong>موقعیت جغرافیایی:</strong> اردبیل در شمال غربی ایران و در دامنه کوه سبلان قرار دارد.</p>
+                <p><strong>زبان مردم:</strong> مردم اردبیل به زبان ترکی آذری صحبت می‌کنند [citation:1].</p>
+                <p><strong>آب و هوا:</strong> به دلیل قرار گرفتن در دامنه کوه مرتفع و بارندگی در تمام فصل‌ها، اردبیل یکی از مناطق سردسیر ایران است [citation:1].</p>
+                <p><strong>جاذبه‌های گردشگری:</strong> دریاچه شورابیل، جنگل فندقلو، گردنه حیران، پیست اسکی آلوارس [citation:1].</p>
+                <p><strong>آثار تاریخی:</strong> دهکده آشگاه، شهر هیر، شهر یری، مسجد جامع اردبیل، آرامگاه شیخ صفی‌الدین اردبیلی [citation:1].</p>
+                <p><strong>سوغات معروف:</strong> عسل طبیعی سبلان که به سراسر جهان صادر می‌شود [citation:1].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس با معرفی <strong>شهر اردبیل</strong>، دانش‌آموزان را با <strong>ویژگی‌های جغرافیایی، تاریخی و فرهنگی</strong> یکی از استان‌های مهم ایران آشنا می‌کند. همچنین با <strong>پسوند «زار»</strong> برای ساختن اسم مکان آشنا می‌شوند و یاد می‌گیرند که هر شهر و استانی در ایران دارای ویژگی‌های منحصر‌به‌فردی است که آن را از سایر مناطق متمایز می‌کند [citation:1].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱۳ (درس آزاد - اردبیل):</strong></p>
+                <p>• <strong>موضوع:</strong> معرفی استان اردبیل</p>
+                <p>• <strong>موقعیت:</strong> شمال غرب ایران، دامنه کوه سبلان</p>
+                <p>• <strong>آب و هوا:</strong> سردسیر</p>
+                <p>• <strong>نام قدیم:</strong> آرتاویل (به معنای شهر مقدس)</p>
+                <p>• <strong>زبان:</strong> ترکی آذری</p>
+                <p>• <strong>جاذبه‌ها:</strong> دریاچه شورابیل، جنگل فندقلو، گردنه حیران</p>
+                <p>• <strong>آثار تاریخی:</strong> مسجد جامع اردبیل، آرامگاه شیخ صفی‌الدین</p>
+                <p>• <strong>سوغات:</strong> عسل طبیعی سبلان</p>
+                <p>• <strong>پسوند «زار»:</strong> گلزار، چمنزار، علفزار، لاله‌زار</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> اردبیل در دامنه کدام کوه قرار دارد؟</p>
+                <p><strong>۲.</strong> نام قدیم اردبیل چه بود و به چه معناست؟</p>
+                <p><strong>۳.</strong> کدام ویژگی‌ها استان اردبیل را معروف کرده است؟</p>
+                <p><strong>۴.</strong> معروف‌ترین سوغات اردبیل چیست؟</p>
+                <p><strong>۵.</strong> کلمه «علفزار» و «لاله‌زار» چه معنایی دارند؟</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

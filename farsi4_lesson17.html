@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۱۷: مدرسه هوشمند</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🏫 درس ۱۷: مدرسه هوشمند</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس هفدهم و آخرین کتاب فارسی پایه چهارم با عنوان <strong>«مدرسه هوشمند»</strong> به موضوع <strong>فناوری و نقش آن در آموزش</strong> می‌پردازد. این درس، دانش‌آموزان را با مفاهیم <strong>مدرسه هوشمند، تکنولوژی آموزشی و ابزارهای دیجیتال</strong> آشنا می‌کند و نشان می‌دهد که چگونه فناوری می‌تواند فرآیند یادگیری را جذاب‌تر، سریع‌تر و مؤثرتر کند. این درس به دانش‌آموزان کمک می‌کند تا با <strong>نگاه مثبت</strong> به فناوری، خود را برای آینده آماده کنند.</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفهوم <strong>مدرسه هوشمند</strong> و ویژگی‌های آن
+                <br>• شناخت نقش <strong>فناوری</strong> در بهبود فرآیند آموزش
+                <br>• آشنایی با <strong>ابزارهای آموزشی دیجیتال</strong>
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و تحلیل متن
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue" style="line-height:2.5; font-size:1.1rem;">
+                <p><strong>مدرسه هوشمند</strong></p>
+                <p>در مدرسه هوشمند، همه چیز با کمک <strong>فناوری</strong> انجام می‌شود. کلاس‌ها به <strong>تخته‌های هوشمند</strong> و <strong>رایانه‌ها</strong> مجهز هستند و دانش‌آموزان به جای نوشتن با گچ، از <strong>قلم دیجیتال</strong> استفاده می‌کنند. در این مدارس، کتاب‌های درسی به صورت <strong>دیجیتال</strong> و روی <strong>تبلت</strong>ها در دسترس هستند.</p>
+                <p>معلمان در مدارس هوشمند، از <strong>نرم‌افزارهای آموزشی</strong> برای تدریس استفاده می‌کنند. این نرم‌افزارها به دانش‌آموزان کمک می‌کنند تا مفاهیم را به صورت <strong>تعاملی</strong> و <strong>جذاب</strong> یاد بگیرند. همچنین دانش‌آموزان می‌توانند در <strong>شبکه‌های آموزشی</strong> با همکلاسی‌های خود در ارتباط باشند و از تجربیات یکدیگر استفاده کنند.</p>
+                <p>مدرسه هوشمند، نه تنها فرآیند یادگیری را <strong>آسان‌تر</strong> می‌کند، بلکه باعث <strong>صرفه‌جویی در وقت و هزینه</strong> نیز می‌شود. با استفاده از فناوری، می‌توانیم از <strong>منابع آموزشی</strong> بیشتری استفاده کنیم و به <strong>دانش جهانی</strong> دسترسی پیدا کنیم.</p>
+                <p>این درس، به دانش‌آموزان نشان می‌دهد که <strong>فناوری</strong> یک ابزار قدرتمند برای یادگیری است و با استفاده صحیح از آن، می‌توانند به موفقیت‌های بزرگتری دست یابند.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>مدرسه هوشمند</td><td>مدرسه‌ای که از فناوری برای آموزش استفاده می‌کند </td><td>فناوری</td><td>تکنولوژی </td></tr>
+                        <tr><td>تخته هوشمند</td><td>تخته‌ای که به رایانه متصل است و قابلیت نمایش دیجیتال دارد </td><td>رایانه</td><td>کامپیوتر </td></tr>
+                        <tr><td>قلم دیجیتال</td><td>قلمی که برای نوشتن روی صفحه‌های دیجیتال استفاده می‌شود </td><td>تبلت</td><td>رایانه‌ی صفحه‌ای قابل حمل </td></tr>
+                        <tr><td>نرم‌افزار آموزشی</td><td>برنامه‌های کامپیوتری که برای آموزش طراحی شده‌اند </td><td>تعاملی</td><td>تعاملی، مشارکتی </td></tr>
+                        <tr><td>شبکه آموزشی</td><td>شبکه‌ای که دانش‌آموزان و معلمان را به هم متصل می‌کند </td><td>منابع آموزشی</td><td>کتاب‌ها، فیلم‌ها، نرم‌افزارها و... </td></tr>
+                        <tr><td>صرفه‌جویی</td><td>کم‌مصرفی، بهینه‌سازی مصرف </td><td>هزینه</td><td>هزینه‌ها، مخارج </td></tr>
+                        <tr><td>دسترسی</td><td>رسیدن به چیزی، امکان استفاده </td><td>دانش جهانی</td><td>دانش و اطلاعات در سطح جهانی </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>هوشمند</td><td>غیرهوشمند </td><td>تعاملی</td><td>یک‌طرفه </td></tr>
+                        <tr><td>آسان</td><td>سخت </td><td>دسترسی</td><td>محدودیت </td></tr>
+                        <tr><td>جذاب</td><td>کسل‌کننده </td><td>دقیق</td><td>نادقیق </td></tr>
+                        <tr><td>سریع</td><td>کند </td><td>بزرگ</td><td>کوچک </td></tr>
+                        <tr><td>پر</td><td>خالی </td><td>ساده</td><td>پیچیده </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>هوشمند</td><td>هوش، هوش‌مندی </td><td>تعاملی</td><td>تعامل </td></tr>
+                        <tr><td>رایانه</td><td>رایانه‌ای </td><td>صرفه‌جویی</td><td>صرفه، جویی </td></tr>
+                        <tr><td>دسترسی</td><td>دست، رسیدن </td><td>نرم‌افزار</td><td>نرم، افزار </td></tr>
+                        <tr><td>فناوری</td><td>فنی، فن </td><td>دانش</td><td>دانشمند، دانشگاه </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۱۲۸)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. در مدارس هوشمند، کتاب‌های درسی به صورت دیجیتال در دسترس هستند.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. معلمان در مدارس هوشمند از گچ و تخته سیاه استفاده می‌کنند.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. مدرسه هوشمند باعث صرفه‌جویی در وقت و هزینه می‌شود.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۱۲۸)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. ویژگی‌های یک مدرسه هوشمند را بنویسید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">
+                    📗 <strong>پاسخ:</strong> 
+                    <br>• کلاس‌ها مجهز به <strong>تخته‌های هوشمند</strong> و <strong>رایانه‌ها</strong> هستند.
+                    <br>• دانش‌آموزان از <strong>قلم دیجیتال</strong> و <strong>تبلت</strong> استفاده می‌کنند.
+                    <br>• کتاب‌های درسی به صورت <strong>دیجیتال</strong> هستند.
+                    <br>• معلمان از <strong>نرم‌افزارهای آموزشی</strong> برای تدریس استفاده می‌کنند.
+                    <br>• دانش‌آموزان در <strong>شبکه‌های آموزشی</strong> با همکلاسی‌های خود در ارتباط هستند.
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. فناوری چگونه به بهبود فرآیند یادگیری کمک می‌کند؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> فناوری با ارائه <strong>ابزارهای تعاملی</strong> و <strong>جذاب</strong>، یادگیری را آسان‌تر و سریع‌تر می‌کند. همچنین با فراهم کردن <strong>دسترسی به منابع آموزشی گسترده</strong> و <strong>شبکه‌سازی</strong>، به دانش‌آموزان کمک می‌کند تا از تجربیات یکدیگر استفاده کنند.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. چرا مدارس هوشمند باعث صرفه‌جویی در وقت و هزینه می‌شوند؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">📗 <strong>پاسخ:</strong> زیرا با استفاده از <strong>کتاب‌های دیجیتال</strong> و <strong>منابع آنلاین</strong>، نیازی به خرید کتاب‌های کاغذی و استفاده از وسایل سنتی نیست. همچنین فرآیند یادگیری با استفاده از فناوری سریع‌تر و بهینه‌تر انجام می‌شود.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع درس:</strong> مدرسه هوشمند و نقش فناوری در آموزش.</li>
+                    <li><strong>مدرسه هوشمند</strong> یعنی مدرسه‌ای که از فناوری برای آموزش استفاده می‌کند.</li>
+                    <li><strong>تخته هوشمند</strong> یک تخته دیجیتال است که به رایانه متصل می‌شود.</li>
+                    <li><strong>قلم دیجیتال</strong> برای نوشتن روی صفحه‌های دیجیتال استفاده می‌شود.</li>
+                    <li><strong>تبلت</strong> یک رایانه قابل حمل با صفحه لمسی است.</li>
+                    <li><strong>نرم‌افزارهای آموزشی</strong> برنامه‌هایی هستند که برای آموزش طراحی شده‌اند.</li>
+                    <li><strong>یادگیری تعاملی</strong> به معنای مشارکت فعال دانش‌آموزان در فرآیند یادگیری است.</li>
+                    <li><strong>شبکه آموزشی</strong> دانش‌آموزان و معلمان را به هم متصل می‌کند.</li>
+                    <li><strong>منابع آموزشی</strong> شامل کتاب‌ها، فیلم‌ها، نرم‌افزارها و... هستند.</li>
+                    <li><strong>دانش جهانی</strong> یعنی اطلاعات و دانش در سطح جهانی.</li>
+                    <li><strong>صرفه‌جویی</strong> یعنی کم‌مصرفی و بهینه‌سازی.</li>
+                    <li>فناوری باعث <strong>آسان‌تر</strong> و <strong>جذاب‌تر</strong> شدن یادگیری می‌شود.</li>
+                    <li>مدارس هوشمند <strong>وقت و هزینه</strong> را کاهش می‌دهند.</li>
+                    <li>فناوری یک <strong>ابزار قدرتمند</strong> برای یادگیری است.</li>
+                    <li>استفاده صحیح از فناوری باعث <strong>موفقیت</strong> بیشتر می‌شود.</li>
+                    <li>متضاد <strong>هوشمند</strong>، <strong>غیرهوشمند</strong> است.</li>
+                    <li>متضاد <strong>تعاملی</strong>، <strong>یک‌طرفه</strong> است.</li>
+                    <li>متضاد <strong>آسان</strong>، <strong>سخت</strong> است.</li>
+                    <li>متضاد <strong>جذاب</strong>، <strong>کسل‌کننده</strong> است.</li>
+                    <li>هم‌خانواده <strong>هوشمند</strong>، <strong>هوش</strong> است.</li>
+                    <li>هم‌خانواده <strong>تعاملی</strong>، <strong>تعامل</strong> است.</li>
+                    <li>هم‌خانواده <strong>فناوری</strong>، <strong>فنی</strong> است.</li>
+                    <li>هم‌خانواده <strong>دانش</strong>، <strong>دانشمند</strong> است.</li>
+                    <li>مدارس هوشمند به <strong>پیشرفت</strong> آموزش کمک می‌کنند.</li>
+                    <li>مدارس هوشمند با <strong>دنیای مدرن</strong> هماهنگ هستند.</li>
+                    <li>مدارس هوشمند از <strong>تکنولوژی</strong> برای بهبود کیفیت آموزش استفاده می‌کنند.</li>
+                    <li>مدارس هوشمند <strong>خلاقیت</strong> و <strong>نوآوری</strong> را در دانش‌آموزان تقویت می‌کنند.</li>
+                    <li>در مدارس هوشمند، <strong>دسترسی به اطلاعات</strong> آسان‌تر است.</li>
+                    <li>هدف درس: آشنایی دانش‌آموزان با <strong>فناوری آموزشی</strong>.</li>
+                    <li>آینده آموزش، به سمت <strong>هوشمند شدن</strong> حرکت می‌کند.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>مدرسه هوشمند چیست؟</strong> </li>
+                    <li><strong>ویژگی‌های یک مدرسه هوشمند را بنویسید.</strong> </li>
+                    <li><strong>فناوری چگونه به بهبود فرآیند یادگیری کمک می‌کند؟</strong> </li>
+                    <li><strong>چرا مدارس هوشمند باعث صرفه‌جویی در وقت و هزینه می‌شوند؟</strong> </li>
+                    <li><strong>معنی کلمه «تخته هوشمند» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «تعاملی» را بنویسید.</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «هوشمند» را بنویسید.</strong> </li>
+                    <li><strong>قلم دیجیتال چیست و چه کاربردی دارد؟</strong> </li>
+                    <li><strong>شبکه آموزشی چه نقشی در مدرسه هوشمند دارد؟</strong> </li>
+                    <li><strong>چرا استفاده از فناوری در آموزش مهم است؟</strong> </li>
+                    <li><strong>کتاب‌های دیجیتال چه مزایایی نسبت به کتاب‌های کاغذی دارند؟</strong> </li>
+                    <li><strong>نرم‌افزارهای آموزشی چیست و چه کاربردی دارد؟</strong> </li>
+                    <li><strong>مدرسه هوشمند چگونه به دانش‌آموزان کمک می‌کند؟</strong> </li>
+                    <li><strong>آیا فناوری می‌تواند جای معلم را بگیرد؟ توضیح دهید.</strong> </li>
+                    <li><strong>چه پیامی از این درس می‌گیرید؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۱۷ (مدرسه هوشمند):</strong></p>
+                <p>• <strong>موضوع:</strong> مدرسه هوشمند و نقش فناوری در آموزش.</p>
+                <p>• <strong>ویژگی‌ها:</strong> تخته‌های هوشمند، رایانه، قلم دیجیتال، تبلت، کتاب‌های دیجیتال، نرم‌افزارهای آموزشی، شبکه‌های آموزشی.</p>
+                <p>• <strong>مزایا:</strong> یادگیری آسان‌تر، جذاب‌تر، تعاملی، صرفه‌جویی در وقت و هزینه، دسترسی به منابع جهانی.</p>
+                <p>• <strong>پیام اصلی:</strong> فناوری یک ابزار قدرتمند برای یادگیری است و با استفاده صحیح از آن، می‌توان به موفقیت‌های بزرگتری دست یافت.</p>
+                <p>• <strong>کلمات مهم:</strong> مدرسه هوشمند، فناوری، تخته هوشمند، رایانه، قلم دیجیتال، تبلت، نرم‌افزار آموزشی، تعاملی، شبکه آموزشی، صرفه‌جویی.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

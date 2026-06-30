@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی دوم | درس ۶: کوشا و نوشا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin: 15px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71 !important;
+            background: rgba(46, 204, 113, 0.2) !important;
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c !important;
+            background: rgba(231, 76, 60, 0.2) !important;
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .quiz-option.disabled:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .word-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .word-card .word {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .word-card .meaning {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .grammar-box {
+            background: rgba(155, 89, 182, 0.08);
+            border-right: 4px solid #9b59b6;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .spelling-box {
+            background: rgba(52, 152, 219, 0.08);
+            border-right: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            .quiz-option { padding: 10px 15px; font-size: 0.9rem; }
+            .word-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .word-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi2.html" class="back-btn">← بازگشت به فارسی دوم</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>🐦 درس ۶</h1>
+            <p>کوشا و نوشا</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی کامل درس ===== -->
+        <div class="section">
+            <h2>🐦 معرفی کامل درس</h2>
+            <p>درس ششم فارسی دوم با عنوان <strong>«کوشا و نوشا»</strong> داستان آموزنده‌ای دربارهٔ <strong>اهمیت کار و تلاش</strong> است. در این داستان، دو پرنده به نام‌های <strong>کوشا</strong> (به معنای پرندهٔ کوشا و پرکار) و <strong>نوشا</strong> (به معنای پرندهٔ خوش‌حال و خوش‌گذران) با هم دوست هستند . این درس به دانش‌آموزان می‌آموزد که در زندگی باید همیشه <strong>کوشا</strong> باشیم و از <strong>بازی</strong> و تفریح غافل نشویم، اما در عین حال از کار و تلاش دست نکشیم .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با اهمیت <strong>کار و تلاش</strong> در زندگی
+                <br>• یادگیری <strong>هم‌معنی‌ها</strong> و <strong>متضادها</strong> و <strong>هم‌خانواده‌ها</strong>
+                <br>• آشنایی با <strong>جمع بستن با «ان»</strong>
+                <br>• تقویت مهارت <strong>واژه‌سازی</strong> با پیشوند «نا»
+                <br>• تقویت مهارت <strong>دیکته‌نویسی</strong> با کلمات جدید
+                <br>• آشنایی با ضرب‌المثل‌های مرتبط با کار و تلاش
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue">
+                <p>روزی دو پرنده به نام‌های کوشا و نوشا با هم دوست بودند. روزی به دام افتادند و صیاد آنها را به خانه‌اش برد. کوشا فکر می‌کرد که چه راه نجاتی پیدا کند. امّا نوشا فقط می‌خواست آواز بخواند و شادی کند.</p>
+                <p>صیاد به آنها گفت: «کدام یک از شما می‌تواند برای من کار کند؟» کوشا قبول کرد و شروع به کار کرد. نوشا نپذیرفت و از کار کردن سرباز زد.</p>
+                <p>صیاد کوشا را آزاد کرد و نوشا را در قفس نگه داشت. کوشا به نوشا گفت: «<strong>کوشا باش تا نوشا باشی!</strong>» و به یاد او نام «کوشا و نوشا» ماندگار شد.</p>
+            </div>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem;">✏️ درس ششم - کوشا و نوشا</p>
+        </div>
+
+        <!-- ===== بخش 3: کلمات هم‌خانواده ===== -->
+        <div class="section">
+            <h2>🔗 کلمات هم‌خانواده</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که از یک ریشه هستند و به هم مرتبط می‌باشند</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">کوشا</div>
+                    <div class="meaning">کوشش، کوشیدن، بکوش</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نوشا</div>
+                    <div class="meaning">نوشیدن، می‌نوشید</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آزاد</div>
+                    <div class="meaning">آزادی، آزادگی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آواز</div>
+                    <div class="meaning">آوازخوان، آوازخوانی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">صیاد</div>
+                    <div class="meaning">صیادی، صیادانه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">قفس</div>
+                    <div class="meaning">قفسه، قفسی</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «کوشا» از ریشه «کوشش» است و به معنی «کسی که تلاش می‌کند» می‌باشد. «نوشا» از ریشه «نوشیدن» است و به معنی «خوش‌حال و سرزنده» است.
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: کلمات هم‌معنی (مترادف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات هم‌معنی (مترادف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی یکسان یا نزدیک به هم دارند</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">کوشا</div>
+                    <div class="meaning">تلاش‌گر، پرکار، کوشنده [citation:1]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">صیاد</div>
+                    <div class="meaning">شکارچی، دام‌گذار</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آواز</div>
+                    <div class="meaning">سرود، ترانه، نغمه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">قفس</div>
+                    <div class="meaning">بند، حبس، زندان</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نجات</div>
+                    <div class="meaning">رهایی، خلاصی</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «کوشا» یعنی «تلاش‌گر» و «پرکار». این کلمه در مقابل «تنبل» قرار دارد.
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: کلمات متضاد (مخالف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات متضاد (مخالف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی مخالف یکدیگر دارند</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">کوشا</div>
+                    <div class="meaning">≠ تنبل، سست، بی‌حال [citation:1]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نوشا</div>
+                    <div class="meaning">≠ غمگین، ناراحت، افسرده</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آزاد</div>
+                    <div class="meaning">≠ اسیر، بند، دربند [citation:1]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">قبول کردند</div>
+                    <div class="meaning">≠ قبول نکردند [citation:1]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">ناتوان</div>
+                    <div class="meaning">≠ توانا [citation:1]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">دروغ‌گو</div>
+                    <div class="meaning">≠ راست‌گو [citation:1]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نادان</div>
+                    <div class="meaning">≠ دانا [citation:1]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">خوشحال شدند</div>
+                    <div class="meaning">≠ ناراحت شدند [citation:1]</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «کوشا» یعنی «پرکار» و مخالف آن «تنبل» است. «آزاد» یعنی «رها» و مخالف آن «اسیر» است.
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: دستور زبان - جمع بستن با «ان» ===== -->
+        <div class="section">
+            <h2>📝 دستور زبان - جمع بستن با «ان»</h2>
+
+            <div class="grammar-box">
+                <h3 style="color:#9b59b6; font-size:1.1rem; margin-bottom:10px;">🔹 جمع بستن با «ان»</h3>
+                <p>در فارسی، برای جمع بستن برخی کلمات، به ویژه کلماتی که به <strong>«ه»</strong> ختم می‌شوند، از پسوند «ان» استفاده می‌کنیم :</p>
+                <br>
+                <p>• <strong>پرنده</strong> → پرندگان</p>
+                <p>• <strong>صیاد</strong> → صیادان</p>
+                <p>• <strong>آزاده</strong> → آزادگان</p>
+                <p>• <strong>کوشا</strong> → کوشایان</p>
+                <p>• <strong>دانا</strong> → دانایان</p>
+                <p>• <strong>خواننده</strong> → خوانندگان</p>
+                <p>• <strong>کارمند</strong> → کارمندان</p>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «ان» یکی از نشانه‌های جمع در فارسی است که به آخر اسم اضافه می‌شود. مثلاً «پرندگان» یعنی «چندین پرنده».
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: کلمات املایی مهم ===== -->
+        <div class="section">
+            <h2>📝 کلمات املایی مهم</h2>
+            <div class="spelling-box">
+                <h3 style="color:#3498db; font-size:1.1rem; margin-bottom:10px;">🔹 کلمات پرکاربرد و املایی درس</h3>
+                <p>این کلمات را با دقت بخوانید و بنویسید:</p>
+                <br>
+                <p>• <strong>کوشا</strong> (با «ک» و «ش» و «ا»)</p>
+                <p>• <strong>نوشا</strong> (با «ن» و «ش» و «ا»)</p>
+                <p>• <strong>صیاد</strong> (با «ص» و «ی» و «ا» و «د»)</p>
+                <p>• <strong>قفس</strong> (با «ق» و «ف» و «س»)</p>
+                <p>• <strong>آواز</strong> (با «آ» و «و» و «ز»)</p>
+                <p>• <strong>نجات</strong> (با «ن» و «ج» و «ا» و «ت»)</p>
+                <p>• <strong>آزاد</strong> (با «آ» و «ز» و «ا» و «د»)</p>
+                <p>• <strong>دام</strong> (با «د» و «ا» و «م»)</p>
+                <p>• <strong>شکار</strong> (با «ش» و «ک» و «ا» و «ر»)</p>
+                <p>• <strong>پرنده</strong> (با «پ» و «ر» و «ن» و «د» و «ه»)</p>
+            </div>
+            <div class="highlight-blue">
+                <strong>💡 نکته املایی:</strong> کلماتی مانند «صیاد» با «ص» و «ی» نوشته می‌شوند. «قفس» با «ق» و «ف» و «س» نوشته می‌شود.
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ضرب‌المثل‌های مرتبط با کار و تلاش ===== -->
+        <div class="section">
+            <h2>📝 ضرب‌المثل‌های مرتبط با کار و تلاش</h2>
+
+            <div class="grammar-box">
+                <h3 style="color:#9b59b6; font-size:1.1rem; margin-bottom:10px;">🔹 ضرب‌المثل‌های درس کوشا و نوشا</h3>
+                <p><strong>«کوشا باش تا نوشا باشی!»</strong></p>
+                <p>معنی: اگر کوشا و پرکار باشی، به آرامش و خوش‌حالی می‌رسی.</p>
+                <br>
+                <p><strong>ضرب‌المثل‌های مرتبط دیگر:</strong></p>
+                <p>• «کار نیک کردن از پر کردن است»</p>
+                <p>• «هرکه بامش بیش، برفش بیشتر»</p>
+                <p>• «کار امروز را به فردا مکن»</p>
+                <p>• «آب رفته را نتوان به جوی باز آورد»</p>
+                <p>• «قطره قطره جمع گردد، وانگهی دریا شود»</p>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «کوشا باش تا نوشا باشی» پیام اصلی این درس است و به ما یادآوری می‌کند که برای رسیدن به آرامش و موفقیت، باید تلاش کنیم.
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: جمله‌سازی با کلمات جدید ===== -->
+        <div class="section">
+            <h2>📝 جمله‌سازی با کلمات جدید</h2>
+
+            <div class="example-box">
+                <div class="label">📌 با کلمات جدید جمله بساز:</div>
+                <p>• <strong>کوشا</strong> همیشه در حال کار و تلاش بود.</p>
+                <p>• <strong>نوشا</strong> از کار کردن سرباز زد و به فکر شادی بود.</p>
+                <p>• <strong>صیاد</strong> پرنده‌ها را به دام انداخت.</p>
+                <p>• کوشا به فکر <strong>نجات</strong> خود از قفس بود.</p>
+                <p>• <strong>پرندگان</strong> در آسمان آزادانه پرواز می‌کنند.</p>
+                <p>• کوشا <strong>آزاد</strong> شد و نوشا در <strong>قفس</strong> ماند.</p>
+                <p>• کوشا به نوشا گفت: «<strong>کوشا باش تا نوشا باشی!</strong>»</p>
+                <p>• <strong>صیادان</strong> پرنده‌ها را شکار می‌کردند.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: سوالات تشریحی ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۱:</strong> دو پرنده به چه نام‌هایی بودند؟ کدام یک کوشا بود؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ جواب: دو پرنده به نام‌های کوشا و نوشا بودند. کوشا پرندهٔ کوشا و پرکار بود.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۲:</strong> صیاد از پرنده‌ها چه پرسشی کرد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ جواب: صیاد از آنها پرسید: «کدام یک از شما می‌تواند برای من کار کند؟»</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۳:</strong> نوشا به حرف صیاد چه پاسخی داد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ جواب: نوشا نپذیرفت و از کار کردن سرباز زد. [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۴:</strong> کوشا به نوشا چه گفت و چه پیامی در این جمله وجود دارد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">✅ جواب: کوشا به نوشا گفت: «کوشا باش تا نوشا باشی!» یعنی اگر کوشا باشی، به آرامش و شادی می‌رسی.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۵:</strong> «هم‌خانواده» یعنی چه؟ چند مثال از درس بزن.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">✅ جواب: هم‌خانواده یعنی کلماتی که از یک ریشه مشتق می‌شوند. مثل: کوشا=کوشش، آواز=آوازخوان. [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۶:</strong> «صیاد» یعنی چه؟ هم‌معنی آن چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">✅ جواب: صیاد یعنی شکارچی. هم‌معنی آن «دام‌گذار» است. [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۷:</strong> متضاد کلمه «آزاد» چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">✅ جواب: متضاد «آزاد»، «اسیر» است. [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۸:</strong> پایان داستان چگونه بود؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">✅ جواب: صیاد کوشا را آزاد کرد و نوشا را در قفس نگه داشت. کوشا به نوشا گفت: «کوشا باش تا نوشا باشی!» و نام «کوشا و نوشا» ماندگار شد.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: سوالات تستی ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">گزینه درست رو انتخاب کن! ✅ سبز = درست | ❌ قرمز = اشتباه</p>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۱:</strong> کدام یک از گزینه‌ها هم‌معنی «کوشا» است؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> تنبل</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> تلاش‌گر</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> سست</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> بی‌حال</div>
+                </div>
+                <div id="q1-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۲:</strong> متضاد کلمه «آزاد» چیست؟</p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> رها</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> آزادگی</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> اسیر</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> آواره</div>
+                </div>
+                <div id="q2-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۳:</strong> کدام یک از موارد زیر هم‌خانوادهٔ «کوشا» نیست؟</p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> کوشش</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> کوشیدن</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> بکوش</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> نوشا</div>
+                </div>
+                <div id="q3-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۴:</strong> پیام اصلی درس «کوشا و نوشا» چیست؟</p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> کوشا باش تا نوشا باشی</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> تنبل باش تا خوشحال باشی</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> شکارچی باش تا موفق باشی</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> همیشه شادی کن</div>
+                </div>
+                <div id="q4-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۵:</strong> «صیاد» یعنی چه؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> پرنده</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> شکارچی</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> کشاورز</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> دامپزشک</div>
+                </div>
+                <div id="q5-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 12: داستان کوتاه ===== -->
+        <div class="section">
+            <h2>📖 داستان کوتاه</h2>
+            <div class="highlight-gold">
+                <p><strong>«کوشا و نوشا»</strong></p>
+                <p>روزی دو پرنده به نام‌های کوشا و نوشا با هم دوست بودند. روزی به دام افتادند و صیاد آنها را به خانه‌اش برد. کوشا فکر می‌کرد که چه راه نجاتی پیدا کند. امّا نوشا فقط می‌خواست آواز بخواند و شادی کند.</p>
+                <p>صیاد به آنها گفت: «کدام یک از شما می‌تواند برای من کار کند؟» کوشا قبول کرد و شروع به کار کرد. نوشا نپذیرفت و از کار کردن سرباز زد. [citation:1]</p>
+                <p>صیاد کوشا را آزاد کرد و نوشا را در قفس نگه داشت. کوشا به نوشا گفت: «<strong>کوشا باش تا نوشا باشی!</strong>» و به یاد او نام «کوشا و نوشا» ماندگار شد.</p>
+                <p style="margin-top:10px;"><strong>نتیجه:</strong> در زندگی باید کوشا و پرکار باشیم تا به آرامش و موفقیت برسیم. [citation:1]</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 13: نکات مهم ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ <strong>کوشا</strong> یعنی «تلاش‌گر» و «پرکار» [citation:1]</li>
+                <li>✅ <strong>نوشا</strong> یعنی «خوش‌حال» و «سرزنده»</li>
+                <li>✅ <strong>صیاد</strong> یعنی «شکارچی» و «دام‌گذار» [citation:1]</li>
+                <li>✅ <strong>متضاد کوشا:</strong> تنبل، سست، بی‌حال [citation:1]</li>
+                <li>✅ <strong>متضاد آزاد:</strong> اسیر، دربند [citation:1]</li>
+                <li>✅ <strong>جمع با «ان»:</strong> پرندگان، صیادان، آزادگان [citation:1]</li>
+                <li>✅ پیام اصلی درس: <strong>«کوشا باش تا نوشا باشی!»</strong></li>
+                <li>✅ <strong>هم‌خانواده‌های مهم:</strong> کوشا=کوشش، صیاد=صیادی، آزاد=آزادی</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 14: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۶ (کوشا و نوشا):</strong></p>
+                <p>• <strong>موضوع:</strong> اهمیت کار و تلاش [citation:1]</p>
+                <p>• <strong>شخصیت‌ها:</strong> کوشا (پرکار)، نوشا (خوش‌گذران)، صیاد (شکارچی)</p>
+                <p>• <strong>کلمات هم‌معنی:</strong> کوشا=تلاش‌گر، صیاد=شکارچی [citation:1]</p>
+                <p>• <strong>کلمات متضاد:</strong> کوشا ≠ تنبل، آزاد ≠ اسیر [citation:1]</p>
+                <p>• <strong>کلمات هم‌خانواده:</strong> کوشا=کوشش، آزاد=آزادی</p>
+                <p>• <strong>جمع با «ان»:</strong> پرندگان، صیادان [citation:1]</p>
+                <p>• <strong>ضرب‌المثل:</strong> کوشا باش تا نوشا باشی!</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۱۰ نکته طلایی برای شب امتحان:</p>
+                <p><strong>۱.</strong> کوشا یعنی تلاش‌گر و پرکار.</p>
+                <p><strong>۲.</strong> نوشا یعنی خوش‌حال و سرزنده.</p>
+                <p><strong>۳.</strong> متضاد کوشا = تنبل.</p>
+                <p><strong>۴.</strong> متضاد آزاد = اسیر.</p>
+                <p><strong>۵.</strong> صیاد یعنی شکارچی.</p>
+                <p><strong>۶.</strong> جمع پرنده = پرندگان.</p>
+                <p><strong>۷.</strong> جمع صیاد = صیادان.</p>
+                <p><strong>۸.</strong> کوشا و نوشا دو پرنده بودند.</p>
+                <p><strong>۹.</strong> کوشا آزاد شد، نوشا در قفس ماند.</p>
+                <p><strong>۱۰.</strong> پیام درس: کوشا باش تا نوشا باشی!</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(0,200,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(0,200,0,0.2);">
+                <p style="color:#2ecc71;">📌 ۸ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> دو پرنده به چه نام‌هایی بودند؟</p>
+                <p><strong>۲.</strong> صیاد از پرنده‌ها چه پرسشی کرد؟</p>
+                <p><strong>۳.</strong> نوشا به حرف صیاد چه پاسخی داد؟</p>
+                <p><strong>۴.</strong> کوشا به نوشا چه گفت؟</p>
+                <p><strong>۵.</strong> «هم‌خانواده» یعنی چه؟ چند مثال از درس بزن.</p>
+                <p><strong>۶.</strong> «صیاد» یعنی چه؟ هم‌معنی آن چیست؟</p>
+                <p><strong>۷.</strong> متضاد کلمه «آزاد» چیست؟</p>
+                <p><strong>۸.</strong> پایان داستان چگونه بود؟</p>
+            </div>
+        </div>
+
+        <!-- ===== فایل محافظت از کپی ===== -->
+        <script src="js/protect.js"></script>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        function checkOption(element) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = container.parentElement.querySelector('.quiz-result');
+
+            if (container.classList.contains('answered')) return;
+
+            container.classList.add('answered');
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            const selectedValue = parseInt(element.dataset.value);
+
+            options.forEach(opt => {
+                const value = parseInt(opt.dataset.value);
+                if (value === correct) {
+                    opt.classList.add('correct');
+                } else if (opt === element && value !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            resultDiv.classList.add('show');
+            if (selectedValue === correct) {
+                resultDiv.className = 'quiz-result show pass';
+                resultDiv.textContent = '✅ آفرین! پاسخ درست است! 🎉';
+            } else {
+                resultDiv.className = 'quiz-result show fail';
+                resultDiv.textContent = '❌ پاسخ اشتباه! گزینه درست: ' + String.fromCharCode(64 + correct);
+            }
+        }
+
+        function resetAllQuizzes() {
+            document.querySelectorAll('.quiz-options').forEach(container => {
+                container.classList.remove('answered');
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                });
+            });
+            document.querySelectorAll('.quiz-result').forEach(el => {
+                el.className = 'quiz-result';
+                el.textContent = '';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    checkOption(this);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

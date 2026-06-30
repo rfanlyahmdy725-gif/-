@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+        .page-title {
+            text-align: center;
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin: 20px 0 10px;
+        }
+        .page-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            color: #ffd700;
+            font-size: 1.4rem;
+            margin: 30px 0 15px;
+            padding-right: 10px;
+            border-right: 4px solid #ffd700;
+        }
+        .lessons-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0 30px;
+        }
+        .lesson-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 15px 22px;
+            min-width: 140px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .lesson-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 215, 0, 0.08);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+        .lesson-card .num {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.2);
+            display: block;
+        }
+        .lesson-card .title {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+        .lesson-card .sub {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.2);
+            display: block;
+            margin-top: 3px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px auto 30px;
+            max-width: 500px;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 3px 3px 3px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: 0.4s;
+        }
+        .search-box:focus-within {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px 10px;
+            font-size: 0.95rem;
+            color: white;
+            outline: none;
+            font-family: inherit;
+        }
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+        .search-box button {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.5);
+            transition: 0.3s;
+            font-family: inherit;
+        }
+        .search-box button:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+        @media (max-width: 768px) {
+            .logo { font-size: 1.8rem; }
+            .page-title { font-size: 1.4rem; }
+            .lesson-card { padding: 10px 15px; min-width: 110px; }
+            .lesson-card .title { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="books.html?grade=3" class="back-btn">← بازگشت به کتاب‌ها</a>
+        </div>
+
+        <div class="page-title">📖 فارسی سوم دبستان</div>
+        <div class="page-subtitle">۱۷ درس | ۷ فصل</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="جستجوی نام درس..." onkeypress="if(event.key==='Enter') searchLesson()">
+                <button onclick="searchLesson()">🔍 جستجو</button>
+            </div>
+        </div>
+
+        <!-- ===== لیست درس‌های فارسی سوم ===== -->
+        <div class="section-title">📚 فهرست درس‌ها</div>
+        <div class="lessons-grid" id="darsList"></div>
+
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به <span style="color:#ffd700; opacity:0.3;">عرفان علی احمد</span> می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        // ===== لیست درس‌های فارسی سوم (بر اساس فهرست کتاب) =====
+        const darsData = [
+            { num: 1, title: 'محلهٔ ما', sub: 'فصل ۱: نهادها', link: 'farsi3_lesson1.html' },
+            { num: 2, title: 'زنگِ ورزش', sub: 'فصل ۱: نهادها', link: 'farsi3_lesson2.html' },
+            { num: 3, title: 'آسمان آبی، طبیعت پاک', sub: 'فصل ۲: بهداشت', link: 'farsi3_lesson3.html' },
+            { num: 4, title: 'آواز گنجشک', sub: 'فصل ۲: بهداشت', link: 'farsi3_lesson4.html' },
+            { num: 5, title: 'بلدرچین و برزگر', sub: 'فصل ۳: اخلاق فردی-اجتماعی', link: 'farsi3_lesson5.html' },
+            { num: 6, title: 'فداکاران', sub: 'فصل ۳: اخلاق فردی-اجتماعی', link: 'farsi3_lesson6.html' },
+            { num: 7, title: 'کار نیک', sub: 'فصل ۳: اخلاق فردی-اجتماعی', link: 'farsi3_lesson7.html' },
+            { num: 8, title: 'پیراهن بهشتی', sub: 'فصل ۴: راه زندگی', link: 'farsi3_lesson8.html' },
+            { num: 9, title: 'بوی نرگس', sub: 'فصل ۴: راه زندگی', link: 'farsi3_lesson9.html' },
+            { num: 10, title: 'یار مهربان', sub: 'فصل ۵: هنر و ادب', link: 'farsi3_lesson10.html' },
+            { num: 11, title: 'نویسندهٔ بزرگ', sub: 'فصل ۵: هنر و ادب', link: 'farsi3_lesson11.html' },
+            { num: 12, title: 'ایران عزیز', sub: 'فصل ۶: ایران من', link: 'farsi3_lesson12.html' },
+            { num: 13, title: 'درس آزاد', sub: 'فصل ۶: ایران من', link: 'farsi3_lesson13.html' },
+            { num: 14, title: 'ایران آباد', sub: 'فصل ۶: ایران من', link: 'farsi3_lesson14.html' },
+            { num: 15, title: 'دریا', sub: 'فصل ۷: طبیعت', link: 'farsi3_lesson15.html' },
+            { num: 16, title: 'اگر جنگل نباشد', sub: 'فصل ۷: طبیعت', link: 'farsi3_lesson16.html' },
+            { num: 17, title: 'چشم‌های آسمان', sub: 'فصل ۷: طبیعت', link: 'farsi3_lesson17.html' }
+        ];
+
+        const container = document.getElementById('darsList');
+
+        darsData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'lesson-card';
+            card.innerHTML = `
+                <span class="num">درس ${item.num}</span>
+                <span class="title">${item.title}</span>
+                <span class="sub">${item.sub}</span>
+            `;
+            card.onclick = () => {
+                if (item.link !== '#') {
+                    window.location.href = item.link;
+                } else {
+                    alert('🔜 این درس به زودی اضافه می‌شود.');
+                }
+            };
+            container.appendChild(card);
+        });
+
+        // ===== جستجو =====
+        function searchLesson() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!query) {
+                alert('لطفاً نام درس را وارد کنید.');
+                return;
+            }
+
+            for (let item of darsData) {
+                if (item.title.includes(query) || item.sub.includes(query)) {
+                    if (item.link !== '#') {
+                        window.location.href = item.link;
+                    } else {
+                        alert('🔜 این درس به زودی اضافه می‌شود.');
+                    }
+                    document.getElementById('searchInput').value = '';
+                    return;
+                }
+            }
+
+            alert('نتیجه‌ای یافت نشد. لطفاً عبارت دیگری جستجو کنید.');
+        }
+    </script>
+</body>
+</html>

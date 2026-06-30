@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی دوم | درس ۱: کتابخانهٔ کلاس ما</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin: 15px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71 !important;
+            background: rgba(46, 204, 113, 0.2) !important;
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c !important;
+            background: rgba(231, 76, 60, 0.2) !important;
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .quiz-option.disabled:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .word-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .word-card .word {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .word-card .meaning {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            .quiz-option {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            .word-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .word-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi2.html" class="back-btn">← بازگشت به فارسی دوم</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>📖 درس ۱</h1>
+            <p>کتابخانهٔ کلاس ما</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی کامل درس ===== -->
+        <div class="section">
+            <h2>📚 معرفی کامل درس</h2>
+            <p>درس اول فارسی دوم با عنوان <strong>«کتابخانهٔ کلاس ما»</strong> درباره <strong>اهمیت کتاب و کتابخوانی</strong> است. در این درس، دانش‌آموزان یاد می‌گیرند که چگونه با مراجعه به کتابخانه، پاسخ پرسش‌های خود را پیدا کنند و با <strong>نظم و ترتیب</strong> در گروه‌های خود به گفت‌وگو بپردازند.</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>کتابخانه</strong> و اهمیت آن
+                <br>• یادگیری <strong>هم‌معنی</strong> (مترادف) و <strong>متضاد</strong> کلمات جدید
+                <br>• تقویت مهارت <strong>گفت‌وگو</strong> و <strong>هم‌فکری</strong> در گروه
+                <br>• آشنایی با منابع اطلاعاتی مثل <strong>کتاب، مجله، رایانه و افراد دانا</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue">
+                <p>در یکی از روزهای ماه مهر، دانش‌آموزان، آرام و با نظم وارد کلاس شدند.</p>
+                <p>آموزگار پس از سلام و احوالپرسی، از بچه‌ها خواست در گروه‌های خود قرار بگیرند. سپس به آنها گفت:</p>
+                <p>«دانش‌آموزان عزیز، از شما می‌خواهم فکر کنید و بگویید چگونه می‌توانیم پاسخ پرسش‌های خود را پیدا کنیم؟»</p>
+                <p>بچه‌ها در گروه خود گفت‌وگو کردند و پیشنهاد خود را روی برگه نوشتند. نمایندهٔ هر گروه آن را با صدای بلند خواند.</p>
+                <p>گروه‌ها به <strong>رایانه، کتاب‌ها، مجله‌ها و افراد دانا</strong> اشاره کرده بودند.</p>
+            </div>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem;">✏️ درس اول - کتابخانهٔ کلاس ما</p>
+        </div>
+
+        <!-- ===== بخش 3: کلمات هم‌معنی (مترادف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات هم‌معنی (مترادف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی یکسان یا نزدیک به هم دارند</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">وارد</div>
+                    <div class="meaning">داخل</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">مفید</div>
+                    <div class="meaning">با فایده</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">گفت‌وگو</div>
+                    <div class="meaning">مشورت، هم‌فکری</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">ویژه</div>
+                    <div class="meaning">مخصوص</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">پرسش</div>
+                    <div class="meaning">سؤال</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آخر</div>
+                    <div class="meaning">پایان</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">زیبا</div>
+                    <div class="meaning">قشنگ، خوشگل</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">پیشنهاد</div>
+                    <div class="meaning">نظر</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">مناسب</div>
+                    <div class="meaning">خوب</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">فکر</div>
+                    <div class="meaning">اندیشه، نظر، عقیده</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نظم</div>
+                    <div class="meaning">ترتیب</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">گروهی</div>
+                    <div class="meaning">دسته‌جمعی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">وقتی</div>
+                    <div class="meaning">هنگامی که، زمانیکه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">دوست</div>
+                    <div class="meaning">یار، همدم، مونس</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">عزیز</div>
+                    <div class="meaning">گرامی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">احوال‌پرسی</div>
+                    <div class="meaning">با خبر شدن از حال یکدیگر</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> هم‌معنی‌ها کلماتی هستند که معنی یکسان یا نزدیک به هم دارند. مثلاً «زیبا» و «قشنگ» هر دو به یک معنی هستند.
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: کلمات متضاد ===== -->
+        <div class="section">
+            <h2>📝 کلمات متضاد (مخالف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی مخالف یکدیگر دارند</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">زیبا</div>
+                    <div class="meaning">≠ زشت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">پرسش</div>
+                    <div class="meaning">≠ پاسخ</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">مفید</div>
+                    <div class="meaning">≠ مضر</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">خیر</div>
+                    <div class="meaning">≠ بله</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">اول</div>
+                    <div class="meaning">≠ آخر</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">خوب</div>
+                    <div class="meaning">≠ بد</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">خیلی</div>
+                    <div class="meaning">≠ کمی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">درست</div>
+                    <div class="meaning">≠ نادرست، غلط</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">با نظم</div>
+                    <div class="meaning">≠ بی‌نظم</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">وارد</div>
+                    <div class="meaning">≠ خارج</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> متضادها کلماتی هستند که معنی مخالف هم دارند. مثلاً «زیبا» و «زشت» متضاد یکدیگرند.
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: جمله‌سازی با کلمات جدید ===== -->
+        <div class="section">
+            <h2>📝 جمله‌سازی با کلمات جدید</h2>
+
+            <div class="example-box">
+                <div class="label">📌 با کلمات جدید جمله بساز:</div>
+                <p>• دانش‌آموزان <strong>با نظم</strong> وارد کلاس شدند. [citation:1]</p>
+                <p>• کتاب‌ها برای ما بسیار <strong>مفید</strong> هستند. [citation:1]</p>
+                <p>• بچه‌ها در گروه خود <strong>گفت‌وگو</strong> کردند. [citation:1]</p>
+                <p>• این کتاب برای شما <strong>ویژه</strong> تهیه شده است. [citation:1]</p>
+                <p>• هر <strong>پرسشی</strong> پاسخی دارد. [citation:1]</p>
+                <p>• کتابخانهٔ کلاس ما بسیار <strong>زیبا</strong> است. [citation:1]</p>
+                <p>• هر کس <strong>پیشنهاد</strong> خود را روی برگه نوشت. [citation:1]</p>
+                <p>• این کتاب برای مطالعه <strong>مناسب</strong> است. [citation:1]</p>
+                <p>• به <strong>فکر</strong> پاسخ سؤال‌هایت باش. [citation:1]</p>
+                <p>• دانش‌آموزان <strong>گروهی</strong> به کتابخانه رفتند. [citation:1]</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: سوالات تشریحی ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۱:</strong> دانش‌آموزان در کلاس چگونه وارد شدند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ جواب: دانش‌آموزان آرام و با نظم وارد کلاس شدند. [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۲:</strong> آموزگار از دانش‌آموزان چه پرسشی کرد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ جواب: آموزگار پرسید: «چگونه می‌توانیم پاسخ پرسش‌های خود را پیدا کنیم؟» [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۳:</strong> گروه‌ها به چه منابعی برای پیدا کردن پاسخ اشاره کردند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ جواب: گروه‌ها به رایانه، کتاب‌ها، مجله‌ها و افراد دانا اشاره کردند. [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۴:</strong> «هم‌معنی» یعنی چه؟ چند مثال بزن.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">✅ جواب: هم‌معنی یعنی کلماتی که معنی یکسان دارند. مثل: زیبا = قشنگ، گفت‌وگو = مشورت. [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۵:</strong> «متضاد» یعنی چه؟ چند مثال بزن.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">✅ جواب: متضاد یعنی کلماتی که معنی مخالف هم دارند. مثل: زیبا ≠ زشت، مفید ≠ مضر. [citation:1]</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: سوالات تستی ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">گزینه درست رو انتخاب کن! ✅ سبز = درست | ❌ قرمز = اشتباه</p>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۱:</strong> هم‌معنی کلمه «وارد» چیست؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> خارج</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> داخل</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> بیرون</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> دور</div>
+                </div>
+                <div id="q1-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۲:</strong> متضاد کلمه «زیبا» چیست؟</p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> قشنگ</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> خوشگل</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> زشت</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> خوب</div>
+                </div>
+                <div id="q2-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۳:</strong> کلمه «گفت‌وگو» با کدام کلمه هم‌معنی است؟</p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> دعوا</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> سکوت</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> بازی</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> مشورت</div>
+                </div>
+                <div id="q3-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۴:</strong> متضاد کلمه «مفید» چیست؟</p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> مضر</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> خوب</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> عالی</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> مفید</div>
+                </div>
+                <div id="q4-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۵:</strong> دانش‌آموزان برای پیدا کردن پاسخ به کدام منابع اشاره کردند؟</p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> فقط کتاب‌ها</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> فقط رایانه</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> فقط مجله‌ها</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> کتاب، مجله، رایانه و افراد دانا</div>
+                </div>
+                <div id="q5-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 8: داستان کوتاه ===== -->
+        <div class="section">
+            <h2>📖 داستان کوتاه</h2>
+            <div class="highlight-gold">
+                <p><strong>«کتابخانهٔ کلاس ما»</strong></p>
+                <p>یک روز، آموزگار از دانش‌آموزان پرسید: «چگونه می‌توانیم پاسخ پرسش‌های خود را پیدا کنیم؟» بچه‌ها در گروه‌های خود نشستند و به گفت‌وگو پرداختند. هر گروه پیشنهاد خود را روی برگه نوشت. گروه اول گفت: «ما می‌توانیم از کتاب‌ها کمک بگیریم.» گروه دوم گفت: «رایانه هم خیلی مفید است.» گروه سوم گفت: «مجله‌ها اطلاعات خوبی دارند.» و گروه چهارم گفت: «افراد دانا هم می‌توانند به ما کمک کنند.»</p>
+                <p>آموزگار از پاسخ‌های خوب آنها خوشحال شد و گفت: «آفرین! شما یاد گرفتید که برای پیدا کردن پاسخ، از منابع مختلف استفاده کنید.»</p>
+                <p style="margin-top:10px;"><strong>نتیجه:</strong> کتابخانه و منابع اطلاعاتی به ما کمک می‌کنند تا پاسخ سؤال‌های خود را پیدا کنیم.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: نکات مهم ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ <strong>کتابخانه</strong> جای خوبی برای پیدا کردن اطلاعات است. [citation:1]</li>
+                <li>✅ <strong>هم‌معنی (مترادف)</strong> یعنی کلماتی که معنی یکسان دارند. [citation:1]</li>
+                <li>✅ <strong>متضاد</strong> یعنی کلماتی که معنی مخالف هم دارند. [citation:1]</li>
+                <li>✅ برای پیدا کردن پاسخ پرسش‌ها می‌توانیم از <strong>کتاب، مجله، رایانه و افراد دانا</strong> کمک بگیریم. [citation:1]</li>
+                <li>✅ <strong>نظم و ترتیب</strong> در کلاس و کتابخانه بسیار مهم است. [citation:1]</li>
+                <li>✅ <strong>گفت‌وگو و هم‌فکری</strong> با دیگران به یادگیری بهتر کمک می‌کند. [citation:1]</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 10: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱ (کتابخانهٔ کلاس ما):</strong></p>
+                <p>• <strong>موضوع:</strong> اهمیت کتابخانه و منابع اطلاعاتی</p>
+                <p>• <strong>کلمات هم‌معنی:</strong> وارد=داخل، مفید=با فایده، گفت‌وگو=مشورت</p>
+                <p>• <strong>کلمات متضاد:</strong> زیبا ≠ زشت، مفید ≠ مضر، وارد ≠ خارج</p>
+                <p>• <strong>منابع اطلاعاتی:</strong> کتاب، مجله، رایانه، افراد دانا</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۱۰ نکته طلایی برای شب امتحان:</p>
+                <p><strong>۱.</strong> کتابخانه جای پیدا کردن اطلاعات است.</p>
+                <p><strong>۲.</strong> هم‌معنی یعنی کلمات با معنی یکسان.</p>
+                <p><strong>۳.</strong> متضاد یعنی کلمات با معنی مخالف.</p>
+                <p><strong>۴.</strong> وارد = داخل (هم‌معنی).</p>
+                <p><strong>۵.</strong> زیبا ≠ زشت (متضاد).</p>
+                <p><strong>۶.</strong> مفید ≠ مضر (متضاد).</p>
+                <p><strong>۷.</strong> گفت‌وگو = مشورت (هم‌معنی).</p>
+                <p><strong>۸.</strong> منابع اطلاعاتی: کتاب، مجله، رایانه.</p>
+                <p><strong>۹.</strong> نظم در کلاس و کتابخانه مهم است.</p>
+                <p><strong>۱۰.</strong> هم‌فکری با دیگران به یادگیری کمک می‌کند.</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(0,200,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(0,200,0,0.2);">
+                <p style="color:#2ecc71;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> دانش‌آموزان در کلاس چگونه وارد شدند؟</p>
+                <p><strong>۲.</strong> آموزگار از دانش‌آموزان چه پرسشی کرد؟</p>
+                <p><strong>۳.</strong> گروه‌ها به چه منابعی اشاره کردند؟</p>
+                <p><strong>۴.</strong> «هم‌معنی» یعنی چه؟ چند مثال بزن.</p>
+                <p><strong>۵.</strong> «متضاد» یعنی چه؟ چند مثال بزن.</p>
+            </div>
+        </div>
+
+        <!-- ===== فایل محافظت از کپی ===== -->
+        <script src="js/protect.js"></script>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        function checkOption(element) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = container.parentElement.querySelector('.quiz-result');
+
+            if (container.classList.contains('answered')) return;
+
+            container.classList.add('answered');
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            const selectedValue = parseInt(element.dataset.value);
+
+            options.forEach(opt => {
+                const value = parseInt(opt.dataset.value);
+                if (value === correct) {
+                    opt.classList.add('correct');
+                } else if (opt === element && value !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            resultDiv.classList.add('show');
+            if (selectedValue === correct) {
+                resultDiv.className = 'quiz-result show pass';
+                resultDiv.textContent = '✅ آفرین! پاسخ درست است! 🎉';
+            } else {
+                resultDiv.className = 'quiz-result show fail';
+                resultDiv.textContent = '❌ پاسخ اشتباه! گزینه درست: ' + String.fromCharCode(64 + correct);
+            }
+        }
+
+        function resetAllQuizzes() {
+            document.querySelectorAll('.quiz-options').forEach(container => {
+                container.classList.remove('answered');
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                });
+            });
+            document.querySelectorAll('.quiz-result').forEach(el => {
+                el.className = 'quiz-result';
+                el.textContent = '';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    checkOption(this);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

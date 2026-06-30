@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی اول</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+        @keyframes slowGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+        @keyframes slowColorShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+        .page-title {
+            text-align: center;
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin: 20px 0 10px;
+        }
+        .page-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            color: #ffd700;
+            font-size: 1.4rem;
+            margin: 30px 0 15px;
+            padding-right: 10px;
+            border-right: 4px solid #ffd700;
+        }
+        .lessons-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0 30px;
+        }
+        .lesson-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 15px 22px;
+            min-width: 110px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .lesson-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 215, 0, 0.08);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+        .lesson-card .num {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.2);
+            display: block;
+        }
+        .lesson-card .title {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+        .lesson-card .sub {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.2);
+            display: block;
+            margin-top: 3px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px auto 30px;
+            max-width: 500px;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 3px 3px 3px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: 0.4s;
+        }
+        .search-box:focus-within {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px 10px;
+            font-size: 0.95rem;
+            color: white;
+            outline: none;
+            font-family: inherit;
+        }
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+        .search-box button {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.5);
+            transition: 0.3s;
+            font-family: inherit;
+        }
+        .search-box button:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+            .page-title {
+                font-size: 1.4rem;
+            }
+            .lesson-card {
+                padding: 10px 15px;
+                min-width: 80px;
+            }
+            .lesson-card .title {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="books.html?grade=1" class="back-btn">← بازگشت به کتاب‌ها</a>
+        </div>
+
+        <div class="page-title">📖 فارسی اول دبستان</div>
+        <div class="page-subtitle">۳۲ درس | ۱۰ نگاره + ۲۲ حرف الفبا</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="جستجوی حرف یا نگاره..." onkeypress="if(event.key==='Enter') searchLesson()">
+                <button onclick="searchLesson()">🔍 جستجو</button>
+            </div>
+        </div>
+
+        <!-- ===== نگاره‌ها ===== -->
+        <div class="section-title">🖼️ نگاره‌ها (۱۰)</div>
+        <div class="lessons-grid" id="negarehList"></div>
+
+        <!-- ===== حروف ===== -->
+        <div class="section-title">✏️ حروف الفبا (۲۲)</div>
+        <div class="lessons-grid" id="harfList"></div>
+
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به <span style="color:#ffd700; opacity:0.3;">عرفان علی احمد</span> می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        // ===== لیست نگاره‌ها =====
+        const negarehData = [
+            { num: 1, title: 'به خانهٔ ما خوش آمدی', sub: 'خدای مهربان', link: 'farsi1_negareh1.html' },
+            { num: 2, title: 'بچه‌ها، آماده!', sub: 'آماده‌سازی', link: 'farsi1_negareh2.html' },
+            { num: 3, title: 'یک و دو و سه، راه مدرسه', sub: 'آماده‌سازی', link: 'farsi1_negareh3.html' },
+            { num: 4, title: 'به مدرسه رسیدیم', sub: 'راه مدرسه', link: 'farsi1_negareh4.html' },
+            { num: 5, title: 'از کلاس ما چه خبر؟', sub: 'آماده‌سازی', link: 'farsi1_negareh5.html' },
+            { num: 6, title: 'بازی، بازی، تماشا', sub: 'آماده‌سازی', link: 'farsi1_negareh6.html' },
+            { num: 7, title: 'به به چه روستایی!', sub: 'سبز و سبز و سبز', link: 'farsi1_negareh7.html' },
+            { num: 8, title: 'چه دنیای قشنگ‌ای!', sub: 'آماده‌سازی', link: 'farsi1_negareh8.html' },
+            { num: 9, title: 'در مسجد محلّه', sub: 'آماده‌سازی', link: 'farsi1_negareh9.html' },
+            { num: 10, title: 'نوروز در خانهٔ ما', sub: 'انار', link: 'farsi1_negareh10.html' }
+        ];
+
+        // ===== لیست حروف =====
+        const harfData = [
+            { num: 1, harf: 'اَ', link: 'farsi1_lesson1.html' },
+            { num: 2, harf: 'ب', link: 'farsi1_lesson2.html' },
+            { num: 3, harf: 'پ', link: 'farsi1_lesson3.html' },
+            { num: 4, harf: 'ت', link: 'farsi1_lesson4.html' },
+            { num: 5, harf: 'ث', link: 'farsi1_lesson5.html' },
+            { num: 6, harf: 'ج', link: 'farsi1_lesson6.html' },
+            { num: 7, harf: 'چ', link: 'farsi1_lesson7.html' },
+            { num: 8, harf: 'ح', link: 'farsi1_lesson8.html' },
+            { num: 9, harf: 'خ', link: 'farsi1_lesson9.html' },
+            { num: 10, harf: 'د', link: 'farsi1_lesson10.html' },
+            { num: 11, harf: 'ذ', link: 'farsi1_lesson11.html' },
+            { num: 12, harf: 'ر', link: 'farsi1_lesson12.html' },
+            { num: 13, harf: 'ز', link: 'farsi1_lesson13.html' },
+            { num: 14, harf: 'ژ', link: 'farsi1_lesson14.html' },
+            { num: 15, harf: 'س', link: 'farsi1_lesson15.html' },
+            { num: 16, harf: 'ش', link: 'farsi1_lesson16.html' },
+            { num: 17, harf: 'ص', link: 'farsi1_lesson17.html' },
+            { num: 18, harf: 'ض', link: 'farsi1_lesson18.html' },
+            { num: 19, harf: 'ط', link: 'farsi1_lesson19.html' },
+            { num: 20, harf: 'ظ', link: 'farsi1_lesson20.html' },
+            { num: 21, harf: 'ع', link: 'farsi1_lesson21.html' },
+            { num: 22, harf: 'غ', link: 'farsi1_lesson22.html' },
+            { num: 23, harf: 'ف', link: 'farsi1_lesson23.html' },
+            { num: 24, harf: 'ق', link: 'farsi1_lesson24.html' },
+            { num: 25, harf: 'ک', link: 'farsi1_lesson25.html' },
+            { num: 26, harf: 'گ', link: 'farsi1_lesson26.html' },
+            { num: 27, harf: 'ل', link: 'farsi1_lesson27.html' },
+            { num: 28, harf: 'م', link: 'farsi1_lesson28.html' },
+            { num: 29, harf: 'ن', link: 'farsi1_lesson29.html' },
+            { num: 30, harf: 'و', link: 'farsi1_lesson30.html' },
+            { num: 31, harf: 'ه', link: 'farsi1_lesson31.html' },
+            { num: 32, harf: 'ی', link: 'farsi1_lesson32.html' }
+        ];
+
+        // ===== رندر نگاره‌ها =====
+        const negarehContainer = document.getElementById('negarehList');
+        negarehData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'lesson-card';
+            card.innerHTML = `
+                <span class="num">نگاره ${item.num}</span>
+                <span class="title">${item.title}</span>
+                <span class="sub">${item.sub}</span>
+            `;
+            card.onclick = () => {
+                if (item.link !== '#') {
+                    window.location.href = item.link;
+                } else {
+                    alert('🔜 این نگاره به زودی اضافه می‌شود.');
+                }
+            };
+            negarehContainer.appendChild(card);
+        });
+
+        // ===== رندر حروف =====
+        const harfContainer = document.getElementById('harfList');
+        harfData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'lesson-card';
+            card.innerHTML = `
+                <span class="num">درس ${item.num}</span>
+                <span class="title">${item.harf}</span>
+                <span class="sub">✏️ حرف الفبا</span>
+            `;
+            card.onclick = () => {
+                if (item.link !== '#') {
+                    window.location.href = item.link;
+                } else {
+                    alert('🔜 این حرف به زودی اضافه می‌شود.');
+                }
+            };
+            harfContainer.appendChild(card);
+        });
+
+        // ===== جستجو =====
+        function searchLesson() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!query) {
+                alert('لطفاً نام حرف یا نگاره را وارد کنید.');
+                return;
+            }
+
+            // جستجو در نگاره‌ها
+            for (let item of negarehData) {
+                if (item.title.includes(query) || item.sub.includes(query)) {
+                    if (item.link !== '#') {
+                        window.location.href = item.link;
+                    } else {
+                        alert('🔜 این نگاره به زودی اضافه می‌شود.');
+                    }
+                    document.getElementById('searchInput').value = '';
+                    return;
+                }
+            }
+
+            // جستجو در حروف
+            for (let item of harfData) {
+                if (item.harf === query || item.harf.includes(query) || query.includes(item.harf)) {
+                    if (item.link !== '#') {
+                        window.location.href = item.link;
+                    } else {
+                        alert('🔜 این حرف به زودی اضافه می‌شود.');
+                    }
+                    document.getElementById('searchInput').value = '';
+                    return;
+                }
+            }
+
+            alert('نتیجه‌ای یافت نشد. لطفاً عبارت دیگری جستجو کنید.');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۵: بلدرچین و برزگر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🐦 درس ۵: بلدرچین و برزگر</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس پنجم کتاب فارسی پایه سوم با عنوان <strong>«بلدرچین و برزگر»</strong> یک داستان تمثیلی زیبا است که به موضوع <strong>اتکا به خود</strong> و <strong>نتیجه‌نگرفتن از اتکا به دیگران</strong> می‌پردازد [citation:1][citation:2]. این داستان درباره دو بلدرچین است که در کشتزاری زندگی می‌کنند و با شنیدن تصمیم برزگر برای درو کردن محصول، مجبور به ترک لانه خود می‌شوند [citation:2].</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفهوم <strong>اتکا به خود</strong> و <strong>خودباوری</strong>
+                <br>• یادگیری <strong>ضرب‌المثل‌های مرتبط</strong> با خوداتکایی
+                <br>• آشنایی با <strong>کلمات هم‌آوا</strong> و <strong>تفاوت معنی آنها</strong>
+                <br>• تقویت <strong>مهارت خواندن</strong> و <strong>درک مطلب</strong>
+                <br>• آشنایی با <strong>زمان حال</strong> در جمله‌های فارسی
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📝 متن کامل درس</h2>
+            <div class="highlight-blue">
+                <p>دو بلدرچین با جوجه‌های خود در کشتزاری زندگی می‌کردند. روزها به دنبال غذا به صحرا می‌رفتند و شب‌ها به لانه‌ی خود برمی‌گشتند [citation:2].</p>
+                <p>شبی جوجه‌ها به پدر و مادر خود گفتند: «امروز صاحب کشتزار، پسرش را نزد همسایه‌ها فرستاد تا از آنها بخواهد که فردا برای درو، به کمک آنها بیایند.» [citation:2]</p>
+                <p>یکی از جوجه‌ها با نگرانی گفت: «اگر فردا این کشتزار را درو کنند، چه کنیم؟» [citation:2]</p>
+                <p>مادر جوجه‌ها گفت: «نترس! فردا کسی برای درو نخواهد آمد و لانه‌ی ما خراب نخواهد شد.» [citation:2]</p>
+                <p>شب دوم، جوجه‌ها گفتند: «امروز هر چه برزگر و پسرش به انتظار نشستند، کسی نیامد. برزگر، پسر را نزد خویشان خود فرستاد که خواهش کند که فردا به کمک آنها بیایند و با هم، کشتزار را درو کنند.» [citation:2]</p>
+                <p>پدر جوجه‌ها گفت: «نترسید! فردا هم کسی نخواهد آمد و آشیانه‌ی ما، بر جا خواهد ماند.» [citation:2]</p>
+                <p>شب سوم، جوجه‌ها گفتند: «خویشان برزگر هم برای کمک به او نیامدند. امروز شنیدیم که برزگر به پسرش می‌گفت که دیگر نباید به انتظار این و آن بمانیم؛ باید داس‌ها را تیز کنیم و فردا خودمان کشتزار را درو کنیم.» [citation:2]</p>
+                <p>پدر و مادر جوجه‌ها به هم نگاه کردند و گفتند: «دیگر، جای ماندن نیست. فردا لانه‌ی ما خراب می‌شود. باید هر چه زودتر به فکر آشیانه‌ی دیگری باشیم.» [citation:2]</p>
+                <p>جوجه‌ها تعجّب کردند و از آنها، دلیلش را پرسیدند.</p>
+                <p>مادر گفت: «تا وقتی که دهقان به امید دیگران نشسته بود، برای ما خطری نبود و ما هم نگران نبودیم؛ امّا وقتی شنیدیم او تصمیم گرفته است خودش کار را انجام دهد؛ فهمیدیم که اینجا دیگر جای ماندنِ ما نیست.» [citation:2]</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <p><strong>کشتزار:</strong> زمین زراعتی، مزرعه [citation:2]</p>
+                <p><strong>برزگر:</strong> کشاورز، دهقان [citation:2]</p>
+                <p><strong>درو:</strong> درو کردن گندم یا جو [citation:2]</p>
+                <p><strong>خویشان:</strong> فامیل‌ها، بستگان [citation:2]</p>
+                <p><strong>آشیانه:</strong> لانه، جای زندگی پرندگان [citation:2]</p>
+                <p><strong>به انتظار نشستن:</strong> چشم به راه بودن</p>
+                <p><strong>داس:</strong> ابزار برش برای درو کردن گندم</p>
+                <p><strong>تعجّب:</strong> شگفت‌زدگی</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>روز</td><td>شب [citation:2]</td></tr>
+                        <tr><td>امید</td><td>ناامیدی</td></tr>
+                        <tr><td>خطر</td><td>امنیت</td></tr>
+                        <tr><td>خوشحال</td><td>ناراحت</td></tr>
+                        <tr><td>آمدن</td><td>رفتن</td></tr>
+                        <tr><td>نترس</td><td>بترس</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌آوا (کلمات با تلفظ یکسان و معنی متفاوت) ===== -->
+        <div class="section">
+            <h2>🔊 هم‌آوا (کلمات با تلفظ یکسان و معنی متفاوت)</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>شش</td><td>عدد ۶</td></tr>
+                        <tr><td>شُش</td><td>دستگاه تنفسی</td></tr>
+                        <tr><td>گل</td><td>گُل (گل رُز)</td></tr>
+                        <tr><td>گِل</td><td>مخلوط آب و خاک</td></tr>
+                        <tr><td>سم</td><td>سَم (زَهر)</td></tr>
+                        <tr><td>سُم</td><td>پوشش دست یا پای چهارپایان</td></tr>
+                    </tbody>
+                </table>
+                <p>نکته: <strong>شکر</strong> (شکر خدا و شکر شیرین) و <strong>کرم</strong> (کرم پوست و کرم خاکی) نیز از کلمات هم‌آوا هستند که در این درس به آنها اشاره شده است [citation:3].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: پاسخ سوالات کتاب ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۴۷)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> صاحب کشتزار می‌خواست لانه‌ی بلدرچین‌ها را خراب کند.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> [citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> وقتی قرار شد همسایه‌ها به کمک دهقان بیایند، بلدرچین‌ها به فکر پیدا کردن آشیانه‌ی جدید، افتادند.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> [citation:3]</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۴۸)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> چرا زمانی که برزگر تصمیم گرفت خودش کشتزار را درو کند، بلدرچین‌ها فهمیدند که باید از آنجا بروند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> چون فهمیدند که برزگر دیگر به امید دیگران نیست و تصمیم گرفته خودش کار را انجام دهد و فردا حتماً این کار را خواهد کرد، پس متوجّه شدند که باید آنجا را ترک کنند [citation:2][citation:3].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> آیا تاکنون برای انجام کارهایت به امید دیگران بوده‌ای؟ سرانجام چه شد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> بله، وقتی برای کارم به امید دیگران بودم، کارم بسیار با تأخیر انجام شده ولی وقتی خودم تصمیم به انجام آن گرفتم خیلی فوری و در زمان مناسب انجامش دادم [citation:3].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> آیا می‌توانی ضرب‌المثلی مناسب متن درس بگویی؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> بله، «هر کس به امید همسایه نشیند، گرسنه می‌خوابد» یا «کس نخارد پشت من، جز ناخن انگشت من» [citation:3].</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۴۸)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به این جمله‌ها توجّه کن و کلمات هم‌آوا را تشخیص بده.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    • شش، شش ← <strong>شِش</strong> (عدد ۶)، <strong>شُش</strong> (دستگاه تنفسی) [citation:3]<br>
+                    • گل، گل ← <strong>گُل</strong> (مثل گل رُز)، <strong>گِل</strong> (مخلوط آب و خاک) [citation:3]<br>
+                    • سم، سم ← <strong>سَم</strong> (زَهر)، <strong>سُم</strong> (پوشش دست یا پای چهارپایان) [citation:3]
+                </div>
+            </div>
+
+            <h3>📌 نگاه کن و بگو (صفحه ۴۹)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به تصویرها نگاه کن و درباره‌ی آنها گفت‌وگو کنید.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    ۱- روزی مورچه‌ای در مسیر خانه‌اش دانه‌ای بزرگ پیدا می‌کند [citation:3].<br>
+                    ۲- تصمیم می‌گیرد دانه را با خود به لانه ببرد. دانه را برمی‌دارد و برای رسیدن به لانه شروع به بالا رفتن از دیوار می‌کند [citation:3].<br>
+                    ۳- چون دانه سنگین و بزرگ بود، در بین راه از دستش رها می‌شود و به پایین سقوط می‌کند [citation:3].<br>
+                    ۴- مورچه از تصمیم خود منصرف نمی‌شود و خود را به دانه می‌رساند [citation:3].<br>
+                    ۵- برای بار دوم آن را برمی‌دارد و محکم نگه می‌دارد و شروع به بالا رفتن از دیوار می‌کند [citation:3].<br>
+                    ۶- مورچه امیدوار و سخت‌کوش موفّق می‌شود و دانه را به بالای دیوار می‌رساند و به سمت لانه حرکت می‌کند [citation:3].
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۴۹)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به متن زیر دقت کن و بگو: الآن مشغول انجام چه کاری هستی؟</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">
+                    📗 <strong>پاسخ:</strong> الآن من مشغول خواندن درس پنجم کتاب فارسی سوم و پاسخ دادن به پرسش‌های درس هستم، سعی می‌کنم خوب یاد بگیرم و مطالب را خوب بفهمم و به حافظه‌ام بسپارم [citation:3].
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>کشتزار، برزگر، بلدرچین، صحرا، خویشان، آشیانه، درو، داس، انتظار، نگران، امید، تعجّب، تصمیم، مزرعه، گرسنه، کمک، لانه، ترک، خواهش، تیز کردن، خوشحال، ناراحت، خطر، امنیت، شِش، شُش، گُل، گِل، سَم، سُم</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ضرب‌المثل‌های مرتبط ===== -->
+        <div class="section">
+            <h2>📌 ضرب‌المثل‌های مرتبط با درس</h2>
+            <div class="highlight-gold">
+                <p>• «هر کس به امید همسایه نشیند، گرسنه می‌خوابد» [citation:3]</p>
+                <p>• «کس نخارد پشت من، جز ناخن انگشت من» [citation:3]</p>
+                <p>• «توکل بر خدا و جهد بر خود»</p>
+                <p>• «پشت به دریا نکن، سعی خود را بکن»</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این داستان تمثیلی به ما می‌آموزد که <strong>اتکا به دیگران</strong> و چشم‌داشتن به کمک آن‌ها، همیشه مطمئن نیست و بهترین راه برای موفقیت، <strong>اتکا به خود</strong> و <strong>تلاش شخصی</strong> است [citation:2][citation:3].</p>
+                <p>تا زمانی که برزگر به امید کمک دیگران بود، خطری برای لانه بلدرچین‌ها وجود نداشت؛ اما وقتی تصمیم گرفت خودش دست به کار شود، بلدرچین‌ها فهمیدند که باید لانه را ترک کنند [citation:2].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۵ (بلدرچین و برزگر):</strong></p>
+                <p>• <strong>موضوع:</strong> داستان تمثیلی درباره اتکا به خود</p>
+                <p>• <strong>شخصیت‌های اصلی:</strong> بلدرچین‌ها و برزگر</p>
+                <p>• <strong>پیام درس:</strong> نباید به امید دیگران نشست؛ باید خودت کار را انجام دهی</p>
+                <p>• <strong>ضرب‌المثل‌ها:</strong> «هر کس به امید همسایه نشیند، گرسنه می‌خوابد» و «کس نخارد پشت من، جز ناخن انگشت من»</p>
+                <p>• <strong>هم‌آواها:</strong> شش/شُش، گل/گِل، سم/سُم</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> چرا زمانی که برزگر تصمیم گرفت خودش کشتزار را درو کند، بلدرچین‌ها فهمیدند که باید از آنجا بروند؟</p>
+                <p><strong>۲.</strong> یک ضرب‌المثل مناسب با این درس بگو.</p>
+                <p><strong>۳.</strong> تفاوت معنی کلمات «شش» و «شُش» چیست؟</p>
+                <p><strong>۴.</strong> کلمات «گل» و «گِل» چه تفاوتی با هم دارند؟</p>
+                <p><strong>۵.</strong> پیام اصلی این درس چیست؟</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

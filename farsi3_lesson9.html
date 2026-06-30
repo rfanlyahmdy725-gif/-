@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۹: بوی نرگس</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🌼 درس ۹: بوی نرگس</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس نهم کتاب فارسی پایه سوم با عنوان <strong>«بوی نرگس»</strong> به موضوع <strong>انتظار فرج و امام زمان (عج)</strong> می‌پردازد و با زبانی شاعرانه و دلنشین، مفاهیم عمیق مذهبی را به دانش‌آموزان آموزش می‌دهد . این درس شامل بخش‌های مختلفی از جمله شعر «بوی نرگس»، «حوض فیروزه‌ای» و «مَثَل» است که هر کدام پیام‌های ارزشمندی دارند .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفهوم <strong>انتظار فرج</strong> و <strong>امام زمان (عج)</strong>
+                <br>• یادگیری <strong>کلمات جدید</strong> و کاربرد آنها در جمله
+                <br>• آشنایی با <strong>کلمات هم‌خانواده</strong> و <strong>متضاد</strong>
+                <br>• یادگیری <strong>کلمات مرکب با «دل»</strong> (دلنشین، دلخواه، دلنواز، دلگیر، دلخور)
+                <br>• آشنایی با مفهوم <strong>جمله</strong> و <strong>معنی کامل</strong> در جمله‌ها
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: شعر بوی نرگس ===== -->
+        <div class="section">
+            <h2>📜 شعر بوی نرگس</h2>
+            <div class="highlight-blue" style="text-align:center; line-height:2.5; font-size:1.1rem;">
+                <p>ای بهترین صدا! ای زیباترین دیدنی!</p>
+                <p>ای خوشبوترین، ای عزیزترین غایب!</p>
+                <p>بیا که دیده‌ی ما، روشنِ فروغ تو باد</p>
+                <p>بیا که دل، رمیده از این کوچه‌های غبار</p>
+                <p>بیا که خانه‌ی ما، منتظر قدم‌های توست</p>
+                <p>بیا که بوی نرگس، هوای بهار شود</p>
+            </div>
+            <div class="highlight-gold">
+                <p><strong>معنی ابیات شعر:</strong></p>
+                <p>• <strong>ای بهترین صدا! ای زیباترین دیدنی!</strong> → ای کسی که صدایت از همه خوش‌تر و دیدنت از همه زیباتر است.</p>
+                <p>• <strong>ای خوشبوترین، ای عزیزترین غایب!</strong> → ای کسی که بوی خوشت دل‌انگیز است و ای عزیزترین کسی که از نظرها پنهان است .</p>
+                <p>• <strong>بیا که دیده‌ی ما، روشنِ فروغ تو باد</strong> → بیا تا چشم‌هایمان به نور روی تو روشن شود .</p>
+                <p>• <strong>بیا که دل، رمیده از این کوچه‌های غبار</strong> → بیا که دل‌هایمان از این دنیای غبارآلود فرار کرده است .</p>
+                <p>• <strong>بیا که خانه‌ی ما، منتظر قدم‌های توست</strong> → بیا که خانه‌هایمان چشم به راه آمدنت هستند .</p>
+                <p>• <strong>بیا که بوی نرگس، هوای بهار شود</strong> → بیا تا با آمدنت، بوی نرگس در فضا بپیچد و بهار شود.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>نغمه</td><td>صدای خوش، سرود [citation:1]</td></tr>
+                        <tr><td>چشم‌نواز</td><td>زیبا، قشنگ [citation:1]</td></tr>
+                        <tr><td>خیره شدن</td><td>با دقت و حیرت نگاه کردن [citation:1]</td></tr>
+                        <tr><td>زلال</td><td>روشن و صاف [citation:1]</td></tr>
+                        <tr><td>فروغ</td><td>روشنایی، نور، پرتو [citation:1]</td></tr>
+                        <tr><td>سرحال</td><td>شاد، بانشاط [citation:1]</td></tr>
+                        <tr><td>بی‌انتها</td><td>پهناور، بزرگ، بی‌پایان [citation:1]</td></tr>
+                        <tr><td>دیده</td><td>چشم [citation:1]</td></tr>
+                        <tr><td>دل‌نشین</td><td>خوشایند و پسندیده [citation:1]</td></tr>
+                        <tr><td>جویبار</td><td>جوی بزرگی که از جوی‌های کوچک تشکیل شده است [citation:1]</td></tr>
+                        <tr><td>زعفران</td><td>گیاهی خوشبو با ارزش غذایی و دارویی [citation:1]</td></tr>
+                        <tr><td>غایب</td><td>پنهان از چشم، کسی که در جایی حضور ندارد [citation:1]</td></tr>
+                        <tr><td>فروغ دیده</td><td>روشنایی چشم، نور چشم [citation:3]</td></tr>
+                        <tr><td>نرگس</td><td>گل نرگس، نمادی از امام زمان (عج)</td></tr>
+                        <tr><td>شعبان</td><td>ماه هشتم قمری</td></tr>
+                        <tr><td>انتظار</td><td>چشم به راه بودن</td></tr>
+                        <tr><td>ظهور</td><td>آشکار شدن، پیدا شدن</td></tr>
+                        <tr><td>قورت</td><td>فرو بردن، بلعیدن [citation:1]</td></tr>
+                        <tr><td>بلعید</td><td>خورد [citation:1]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>بدترین</td><td>بهترین [citation:1]</td></tr>
+                        <tr><td>زیبا</td><td>زشت [citation:1]</td></tr>
+                        <tr><td>غایب</td><td>حاضر [citation:1]</td></tr>
+                        <tr><td>برشته</td><td>خام، نپخته [citation:1]</td></tr>
+                        <tr><td>فروغ</td><td>تاریکی [citation:1]</td></tr>
+                        <tr><td>بی‌انتها</td><td>محدود [citation:1]</td></tr>
+                        <tr><td>دور</td><td>نزدیک [citation:1]</td></tr>
+                        <tr><td>بلند</td><td>کوتاه [citation:1]</td></tr>
+                        <tr><td>همه</td><td>هیچ [citation:1]</td></tr>
+                        <tr><td>می‌بینم</td><td>نمی‌بینم [citation:1]</td></tr>
+                        <tr><td>می‌شنوم</td><td>نمی‌شنوم [citation:1]</td></tr>
+                        <tr><td>بیایی</td><td>نیایی [citation:1]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>اطراف</td><td>طرف [citation:1]</td></tr>
+                        <tr><td>حس</td><td>احساس [citation:1]</td></tr>
+                        <tr><td>مهدی</td><td>هادی، هدایت [citation:1]</td></tr>
+                        <tr><td>رنگارنگ</td><td>رنگی، رنگین [citation:1]</td></tr>
+                        <tr><td>ظهور</td><td>ظاهر، مظهر [citation:1]</td></tr>
+                        <tr><td>منتظر</td><td>منظره، نظر، ناظر [citation:1]</td></tr>
+                        <tr><td>طبیعی</td><td>طبیعت [citation:1]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: کلمات مرکب با «دل» ===== -->
+        <div class="section">
+            <h2>💖 کلمات مرکب با «دل»</h2>
+            <div class="highlight-pink">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>دل‌نشین</td><td>خوشایند و زیبا [citation:2][citation:3]</td></tr>
+                        <tr><td>دل‌خواه</td><td>چیزی که مطابق آرزو و مراد دل باشد، دل‌پسند [citation:2][citation:3]</td></tr>
+                        <tr><td>دل‌نواز</td><td>صدایی که آرامش‌بخش و روح‌نواز باشد [citation:2][citation:3]</td></tr>
+                        <tr><td>دل‌گیر</td><td>غم‌انگیز و ناراحت‌کننده [citation:2][citation:3]</td></tr>
+                        <tr><td>دل‌خور</td><td>ناراحت و رنجیده [citation:2][citation:3]</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>💡 نکته:</strong> در همه این کلمات، «دل» به معنای «جان، قلب و روح» است و این کلمات نشان‌دهنده‌ی حالات و احساسات مختلف انسان هستند .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۷۴)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> آن کسی که از نظرها غایب است و روزی ظهور خواهد کرد، حضرت مهدی (عج) است.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong> [citation:2][citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> بچّه‌ها نمی‌توانند مثل بزرگترها از منتظران ظهور حضرت مهدی (عج) باشند.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> [citation:2][citation:3]</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۷۴)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> اگر بخواهی با امام زمان (عج) صحبت کنی، چه می‌گویی؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> می‌گویم: ای امام مهربان! ما منتظر آمدن شما هستیم و دعا می‌کنیم هرچه زودتر ظهور کنید. [citation:2][citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> می‌دانی نیمه‌ی شعبان چه روزی است؟ اگر خاطره‌ای از آن روز داری، برای دوستانت تعریف کن.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> نیمه‌ی شعبان روز ولادت امام زمان (عج) است. در این روز کوچه‌ها و خیابان‌ها چراغانی می‌شود و همه به یکدیگر عید میلاد را تبریک می‌گویند. من هم در کوچه و خیابان چراغانی را دیده‌ام و شیرینی خورده‌ام. [citation:2][citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> فروغ دیده یعنی چه؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> فروغ دیده یعنی روشنایی چشم. [citation:3]</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۷۴)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>جمله‌های زیر را با دقّت بخوان و به کلمه‌هایی که زیر آنها خط کشیده شده است، توجّه کن. سپس درباره‌یِ معنای آنها با دوستانت گفت‌وگو کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    • آواز <strong>دل‌نشین</strong> پرنده به گوش می‌رسید. → <strong>دل‌نشین</strong> یعنی خوشایند و زیبا [citation:2][citation:3]<br>
+                    • موضوع <strong>دل‌خواه</strong> من کتابخوانی است. → <strong>دل‌خواه</strong> یعنی چیزی که مورد علاقه باشد [citation:2][citation:3]<br>
+                    • صوت <strong>دل‌نواز</strong> قرآن در مسجد پیچیده بود. → <strong>دل‌نواز</strong> یعنی صدایی که آرامش‌بخش و روح‌نواز باشد [citation:2][citation:3]<br>
+                    • تو جمعه نیامدی و غروب آن، چه <strong>دل‌گیر</strong> بود. → <strong>دل‌گیر</strong> یعنی غم‌انگیز و ناراحت‌کننده [citation:2][citation:3]<br>
+                    • او از شکست <strong>دل‌خور</strong> بود؛ امّا ناامید نبود. → <strong>دل‌خور</strong> یعنی ناراحت و رنجیده [citation:2][citation:3]
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۷۵)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به جمله‌های زیر دقّت کن و بگو از چند کلمه تشکیل شده‌اند؟ آیا معنی کاملی دارند؟</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    <strong>رفتم.</strong> → از یک کلمه تشکیل شده و معنی کاملی دارد. [citation:2][citation:3]<br>
+                    <strong>آمدند.</strong> → از یک کلمه تشکیل شده و معنی کاملی دارد. [citation:2][citation:3]<br>
+                    <strong>دیروز من و همکلاسی‌هایم در خیابان به سمت کتابفروشی</strong> → از ۹ کلمه تشکیل شده و معنی کامل ندارد. [citation:2][citation:3]<br>
+                    <strong>هفته‌ی گذشته در مسجد محلّه، علی را</strong> → از ۷ کلمه تشکیل شده و معنی کامل ندارد. [citation:2][citation:3]<br>
+                    <strong>نتیجه:</strong> جمله‌های کوتاه می‌توانند با یک کلمه هم معنی کامل بدهند، اما جمله‌های بلند اگر ناتمام بمانند، مفهوم روشنی ندارند. [citation:2]
+                </div>
+            </div>
+
+            <h3>📌 ایستگاه اندیشه (حوض فیروزه‌ای - صفحه ۷۶ و ۷۷)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> فکر می‌کنید چرا ماهی قرمز دیگر شنا نمی‌کرد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">📗 <strong>پاسخ:</strong> چون تنگ کوچک بود و ماهی نمی‌توانست راحت حرکت کند. همچنین نیاز به دوستانی داشت که غصه نخورد. [citation:2][citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> چرا حسن تصمیم گرفت ماهی را به حوض مسجد محلّه ببرد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a9')">نمایش پاسخ</button>
+                <div id="a9" class="answer-box">📗 <strong>پاسخ:</strong> چون حوض مسجد بزرگ بود و ماهی می‌توانست راحت شنا کند و دوستان دیگری هم داشته باشد تا تنها و غمگین نباشد. [citation:2][citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> کلمه‌ی «آنها» که در متن مشخّص شده است، به چه کسانی یا چه چیزهایی اشاره می‌کند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a10')">نمایش پاسخ</button>
+                <div id="a10" class="answer-box">📗 <strong>پاسخ:</strong> به ماهی‌های قرمز فراوان درون حوض مسجد اشاره می‌کند. [citation:2][citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴.</strong> چه چیز باعث شد که حسن تصمیم بگیرد در مسجد نماز بخواند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a11')">نمایش پاسخ</button>
+                <div id="a11" class="answer-box">📗 <strong>پاسخ:</strong> حسن هم دوست داشت مثل ماهیاش دوستانی داشته باشد. وقتی دید عرفان و دوستش که مشغول جفت‌کردن کفش‌های نمازگزاران بودند چقدر صمیمی و با محبت هستند، تصمیم گرفت وضو بگیرد و همراه او در صف نماز ایستاد. [citation:2][citation:3]</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>بام‌های سفالی، موسیقی، ریحان، عزیزترین غایب، حس، پرهای رنگارنگ، نغمه‌های طبیعت، چشم‌نواز، بوی خاک باران‌خورده، بوی نان برشته، زعفران، نرگس، شعبان، ظهور، منتظر، بی‌انتها، فروغ، دیده، جویبار [citation:1]</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس، دانش‌آموزان را با مفهوم <strong>انتظار فرج</strong> و <strong>امام زمان (عج)</strong> آشنا می‌کند . از طریق شعر «بوی نرگس»، احساسات عمیق شیعیان نسبت به امام غایب و آرزوی ظهور را به تصویر می‌کشد .</p>
+                <p>در بخش «حوض فیروزه‌ای»، داستان حسن و ماهی قرمز، مفاهیم <strong>دوستی</strong>، <strong>مهربانی</strong> و <strong>اهمیت حضور در مسجد</strong> را به صورت غیرمستقیم آموزش می‌دهد [citation:2][citation:3]. همچنین دانش‌آموزان با <strong>کلمات مرکب با «دل»</strong> (دل‌نشین، دل‌خواه، دل‌نواز، دل‌گیر، دل‌خور) آشنا می‌شوند و یاد می‌گیرند که جمله‌ها حتی با یک کلمه هم می‌توانند معنی کامل داشته باشند .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۹ (بوی نرگس):</strong></p>
+                <p>• <strong>موضوع:</strong> انتظار فرج و امام زمان (عج)</p>
+                <p>• <strong>شعر درس:</strong> «ای بهترین صدا! ای زیباترین دیدنی!»</p>
+                <p>• <strong>داستان درس:</strong> حوض فیروزه‌ای (ماهی قرمز و حسن)</p>
+                <p>• <strong>کلمات مرکب با دل:</strong> دل‌نشین، دل‌خواه، دل‌نواز، دل‌گیر، دل‌خور</p>
+                <p>• <strong>نیمه شعبان:</strong> روز ولادت امام زمان (عج)</p>
+                <p>• <strong>متضادهای مهم:</strong> غایب/حاضر، فروغ/تاریکی، زیبا/زشت</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> ظهور/ظاهر، منتظر/نظر، اطراف/طرف</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> نیمه‌ی شعبان چه روزی است و مردم چگونه آن را جشن می‌گیرند؟</p>
+                <p><strong>۲.</strong> هم‌خانواده کلمه «منتظر» چیست؟</p>
+                <p><strong>۳.</strong> متضاد کلمه «غایب» چیست؟</p>
+                <p><strong>۴.</strong> کلمات مرکب با «دل» را نام ببرید و معنی هر کدام را بنویسید.</p>
+                <p><strong>۵.</strong> چرا حسن تصمیم گرفت ماهی را به حوض مسجد ببرد و در آنجا نماز بخواند؟</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

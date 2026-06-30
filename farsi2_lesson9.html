@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی دوم | درس ۹: زیارت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin: 15px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71 !important;
+            background: rgba(46, 204, 113, 0.2) !important;
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c !important;
+            background: rgba(231, 76, 60, 0.2) !important;
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .quiz-option.disabled:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .word-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .word-card .word {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .word-card .meaning {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .grammar-box {
+            background: rgba(155, 89, 182, 0.08);
+            border-right: 4px solid #9b59b6;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .spelling-box {
+            background: rgba(52, 152, 219, 0.08);
+            border-right: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            .quiz-option { padding: 10px 15px; font-size: 0.9rem; }
+            .word-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .word-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi2.html" class="back-btn">← بازگشت به فارسی دوم</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>🕌 درس ۹</h1>
+            <p>زیارت</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی کامل درس ===== -->
+        <div class="section">
+            <h2>🕌 معرفی کامل درس</h2>
+            <p>درس نهم فارسی دوم با عنوان <strong>«زیارت»</strong> دربارهٔ <strong>حرم امام رضا (ع)</strong> در شهر مشهد و <strong>آداب زیارت</strong> است[citation:3]. در این درس، دانش‌آموزان با فضای معنوی حرم، نماز جماعت، دعا و گلاب‌پاشی آشنا می‌شوند و یاد می‌گیرند که زیارت یعنی رفتن به دیدار امامان و امامزادگان و خواندن دعا و نماز در کنار مرقد آنها .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>حرم امام رضا (ع)</strong> در مشهد
+                <br>• آشنایی با <strong>آداب زیارت</strong> و فضای معنوی آن
+                <br>• یادگیری <strong>کلمات هم‌معنی</strong> و <strong>متضاد</strong>
+                <br>• تقویت مهارت <strong>دیکته‌نویسی</strong> با کلمات جدید
+                <br>• آشنایی با <strong>جمع‌های مکسر</strong> و <strong>کلمات جمع</strong>
+                <br>• تقویت <strong>مهارت واژه‌سازی</strong> با کلمات جدید
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue">
+                <p>زینب با خانواده‌اش به مشهد رفته بود تا حرم امام رضا (ع) را زیارت کند. وقتی وارد حرم شد، فضای معنوی و نورانی آنجا او را تحت تأثیر قرار داد. چلچراغ‌های بزرگ بالای سرش می‌درخشیدند و بوی خوش گلاب در هوا پیچیده بود.</p>
+                <p>زینب در کنار مادرش ایستاد و دست‌هایش را برای دعا بلند کرد. از خداوند خواست که همهٔ مردم را شاد و سالم نگه دارد. کبوترهای سفید بر فراز گنبد طلایی حرم پرواز می‌کردند و جمعیت زیادی برای زیارت آمده بودند.</p>
+                <p>در گوشهٔ صحن، چند نفر گندم‌ها را از زمین جمع می‌کردند تا به کبوترها بدهند. نزدیک نماز مغرب، صدای اذان از بلندگوها پخش شد و مردم به سمت وضوخانه و نمازخانه حرکت کردند. زینب با خودش فکر کرد که این سفر زیارتی چقدر برایش خاطره‌انگیز شده است.</p>
+            </div>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem;">✏️ درس نهم - زیارت</p>
+        </div>
+
+        <!-- ===== بخش 3: کلمات هم‌معنی (مترادف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات هم‌معنی (مترادف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی یکسان یا نزدیک به هم دارند</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">زیارت</div>
+                    <div class="meaning">دیدار، بازدید</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">حرم</div>
+                    <div class="meaning">مرقد، آرامگاه، بارگاه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">چلچراغ</div>
+                    <div class="meaning">آویز نورانی، لوستر</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">گلاب</div>
+                    <div class="meaning">عطر گل سرخ</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">دعا</div>
+                    <div class="meaning">نیایش، مناجات</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">کبوتر</div>
+                    <div class="meaning">پرندهٔ سفید</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">تماشا</div>
+                    <div class="meaning">نگاه کردن، مشاهده</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">جمعیت</div>
+                    <div class="meaning">گروه، مردم</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">اذان</div>
+                    <div class="meaning">صدای دعوت به نماز</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">وضو</div>
+                    <div class="meaning">شستن دست و صورت برای نماز</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نماز</div>
+                    <div class="meaning">پرستش، عبادت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">خاطره</div>
+                    <div class="meaning">یاد، به یادگار مانده</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «زیارت» یعنی «دیدار» و «حرم» یعنی «مرقد» و «آرامگاه». این کلمات از جمله هم‌معنی‌های مهم این درس هستند .
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: کلمات متضاد (مخالف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات متضاد (مخالف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی مخالف یکدیگر دارند</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">داخل</div>
+                    <div class="meaning">≠ خارج</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">رو</div>
+                    <div class="meaning">≠ زیر</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">دور</div>
+                    <div class="meaning">≠ نزدیک</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">جمع کرد</div>
+                    <div class="meaning">≠ پاشید</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آخر</div>
+                    <div class="meaning">≠ اوّل</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">زیبایی</div>
+                    <div class="meaning">≠ زشتی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">پرکار</div>
+                    <div class="meaning">≠ کم‌کار</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">مرتّب</div>
+                    <div class="meaning">≠ نامرتب</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">شاد</div>
+                    <div class="meaning">≠ غمگین</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">شاداب</div>
+                    <div class="meaning">≠ پژمرده</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «داخل» یعنی «درون» و مخالف آن «خارج» است. «دور» یعنی «فاصله‌دار» و مخالف آن «نزدیک» است .
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: کلمات هم‌خانواده ===== -->
+        <div class="section">
+            <h2>🔗 کلمات هم‌خانواده</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که از یک ریشه هستند و به هم مرتبط می‌باشند</p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">خواندن</div>
+                    <div class="meaning">خواند، می‌خواند، خوانا</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">گوشه</div>
+                    <div class="meaning">لحظه، فاصله</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">برمی‌چیدند</div>
+                    <div class="meaning">برمی‌گشتند، برمی‌خاستند</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">وضوخانه</div>
+                    <div class="meaning">سردخانه، گرم‌خانه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">زیارت</div>
+                    <div class="meaning">زیارتگاه، زائر</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «خواندن» و «خواند» و «می‌خواند» و «خوانا» همه از یک ریشه هستند .
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: دستور زبان - جمع‌های مکسر ===== -->
+        <div class="section">
+            <h2>📝 دستور زبان - جمع‌های مکسر</h2>
+
+            <div class="grammar-box">
+                <h3 style="color:#9b59b6; font-size:1.1rem; margin-bottom:10px;">🔹 جمع‌های مکسر</h3>
+                <p>در فارسی، برخی کلمات برای جمع بستن به جای «ها»، به شکل دیگری تغییر می‌کنند که به آن <strong>جمع مکسر</strong> می‌گویند :</p>
+                <br>
+                <p>• <strong>گل</strong> → <strong>گل‌ها</strong> (جمع معمولی)</p>
+                <p>• <strong>گل</strong> → <strong>گل‌ها</strong> (جمع مکسر نیست)</p>
+                <p>• <strong>کبوتر</strong> → <strong>کبوتران</strong> (جمع با «ان»)</p>
+                <p>• <strong>زائر</strong> → <strong>زائران</strong> (جمع با «ان»)</p>
+                <p>• <strong>دعا</strong> → <strong>دعاها</strong> (جمع معمولی)</p>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> در فارسی، علاوه بر «ها»، از «ان» و «ات» نیز برای جمع بستن استفاده می‌شود. مثلاً «کبوتران» یعنی چندین کبوتر.
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: کلمات املایی مهم ===== -->
+        <div class="section">
+            <h2>📝 کلمات املایی مهم</h2>
+            <div class="spelling-box">
+                <h3 style="color:#3498db; font-size:1.1rem; margin-bottom:10px;">🔹 کلمات پرکاربرد و املایی درس</h3>
+                <p>این کلمات را با دقت بخوانید و بنویسید[citation:3]:</p>
+                <br>
+                <p>• <strong>زینب</strong> (با «ز» و «ی» و «ن» و «ب»)</p>
+                <p>• <strong>حرم</strong> (با «ح» و «ر» و «م»)</p>
+                <p>• <strong>چلچراغ</strong> (با «چ» و «ل» و «چ» و «ر» و «ا» و «غ»)</p>
+                <p>• <strong>گلاب</strong> (با «گ» و «ل» و «ا» و «ب»)</p>
+                <p>• <strong>دعا</strong> (با «د» و «ع» و «ا»)</p>
+                <p>• <strong>کبوتر</strong> (با «ک» و «ب» و «و» و «ت» و «ر»)</p>
+                <p>• <strong>تماشا</strong> (با «ت» و «م» و «ا» و «ش» و «ا»)</p>
+                <p>• <strong>جمعیت</strong> (با «ج» و «م» و «ع» و «ی» و «ت»)</p>
+                <p>• <strong>اذان</strong> (با «ا» و «ذ» و «ا» و «ن»)</p>
+                <p>• <strong>وضوخانه</strong> (با «و» و «ض» و «و» و «خ» و «ا» و «ن» و «ه»)</p>
+                <p>• <strong>نماز</strong> (با «ن» و «م» و «ا» و «ز»)</p>
+                <p>• <strong>مشهد</strong> (با «م» و «ش» و «ه» و «د»)</p>
+                <p>• <strong>امام رضا (ع)</strong> (با «ا» و «م» و «ا» و «م» و «ر» و «ض» و «ا»)</p>
+                <p>• <strong>گندم</strong> (با «گ» و «ن» و «د» و «م»)</p>
+                <p>• <strong>خاطره</strong> (با «خ» و «ا» و «ط» و «ر» و «ه»)</p>
+            </div>
+            <div class="highlight-blue">
+                <strong>💡 نکته املایی:</strong> کلماتی مانند «چلچراغ» با «چ» و «غ» نوشته می‌شود. «وضوخانه» با «ض» نوشته می‌شود و «مشهد» با «ش» و «ه» و «د» نوشته می‌شود[citation:3].
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: نکات دینی و معنوی درس ===== -->
+        <div class="section">
+            <h2>💡 نکات دینی و معنوی</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 نکات مهم دربارهٔ زیارت:</strong></p>
+                <p>• <strong>زیارت</strong> یعنی رفتن به دیدار امامان و امامزادگان و خواندن دعا در کنار مرقد آنها.</p>
+                <p>• <strong>حرم امام رضا (ع)</strong> در شهر <strong>مشهد</strong> قرار دارد.</p>
+                <p>• <strong>گلاب‌پاشی</strong> یکی از آداب معنوی حرم است که فضای حرم را خوشبو می‌کند.</p>
+                <p>• <strong>اذان</strong> صدای مؤذن است که مردم را به نماز دعوت می‌کند.</p>
+                <p>• <strong>وضو</strong> یکی از مقدمات نماز است که باید قبل از نماز انجام شود.</p>
+            </div>
+            <div class="highlight-blue">
+                <strong>💡 نکته مهم:</strong> این درس به ما یادآوری می‌کند که زیارت اماکن متبرکه باعث آرامش روح و تقویت ایمان می‌شود.
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: جمله‌سازی با کلمات جدید ===== -->
+        <div class="section">
+            <h2>📝 جمله‌سازی با کلمات جدید</h2>
+
+            <div class="example-box">
+                <div class="label">📌 با کلمات جدید جمله بساز:</div>
+                <p>• ما برای <strong>زیارت</strong> به مشهد رفتیم.</p>
+                <p>• <strong>حرم</strong> امام رضا (ع) بسیار زیبا و نورانی است.</p>
+                <p>• <strong>چلچراغ‌های</strong> حرم بسیار زیبا هستند.</p>
+                <p>• بوی خوش <strong>گلاب</strong> در حرم پیچیده بود.</p>
+                <p>• زینب دست‌هایش را برای <strong>دعا</strong> بلند کرد.</p>
+                <p>• <strong>کبوترهای</strong> سفید بر فراز گنبد حرم پرواز می‌کردند.</p>
+                <p>• من <strong>تماشای</strong> حرم را خیلی دوست دارم.</p>
+                <p>• <strong>جمعیت</strong> زیادی برای زیارت به مشهد می‌روند.</p>
+                <p>• صدای <strong>اذان</strong> مردم را به نماز دعوت می‌کند.</p>
+                <p>• ما قبل از نماز در <strong>وضوخانه</strong> وضو گرفتیم.</p>
+                <p>• <strong>نماز</strong> در حرم امام رضا (ع) خیلی قشنگ است.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: سوالات تشریحی ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۱:</strong> زینب با خانواده‌اش به کجا رفته بود و چه کسی را زیارت کرد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ جواب: زینب با خانواده‌اش به مشهد رفته بود تا حرم امام رضا (ع) را زیارت کند.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۲:</strong> در حرم چه چیزهایی زینب را تحت تأثیر قرار داد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ جواب: چلچراغ‌های بزرگ، بوی خوش گلاب و فضای معنوی و نورانی حرم او را تحت تأثیر قرار داد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۳:</strong> زینب در کنار مادرش چه کرد و از خداوند چه خواست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ جواب: زینب در کنار مادرش ایستاد و دست‌هایش را برای دعا بلند کرد و از خداوند خواست که همهٔ مردم را شاد و سالم نگه دارد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۴:</strong> در گوشهٔ صحن، مردم چه کار می‌کردند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">✅ جواب: در گوشهٔ صحن، چند نفر گندم‌ها را از زمین جمع می‌کردند تا به کبوترها بدهند.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۵:</strong> نزدیک نماز مغرب چه اتفاقی افتاد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">✅ جواب: صدای اذان از بلندگوها پخش شد و مردم به سمت وضوخانه و نمازخانه حرکت کردند.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۶:</strong> هم‌معنی کلمه «زیارت» چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">✅ جواب: هم‌معنی «زیارت»، «دیدار» است.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۷:</strong> متضاد کلمه «داخل» چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">✅ جواب: متضاد «داخل»، «خارج» است.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۸:</strong> چرا این سفر برای زینب خاطره‌انگیز شد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">✅ جواب: چون او برای اولین بار حرم امام رضا (ع) را زیارت کرد و فضای معنوی و نورانی آنجا را تجربه کرد.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: سوالات تستی ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">گزینه درست رو انتخاب کن! ✅ سبز = درست | ❌ قرمز = اشتباه</p>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۱:</strong> هم‌معنی کلمه «زیارت» چیست؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> نماز</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> دیدار</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> دعا</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> وضو</div>
+                </div>
+                <div id="q1-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۲:</strong> متضاد کلمه «داخل» چیست؟</p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> رو</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> دور</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> خارج</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> نزدیک</div>
+                </div>
+                <div id="q2-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۳:</strong> حرم امام رضا (ع) در کدام شهر قرار دارد؟</p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> تهران</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> اصفهان</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> شیراز</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> مشهد</div>
+                </div>
+                <div id="q3-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۴:</strong> در کدام یک از موارد زیر «و» صدای «اُ» دارد؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> نور</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> جو</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> ورزش</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> خواب</div>
+                </div>
+                <div id="q4-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۵:</strong> مردم در حرم قبل از نماز به کجا می‌روند؟</p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> وضوخانه</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> کتابخانه</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> بازار</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> مدرسه</div>
+                </div>
+                <div id="q5-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 12: داستان کوتاه ===== -->
+        <div class="section">
+            <h2>📖 داستان کوتاه</h2>
+            <div class="highlight-gold">
+                <p><strong>«سفر زیارتی زینب»</strong></p>
+                <p>زینب با خانواده‌اش به مشهد رفته بود تا حرم امام رضا (ع) را زیارت کند. وقتی وارد حرم شد، فضای معنوی و نورانی آنجا او را تحت تأثیر قرار داد. چلچراغ‌های بزرگ بالای سرش می‌درخشیدند و بوی خوش گلاب در هوا پیچیده بود.</p>
+                <p>زینب در کنار مادرش ایستاد و دست‌هایش را برای دعا بلند کرد. از خداوند خواست که همهٔ مردم را شاد و سالم نگه دارد. کبوترهای سفید بر فراز گنبد طلایی حرم پرواز می‌کردند و جمعیت زیادی برای زیارت آمده بودند.</p>
+                <p>در گوشهٔ صحن، چند نفر گندم‌ها را از زمین جمع می‌کردند تا به کبوترها بدهند. نزدیک نماز مغرب، صدای اذان از بلندگوها پخش شد و مردم به سمت وضوخانه و نمازخانه حرکت کردند. زینب با خودش فکر کرد که این سفر زیارتی چقدر برایش خاطره‌انگیز شده است.</p>
+                <p style="margin-top:10px;"><strong>نتیجه:</strong> زیارت اماکن متبرکه باعث آرامش روح و تقویت ایمان می‌شود و خاطرات خوبی را برای ما به جا می‌گذارد.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 13: نکات مهم ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ <strong>زیارت</strong> یعنی رفتن به دیدار امامان و امامزادگان و خواندن دعا در کنار مرقد آنها.</li>
+                <li>✅ <strong>حرم امام رضا (ع)</strong> در شهر <strong>مشهد</strong> قرار دارد.</li>
+                <li>✅ <strong>هم‌معنی‌های مهم:</strong> زیارت=دیدار، حرم=مرقد، دعا=نیایش، کبوتر=پرندهٔ سفید .</li>
+                <li>✅ <strong>متضادهای مهم:</strong> داخل ≠ خارج، دور ≠ نزدیک، شاد ≠ غمگین .</li>
+                <li>✅ <strong>اذان</strong> صدای مؤذن است که مردم را به نماز دعوت می‌کند.</li>
+                <li>✅ <strong>وضو</strong> یکی از مقدمات نماز است که باید قبل از نماز انجام شود.</li>
+                <li>✅ <strong>جمع‌های مکسر:</strong> کبوتران، زائران .</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 14: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۹ (زیارت):</strong></p>
+                <p>• <strong>موضوع:</strong> حرم امام رضا (ع) و آداب زیارت</p>
+                <p>• <strong>کلمات هم‌معنی:</strong> زیارت=دیدار، حرم=مرقد، دعا=نیایش، اذان=صدای نماز</p>
+                <p>• <strong>کلمات متضاد:</strong> داخل ≠ خارج، دور ≠ نزدیک، شاد ≠ غمگین</p>
+                <p>• <strong>کلمات هم‌خانواده:</strong> خواندن=خوانا، زیارت=زائر</p>
+                <p>• <strong>جمع‌های مکسر:</strong> کبوتران، زائران</p>
+                <p>• <strong>نکته دینی:</strong> حرم امام رضا (ع) در مشهد است.</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۱۰ نکته طلایی برای شب امتحان:</p>
+                <p><strong>۱.</strong> زیارت یعنی دیدار امامان و امامزادگان.</p>
+                <p><strong>۲.</strong> حرم امام رضا (ع) در مشهد است.</p>
+                <p><strong>۳.</strong> چلچراغ‌های حرم بسیار زیبا هستند.</p>
+                <p><strong>۴.</strong> گلاب بوی خوشی به حرم می‌دهد.</p>
+                <p><strong>۵.</strong> زینب برای همه مردم دعا کرد.</p>
+                <p><strong>۶.</strong> کبوترهای سفید در حرم پرواز می‌کنند.</p>
+                <p><strong>۷.</strong> اذان صدای دعوت به نماز است.</p>
+                <p><strong>۸.</strong> وضو یکی از مقدمات نماز است.</p>
+                <p><strong>۹.</strong> متضاد داخل = خارج، دور = نزدیک.</p>
+                <p><strong>۱۰.</strong> هم‌معنی زیارت = دیدار.</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(0,200,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(0,200,0,0.2);">
+                <p style="color:#2ecc71;">📌 ۸ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> زینب با خانواده‌اش به کجا رفته بود و چه کسی را زیارت کرد؟</p>
+                <p><strong>۲.</strong> در حرم چه چیزهایی زینب را تحت تأثیر قرار داد؟</p>
+                <p><strong>۳.</strong> زینب در کنار مادرش چه کرد و از خداوند چه خواست؟</p>
+                <p><strong>۴.</strong> در گوشهٔ صحن، مردم چه کار می‌کردند؟</p>
+                <p><strong>۵.</strong> نزدیک نماز مغرب چه اتفاقی افتاد؟</p>
+                <p><strong>۶.</strong> هم‌معنی کلمه «زیارت» چیست؟</p>
+                <p><strong>۷.</strong> متضاد کلمه «داخل» چیست؟</p>
+                <p><strong>۸.</strong> چرا این سفر برای زینب خاطره‌انگیز شد؟</p>
+            </div>
+        </div>
+
+        <!-- ===== فایل محافظت از کپی ===== -->
+        <script src="js/protect.js"></script>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        function checkOption(element) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = container.parentElement.querySelector('.quiz-result');
+
+            if (container.classList.contains('answered')) return;
+
+            container.classList.add('answered');
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            const selectedValue = parseInt(element.dataset.value);
+
+            options.forEach(opt => {
+                const value = parseInt(opt.dataset.value);
+                if (value === correct) {
+                    opt.classList.add('correct');
+                } else if (opt === element && value !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            resultDiv.classList.add('show');
+            if (selectedValue === correct) {
+                resultDiv.className = 'quiz-result show pass';
+                resultDiv.textContent = '✅ آفرین! پاسخ درست است! 🎉';
+            } else {
+                resultDiv.className = 'quiz-result show fail';
+                resultDiv.textContent = '❌ پاسخ اشتباه! گزینه درست: ' + String.fromCharCode(64 + correct);
+            }
+        }
+
+        function resetAllQuizzes() {
+            document.querySelectorAll('.quiz-options').forEach(container => {
+                container.classList.remove('answered');
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                });
+            });
+            document.querySelectorAll('.quiz-result').forEach(el => {
+                el.className = 'quiz-result';
+                el.textContent = '';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    checkOption(this);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

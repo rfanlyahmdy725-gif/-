@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی دوم | درس ۱۲: فردوسی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin: 15px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71 !important;
+            background: rgba(46, 204, 113, 0.2) !important;
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c !important;
+            background: rgba(231, 76, 60, 0.2) !important;
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .quiz-option.disabled:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .word-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .word-card .word {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .word-card .meaning {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .grammar-box {
+            background: rgba(155, 89, 182, 0.08);
+            border-right: 4px solid #9b59b6;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .spelling-box {
+            background: rgba(52, 152, 219, 0.08);
+            border-right: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            .quiz-option { padding: 10px 15px; font-size: 0.9rem; }
+            .word-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .word-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi2.html" class="back-btn">← بازگشت به فارسی دوم</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>📜 درس ۱۲</h1>
+            <p>فردوسی</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی کامل درس ===== -->
+        <div class="section">
+            <h2>📜 معرفی کامل درس</h2>
+            <p>درس دوازدهم فارسی دوم با عنوان <strong>«فردوسی»</strong> دربارهٔ <strong>حکیم ابوالقاسم فردوسی</strong>، شاعر بزرگ حماسه‌سرای ایران است. فردوسی با سرودن <strong>شاهنامه</strong>، داستان‌های پهلوانان ایران مانند <strong>رستم</strong> را در قالب شعر برای همیشه زنده نگه داشت و به حفظ <strong>زبان فارسی</strong> کمک کرد [citation:1][citation:3]. او ۳۰ سال از عمر خود را صرف نوشتن شاهنامه کرد [citation:1].</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>فردوسی</strong> و <strong>شاهنامه</strong>
+                <br>• شناخت <strong>رستم</strong> به عنوان بزرگ‌ترین پهلوان شاهنامه [citation:1]
+                <br>• یادگیری <strong>کلمات هم‌معنی</strong> و <strong>متضاد</strong>
+                <br>• آشنایی با <strong>صفت‌های تفضیلی و عالی</strong> (زیباتر، زیباترین) [citation:8]
+                <br>• تقویت مهارت <strong>دیکته‌نویسی</strong> با کلمات جدید
+                <br>• آشنایی با مفهوم <strong>«یک کلاغ، چهل کلاغ»</strong> [citation:1][citation:8]
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue">
+                <p>فردوسی شاعر بزرگ ایران است. او سی سال زحمت کشید تا کتاب شاهنامه را نوشت. شاهنامه یکی از بزرگترین کتاب‌های زبان فارسی است. این کتاب دربارهٔ داستان‌های ایران و پهلوانان آن است. بزرگ‌ترین پهلوان داستان‌های شاهنامه، رستم است. [citation:1]</p>
+                <p>فردوسی با سرودن شاهنامه، داستان‌های پهلوانان ایران را از فراموشی نجات داد. به خاطر همین کار بزرگ، مردم ایران همیشه به او احترام می‌گذارند. [citation:1]</p>
+                <p>آرامگاه فردوسی در شهر توس قرار دارد، نه در مشهد. [citation:1]</p>
+            </div>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem;">✏️ درس دوازدهم - فردوسی</p>
+        </div>
+
+        <!-- ===== بخش 3: کلمات هم‌معنی (مترادف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات هم‌معنی (مترادف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی یکسان یا نزدیک به هم دارند  </p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">فردوسی</div>
+                    <div class="meaning">حکیم توس، استاد توس [citation:3]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">شاهنامه</div>
+                    <div class="meaning">کتاب فردوسی، حماسهٔ ملی ایران [citation:3]</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">پهلوان</div>
+                    <div class="meaning">قهرمان، جنگاور  </div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آرامگاه</div>
+                    <div class="meaning">مقبره، محل دفن  </div>
+                </div>
+                <div class="word-card">
+                    <div class="word">عظیم</div>
+                    <div class="meaning">بزرگ</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">زنده</div>
+                    <div class="meaning">باقی، پاینده</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">شعر</div>
+                    <div class="meaning">سروده، نظم</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">کشور</div>
+                    <div class="meaning">مملکت، سرزمین</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">داستان</div>
+                    <div class="meaning">قصه، حکایت</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">زبان</div>
+                    <div class="meaning">گویش، لهجه</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «فردوسی» را «حکیم توس» و «استاد توس» نیز می‌نامند [citation:3]. «پهلوان» یعنی «قهرمان» و «جنگاور»  .
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: کلمات متضاد (مخالف) ===== -->
+        <div class="section">
+            <h2>📝 کلمات متضاد (مخالف)</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که معنی مخالف یکدیگر دارند  </p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">بزرگ</div>
+                    <div class="meaning">≠ کوچک  </div>
+                </div>
+                <div class="word-card">
+                    <div class="word">باارزش</div>
+                    <div class="meaning">≠ بی‌ارزش  </div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نزدیک</div>
+                    <div class="meaning">≠ دور  </div>
+                </div>
+                <div class="word-card">
+                    <div class="word">زنده</div>
+                    <div class="meaning">≠ مرده  </div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نو</div>
+                    <div class="meaning">≠ قدیمی  </div>
+                </div>
+                <div class="word-card">
+                    <div class="word">رفتن</div>
+                    <div class="meaning">≠ برگشتن  </div>
+                </div>
+                <div class="word-card">
+                    <div class="word">شعر</div>
+                    <div class="meaning">≠ نثر</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آغاز</div>
+                    <div class="meaning">≠ پایان  </div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «باارزش» یعنی «گرانبها» و مخالف آن «بی‌ارزش» است. آرامگاه فردوسی در توس نزدیک مشهد است، اما در خود مشهد نیست [citation:1].
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: کلمات هم‌خانواده ===== -->
+        <div class="section">
+            <h2>🔗 کلمات هم‌خانواده</h2>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin-bottom:15px;">کلماتی که از یک ریشه هستند و به هم مرتبط می‌باشند  </p>
+
+            <div class="word-grid">
+                <div class="word-card">
+                    <div class="word">شاه</div>
+                    <div class="meaning">شاهنامه، شاهنشاه، شاهزاده</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">نام</div>
+                    <div class="meaning">نامدار، نامه، نامی</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">آرام</div>
+                    <div class="meaning">آرامگاه، آرامش، آرامیدن</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">داستان</div>
+                    <div class="meaning">داستانی، داستان‌سرا</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">پهلوان</div>
+                    <div class="meaning">پهلوانی، پهلوانانه</div>
+                </div>
+                <div class="word-card">
+                    <div class="word">گفت</div>
+                    <div class="meaning">گفتار، گفت‌وگو، گفتن</div>
+                </div>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> «شاهنامه» از دو کلمهٔ «شاه» و «نامه» ساخته شده است و یعنی «کتاب شاهان»  .
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: دستور زبان - صفت تفضیلی و عالی ===== -->
+        <div class="section">
+            <h2>📝 دستور زبان - صفت تفضیلی و عالی</h2>
+
+            <div class="grammar-box">
+                <h3 style="color:#9b59b6; font-size:1.1rem; margin-bottom:10px;">🔹 صفت تفضیلی (برتر) و صفت عالی (برترین)</h3>
+                <p><strong>صفت تفضیلی</strong> یا <strong>صفت برتر</strong>، صفتی است که برای مقایسه دو چیز استفاده می‌شود و نشان می‌دهد که یک چیز از دیگری <strong>بهتر، بزرگ‌تر، زیباتر</strong> است. <strong>صفت عالی</strong> نشان می‌دهد که چیزی از همه <strong>برتر</strong> است [citation:8]:</p>
+                <br>
+                <p>• <strong>زیبا</strong> → <strong>زیباتر</strong> (تفضیلی) → <strong>زیباترین</strong> (عالی) [citation:8]</p>
+                <p>• <strong>بزرگ</strong> → <strong>بزرگ‌تر</strong> (تفضیلی) → <strong>بزرگ‌ترین</strong> (عالی)</p>
+                <p>• <strong>نزدیک</strong> → <strong>نزدیک‌تر</strong> (تفضیلی) → <strong>نزدیک‌ترین</strong> (عالی) [citation:8]</p>
+                <p>• <strong>دور</strong> → <strong>دورتر</strong> (تفضیلی) → <strong>دورترین</strong> (عالی) [citation:8]</p>
+                <p>• <strong>بلند</strong> → <strong>بلندتر</strong> (تفضیلی) → <strong>بلندترین</strong> (عالی) [citation:8]</p>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> در این درس، کلمه <strong>«بزرگترین»</strong> در عبارت «یکی از بزرگترین کتاب‌های زبان فارسی» به کار رفته است که یک صفت عالی است [citation:1].
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: مفهوم «یک کلاغ، چهل کلاغ» ===== -->
+        <div class="section">
+            <h2>📝 مفهوم «یک کلاغ، چهل کلاغ»</h2>
+
+            <div class="highlight-pink">
+                <h3 style="color:#ff69b4; font-size:1.1rem; margin-bottom:10px;">🔹 داستان کلاغ‌ها</h3>
+                <p>در بخش «ایستگاه اندیشه» این درس، داستان کلاغ‌ها روایت شده است. یک کلاغ خبری ساده را به کلاغ دیگر می‌گوید و هر کلاغ چیزی به آن اضافه می‌کند تا اینکه خبر کاملاً تغییر می‌کند [citation:1][citation:8].</p>
+                <br>
+                <p><strong>خبر اولیه:</strong> «چه نشستهاید که جوجهٔ ننه کلاغ توی خارها افتاده است.» [citation:8]</p>
+                <p><strong>خبر نهایی:</strong> «چه نشستهاید که جوجهٔ ننه کلاغ توی خارها افتاده و نوکش شکسته و زبانم لال، حتماً بالش هم شکسته!» [citation:1]</p>
+                <br>
+                <p><strong>معنی ضرب‌المثل:</strong> وقتی یک خبر ساده دهان‌به‌دهان گفته می‌شود، هر کسی چیزی به آن اضافه می‌کند و خبر بزرگ‌تر و تغییر یافته به دیگران می‌رسد [citation:8].</p>
+            </div>
+
+            <div class="highlight-gold">
+                <strong>💡 نکته مهم:</strong> این داستان به ما یادآوری می‌کند که نباید هر خبری را بدون تحقیق قبول کنیم و نباید به خبرهای نادرست دامن بزنیم [citation:1].
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: کلمات املایی مهم ===== -->
+        <div class="section">
+            <h2>📝 کلمات املایی مهم</h2>
+            <div class="spelling-box">
+                <h3 style="color:#3498db; font-size:1.1rem; margin-bottom:10px;">🔹 کلمات پرکاربرد و املایی درس</h3>
+                <p>این کلمات را با دقت بخوانید و بنویسید [citation:1][citation:8]:</p>
+                <br>
+                <p>• <strong>فردوسی</strong> (با «ف» و «ر» و «د» و «و» و «س» و «ی»)</p>
+                <p>• <strong>شاهنامه</strong> (با «ش» و «ا» و «ه» و «ن» و «ا» و «م» و «ه»)</p>
+                <p>• <strong>پهلوان</strong> (با «پ» و «ه» و «ل» و «و» و «ا» و «ن»)</p>
+                <p>• <strong>آرامگاه</strong> (با «آ» و «ر» و «ا» و «م» و «گ» و «ا» و «ه»)</p>
+                <p>• <strong>توس</strong> (با «ت» و «و» و «س»)</p>
+                <p>• <strong>رستم</strong> (با «ر» و «س» و «ت» و «م»)</p>
+                <p>• <strong>زبان</strong> (با «ز» و «ب» و «ا» و «ن»)</p>
+                <p>• <strong>داستان</strong> (با «د» و «ا» و «س» و «ت» و «ا» و «ن»)</p>
+                <p>• <strong>شعر</strong> (با «ش» و «ع» و «ر»)</p>
+                <p>• <strong>مشهد</strong> (با «م» و «ش» و «ه» و «د»)</p>
+                <p>• <strong>حماسه</strong> (با «ح» و «م» و «ا» و «س» و «ه»)</p>
+                <p>• <strong>قهرمان</strong> (با «ق» و «ه» و «ر» و «م» و «ا» و «ن»)</p>
+            </div>
+            <div class="highlight-blue">
+                <strong>💡 نکته املایی:</strong> کلماتی مانند «شعر» با «ع» و «ر» نوشته می‌شود. «توس» با «و» و «س» نوشته می‌شود و با «ط» اشتباه نشود. «حماسه» با «ح» و «س» نوشته می‌شود.
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: نکات مهم درباره فردوسی و شاهنامه ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم درباره فردوسی و شاهنامه</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 اطلاعات مهم درس:</strong></p>
+                <p>• <strong>فردوسی</strong> شاعر بزرگ حماسه‌سرای ایران است. [citation:1]</p>
+                <p>• او <strong>۳۰ سال</strong> زحمت کشید تا شاهنامه را بنویسد. [citation:1]</p>
+                <p>• <strong>شاهنامه</strong> یکی از بزرگترین کتاب‌های زبان فارسی است. [citation:1]</p>
+                <p>• <strong>رستم</strong> بزرگ‌ترین پهلوان داستان‌های شاهنامه است. [citation:1]</p>
+                <p>• آرامگاه فردوسی در شهر <strong>توس</strong> قرار دارد. [citation:1]</p>
+                <p>• فردوسی با نوشتن شاهنامه، <strong>زبان فارسی</strong> را زنده نگه داشت. [citation:1][citation:3]</p>
+            </div>
+            <div class="highlight-blue">
+                <strong>💡 نکته مهم:</strong> شاهنامه فقط یک کتاب شعر نیست؛ بلکه یک سند هویت ملی برای ایرانیان است که داستان‌های کهن ایران را از فراموشی نجات داده است [citation:3] .
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: سوالات تشریحی ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۱:</strong> فردوسی چند سال زحمت کشید تا شاهنامه را بنویسد؟ [citation:1]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ جواب: فردوسی ۳۰ سال زحمت کشید تا شاهنامه را بنویسد. [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۲:</strong> بزرگ‌ترین پهلوان داستان‌های شاهنامه کیست؟ [citation:1]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ جواب: بزرگ‌ترین پهلوان داستان‌های شاهنامه، رستم است. [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۳:</strong> آرامگاه فردوسی در کدام شهر قرار دارد؟ [citation:1]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ جواب: آرامگاه فردوسی در شهر توس قرار دارد. [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۴:</strong> شاهنامه دربارهٔ چیست؟ [citation:1]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">✅ جواب: شاهنامه دربارهٔ داستان‌های ایران و پهلوانان آن است. [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۵:</strong> «صفت عالی» یعنی چه؟ چند مثال از درس بزن. [citation:8]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">✅ جواب: صفت عالی یعنی صفتی که نشان می‌دهد چیزی از همه برتر است. مثل: بزرگ‌ترین، زیباترین. در درس «بزرگترین کتاب‌های زبان فارسی» آمده است. [citation:8]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۶:</strong> «یک کلاغ، چهل کلاغ» یعنی چه؟ [citation:8]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">✅ جواب: یعنی وقتی یک خبر ساده دهان‌به‌دهان گفته می‌شود، هر کسی چیزی به آن اضافه می‌کند و خبر بزرگ‌تر و تغییر یافته به دیگران می‌رسد. [citation:8]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۷:</strong> هم‌معنی کلمه «پهلوان» چیست؟  </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">✅ جواب: هم‌معنی «پهلوان»، «قهرمان» و «جنگاور» است.  </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال ۸:</strong> چرا مردم ایران به فردوسی احترام می‌گذارند؟ [citation:1]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">✅ جواب: چون فردوسی با سرودن شاهنامه، زبان فارسی و داستان‌های پهلوانان ایران را زنده نگه داشت. [citation:1]</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: سوالات تستی ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">گزینه درست رو انتخاب کن! ✅ سبز = درست | ❌ قرمز = اشتباه</p>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۱:</strong> فردوسی چند سال برای نوشتن شاهنامه زحمت کشید؟ [citation:1]</p>
+                <div class="quiz-options" data-correct="30">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> ۲۰ سال</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> ۳۰ سال [citation:1]</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> ۴۰ سال</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> ۵۰ سال</div>
+                </div>
+                <div id="q1-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۲:</strong> بزرگ‌ترین پهلوان شاهنامه کیست؟ [citation:1]</p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> فردوسی</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> سعدی</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> رستم [citation:1]</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> حافظ</div>
+                </div>
+                <div id="q2-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۳:</strong> آرامگاه فردوسی در کدام شهر است؟ [citation:1]</p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> مشهد</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> تهران</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> شیراز</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> توس [citation:1]</div>
+                </div>
+                <div id="q3-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۴:</strong> «شاهنامه» جزو کدام نوع ادبیات است؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> داستان</div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> شعر [citation:1]</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> نثر</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> نمایشنامه</div>
+                </div>
+                <div id="q4-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال ۵:</strong> کدام یک هم‌معنی «پهلوان» است؟  </p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" data-value="1"><span class="letter">الف</span> قهرمان  </div>
+                    <div class="quiz-option" data-value="2"><span class="letter">ب</span> شاعر</div>
+                    <div class="quiz-option" data-value="3"><span class="letter">ج</span> نویسنده</div>
+                    <div class="quiz-option" data-value="4"><span class="letter">د</span> معلم</div>
+                </div>
+                <div id="q5-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 12: داستان کوتاه ===== -->
+        <div class="section">
+            <h2>📖 داستان کوتاه</h2>
+            <div class="highlight-gold">
+                <p><strong>«حکیم توس، فردوسی بزرگ»</strong></p>
+                <p>روزی در کلاس، معلم از دانش‌آموزان پرسید: «آیا می‌دانید فردوسی کیست؟» سارا دستش را بلند کرد و گفت: «فردوسی شاعر بزرگ ایران است که شاهنامه را نوشت.» معلم گفت: «آفرین! فردوسی ۳۰ سال زحمت کشید تا داستان‌های پهلوانان ایران را به شعر بنویسد. بزرگ‌ترین پهلوان شاهنامه، رستم است.» [citation:1]</p>
+                <p>احمد پرسید: «آرامگاه فردوسی کجاست؟» معلم پاسخ داد: «آرامگاه فردوسی در شهر توس است، نه در مشهد.» [citation:1]</p>
+                <p>معلم ادامه داد: «فردوسی با نوشتن شاهنامه، زبان فارسی را زنده نگه داشت. به خاطر همین کار بزرگ، مردم ایران همیشه به او احترام می‌گذارند.» [citation:1]</p>
+                <p style="margin-top:10px;"><strong>نتیجه:</strong> فردوسی با شاهنامه، هویت و فرهنگ ایرانی را برای همیشه زنده نگه داشت. [citation:3] </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 13: نکات مهم ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ <strong>فردوسی</strong> شاعر بزرگ حماسه‌سرای ایران است. [citation:1]</li>
+                <li>✅ او <strong>۳۰ سال</strong> برای نوشتن شاهنامه زحمت کشید. [citation:1]</li>
+                <li>✅ <strong>شاهنامه</strong> یکی از بزرگترین کتاب‌های زبان فارسی است. [citation:1]</li>
+                <li>✅ <strong>رستم</strong> بزرگ‌ترین پهلوان داستان‌های شاهنامه است. [citation:1]</li>
+                <li>✅ آرامگاه فردوسی در شهر <strong>توس</strong> قرار دارد. [citation:1]</li>
+                <li>✅ <strong>صفت عالی</strong> یعنی صفتی که نشان می‌دهد چیزی از همه برتر است. مثل: بزرگ‌ترین، زیباترین. [citation:8]</li>
+                <li>✅ <strong>یک کلاغ، چهل کلاغ</strong> یعنی خبر ساده با دهان‌به‌دهان شدن تغییر می‌کند. [citation:8]</li>
+                <li>✅ فردوسی با شاهنامه، <strong>زبان فارسی</strong> را زنده نگه داشت. [citation:1]</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 14: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱۲ (فردوسی):</strong></p>
+                <p>• <strong>فردوسی:</strong> شاعر بزرگ حماسه‌سرای ایران، حکیم توس [citation:3]</p>
+                <p>• <strong>شاهنامه:</strong> کتاب فردوسی، یکی از بزرگترین کتاب‌های زبان فارسی [citation:1]</p>
+                <p>• <strong>رستم:</strong> بزرگ‌ترین پهلوان شاهنامه [citation:1]</p>
+                <p>• <strong>آرامگاه فردوسی:</strong> در شهر توس [citation:1]</p>
+                <p>• <strong>۳۰ سال:</strong> مدت زمان نوشتن شاهنامه [citation:1]</p>
+                <p>• <strong>یک کلاغ، چهل کلاغ:</strong> تغییر خبر با دهان‌به‌دهان شدن [citation:8]</p>
+                <p>• <strong>صفت عالی:</strong> بزرگ‌ترین، زیباترین [citation:8]</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۱۰ نکته طلایی برای شب امتحان:</p>
+                <p><strong>۱.</strong> فردوسی شاعر بزرگ ایران است.</p>
+                <p><strong>۲.</strong> شاهنامه کتاب فردوسی است.</p>
+                <p><strong>۳.</strong> فردوسی ۳۰ سال برای شاهنامه زحمت کشید. [citation:1]</p>
+                <p><strong>۴.</strong> رستم بزرگ‌ترین پهلوان شاهنامه است. [citation:1]</p>
+                <p><strong>۵.</strong> آرامگاه فردوسی در توس است. [citation:1]</p>
+                <p><strong>۶.</strong> همهٔ داستان‌های شاهنامه به شعر است. [citation:1]</p>
+                <p><strong>۷.</strong> بزرگ‌ترین = صفت عالی. [citation:8]</p>
+                <p><strong>۸.</strong> یک کلاغ، چهل کلاغ یعنی خبر تغییر می‌کند. [citation:8]</p>
+                <p><strong>۹.</strong> پهلوان = قهرمان.  </p>
+                <p><strong>۱۰.</strong> فردوسی زبان فارسی را زنده نگه داشت. [citation:1]</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(0,200,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(0,200,0,0.2);">
+                <p style="color:#2ecc71;">📌 ۸ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> فردوسی چند سال زحمت کشید تا شاهنامه را بنویسد؟ [citation:1]</p>
+                <p><strong>۲.</strong> بزرگ‌ترین پهلوان داستان‌های شاهنامه کیست؟ [citation:1]</p>
+                <p><strong>۳.</strong> آرامگاه فردوسی در کدام شهر قرار دارد؟ [citation:1]</p>
+                <p><strong>۴.</strong> شاهنامه دربارهٔ چیست؟ [citation:1]</p>
+                <p><strong>۵.</strong> «صفت عالی» یعنی چه؟ چند مثال بزن. [citation:8]</p>
+                <p><strong>۶.</strong> «یک کلاغ، چهل کلاغ» یعنی چه؟ [citation:8]</p>
+                <p><strong>۷.</strong> هم‌معنی کلمه «پهلوان» چیست؟  </p>
+                <p><strong>۸.</strong> چرا مردم ایران به فردوسی احترام می‌گذارند؟ [citation:1]</p>
+            </div>
+        </div>
+
+        <!-- ===== فایل محافظت از کپی ===== -->
+        <script src="js/protect.js"></script>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        function checkOption(element) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = container.parentElement.querySelector('.quiz-result');
+
+            if (container.classList.contains('answered')) return;
+
+            container.classList.add('answered');
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            const selectedValue = parseInt(element.dataset.value);
+
+            options.forEach(opt => {
+                const value = parseInt(opt.dataset.value);
+                if (value === correct) {
+                    opt.classList.add('correct');
+                } else if (opt === element && value !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            resultDiv.classList.add('show');
+            if (selectedValue === correct) {
+                resultDiv.className = 'quiz-result show pass';
+                resultDiv.textContent = '✅ آفرین! پاسخ درست است! 🎉';
+            } else {
+                resultDiv.className = 'quiz-result show fail';
+                resultDiv.textContent = '❌ پاسخ اشتباه! گزینه درست: ' + String.fromCharCode(64 + correct);
+            }
+        }
+
+        function resetAllQuizzes() {
+            document.querySelectorAll('.quiz-options').forEach(container => {
+                container.classList.remove('answered');
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                });
+            });
+            document.querySelectorAll('.quiz-result').forEach(el => {
+                el.className = 'quiz-result';
+                el.textContent = '';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    checkOption(this);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

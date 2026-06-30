@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۷: مهمان شهر ما</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🏙️ درس ۷: مهمان شهر ما</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس هفتم کتاب فارسی پایه چهارم با عنوان <strong>«مهمان شهر ما»</strong> به موضوع <strong>انتظار و استقبال از مقام معظم رهبری</strong> در یکی از سفرهای استانی می‌پردازد [citation:1]. این درس، صحنه‌های هیجان و شوق مردم برای دیدار با رهبر خود را به تصویر می‌کشد و بر مفاهیمی چون <strong>محبت، احترام به رهبر، امید به آینده و تلاش همراه با تفکر</strong> تأکید دارد. همچنین در بخش «درک و دریافت»، داستان درخت سیب و گل‌های سوسن، پیام‌های اخلاقی درباره <strong>نگاه مثبت به زندگی، پرهیز از حسادت و ارزش فداکاری</strong> را به دانش‌آموزان منتقل می‌کند [citation:1].</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفهوم <strong>انتظار و استقبال از رهبر</strong> و اهمیت آن
+                <br>• درک مفاهیم <strong>محبت، امید، تلاش و تفکر</strong> در زندگی
+                <br>• شناخت پیام‌های اخلاقی داستان <strong>درخت سیب و گل‌های سوسن</strong>
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و تحلیل داستان‌های تمثیلی
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+            <p>در این بخش، به تمام سوالات کتاب درسی از جمله فعالیت‌های «درست و نادرست»، «درک مطلب»، «درک و دریافت» و «مَثَل» پاسخ داده شده است [citation:1].</p>
+
+            <h3>📌 درست و نادرست (صفحه ۶۵)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. دانش‌آموزان همراه خانواده‌هایشان به استقبال رفته بودند.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. جنب و جوش گنجشک‌ها نشانه انتظار آنها برای ورود مهمان بود.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong> [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. گذشت زمان به درک معنی بعضی از مطالب کمک می‌کند.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ <strong>پاسخ: درست</strong> [citation:1]</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۶۵)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. با توجه به متن درس، منظور از «مهمان شهر ما» چه کسی بود؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> منظور از «مهمان شهر ما»، <strong>مقام معظم رهبری</strong> بوده است [citation:1].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. در متن درس، انتظار مردم چگونه بیان شده است؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> با پاکیزه کردن شهر، خیابان‌ها و کوچه‌ها، چهره هیجان‌زده مردم و پخش سرودهای نشاط‌انگیز از صدا و سیما [citation:1].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. چرا تلاش‌های ما باید با فکر کردن، همراه باشد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">📗 <strong>پاسخ:</strong> زیرا هیچ کار و تلاشی بدون فکر کردن و اندیشه به نتیجه نمی‌رسد [citation:1].</div>
+            </div>
+
+            <h3>📌 درک و دریافت (داستان درخت سیب - صفحه ۷۱)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. منظور درخت سیب از جمله «از این خانه همیشه بوی محبت به مشام می‌رسد» چیست؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">📗 <strong>پاسخ:</strong> یعنی اهالی این خانه همیشه با محبت با یکدیگر رفتار می‌کنند [citation:1].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. در پایان داستان، چرا گل با اینکه از شاخه جدا شده بود، خوشحال بود؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">📗 <strong>پاسخ:</strong> زیرا می‌دانست که اگر از شاخه جدا شده است برای کار مهم و خوبی بوده است؛ یعنی قرار بوده این گل به کسی داده شود که انسان فداکار و خوبی است [citation:1].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. چه فرقی بین رفتار درخت سیب با گل‌های سوسن وجود داشت؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a9')">نمایش پاسخ</button>
+                <div id="a9" class="answer-box">📗 <strong>پاسخ:</strong> درخت سیب بسیار دانا و فهمیده و نکته‌سنج بود و همه چیز را با نگاه مثبت و درست می‌دید؛ اما گل‌های سوسن بسیار کوته‌بین و حسود بودند [citation:1].</div>
+            </div>
+
+            <h3>📌 مَثَل (صفحه ۷۲)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>مفهوم تصویر با کدام یک از مَثَل‌های زیر ارتباط دارد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a10')">نمایش پاسخ</button>
+                <div id="a10" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <strong>جوینده، یابنده است</strong> [citation:1].
+                    <br>• دیگر گزینه‌ها: «با یک گل بهار نمی‌شود»، «فلفل نبین چه ریزه، بشکن ببین چه تیزه»، «کوه به کوه نمی‌رسد، آدم به آدم می‌رسد» [citation:1].
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>استقبال</td><td>پذیرایی، پیشواز </td><td>هیجان</td><td>شور و شوق، ناراحتی شدید </td></tr>
+                        <tr><td>سرور</td><td>شادی، خوشحالی </td><td>نشاط</td><td>شادابی </td></tr>
+                        <tr><td>خروش</td><td>فریاد، غوغا </td><td>چشم‌انتظار</td><td>چشم به راه </td></tr>
+                        <tr><td>مشتاق</td><td>آرزومند </td><td>حضور</td><td>حاضر بودن </td></tr>
+                        <tr><td>حدس</td><td>گمان </td><td>پیشاپیش</td><td>قبل از هر چیز </td></tr>
+                        <tr><td>جنب و جوش</td><td>تلاش و فعالیت </td><td>آماده</td><td>مهیا </td></tr>
+                        <tr><td>رفتن</td><td>به راه افتادن، حرکت کردن </td><td>منتظر</td><td>چشم به راه </td></tr>
+                        <tr><td>مهمان</td><td>کسی که به خانه کسی می‌رود </td><td>پاکیزه</td><td>تمیز </td></tr>
+                        <tr><td>کوچه</td><td>خیابان کوچک </td><td>اندیشه</td><td>فکر </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>آمدن</td><td>رفتن </td><td>شیرین</td><td>تلخ </td></tr>
+                        <tr><td>دوست</td><td>دشمن </td><td>سفید</td><td>سیاه </td></tr>
+                        <tr><td>خوشحال</td><td>غمگین </td><td>گرم</td><td>سرد </td></tr>
+                        <tr><td>نزدیک</td><td>دور </td><td>زود</td><td>دیر </td></tr>
+                        <tr><td>بزرگ</td><td>کوچک </td><td>بالا</td><td>پایین </td></tr>
+                        <tr><td>زیبا</td><td>زشت </td><td>نرم</td><td>سخت </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>مهمان</td><td>مهمانی </td><td>نشاط</td><td>شاد </td></tr>
+                        <tr><td>خروش</td><td>خروشان </td><td>اندیشه</td><td>فکر، متفکر </td></tr>
+                        <tr><td>حدس</td><td>حدس زدن </td><td>سرور</td><td>مسرور </td></tr>
+                        <tr><td>پاک</td><td>پاکیزه، پاکی </td><td>حرکت</td><td>متحرک </td></tr>
+                        <tr><td>چشم</td><td>چشم‌انتظار، چشم‌داشت </td><td>آماده</td><td>آمادگی </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع درس:</strong> استقبال و انتظار مردم برای دیدار با مقام معظم رهبری. </li>
+                    <li><strong>مهمان شهر:</strong> مقام معظم رهبری [citation:1].</li>
+                    <li><strong>نشانه‌های انتظار مردم:</strong> پاکیزه کردن شهر، خیابان‌ها و کوچه‌ها، چهره هیجان‌زده مردم و پخش سرودهای نشاط‌انگیز [citation:1].</li>
+                    <li><strong>جنب و جوش گنجشک‌ها</strong> نشانه انتظار برای ورود مهمان بود [citation:1].</li>
+                    <li><strong>تلاش بدون فکر</strong> به نتیجه نمی‌رسد [citation:1].</li>
+                    <li><strong>درخت سیب</strong> نماد دانایی و نگاه مثبت است [citation:1].</li>
+                    <li><strong>گل‌های سوسن</strong> نماد کوته‌بینی و حسادت هستند [citation:1].</li>
+                    <li>گل از اینکه برای کار خوبی از شاخه جدا شده بود، خوشحال بود [citation:1].</li>
+                    <li><strong>مَثَل درس:</strong> «جوینده، یابنده است» [citation:1].</li>
+                    <li><strong>استقبال</strong> یعنی پیشواز و پذیرایی. </li>
+                    <li><strong>سرور</strong> یعنی شادی و خوشحالی. </li>
+                    <li><strong>خروش</strong> یعنی فریاد و غوغا. </li>
+                    <li><strong>مشتاق</strong> یعنی آرزومند. </li>
+                    <li><strong>حدس</strong> یعنی گمان. </li>
+                    <li><strong>نشاط</strong> یعنی شادابی. </li>
+                    <li><strong>چشم‌انتظار</strong> یعنی چشم به راه. </li>
+                    <li><strong>پیشاپیش</strong> یعنی قبل از هر چیز. </li>
+                    <li><strong>جنب و جوش</strong> یعنی تلاش و فعالیت. </li>
+                    <li>متضاد <strong>آمدن</strong>، <strong>رفتن</strong> است. </li>
+                    <li>متضاد <strong>دوست</strong>، <strong>دشمن</strong> است. </li>
+                    <li>متضاد <strong>خوشحال</strong>، <strong>غمگین</strong> است. </li>
+                    <li>متضاد <strong>نزدیک</strong>، <strong>دور</strong> است. </li>
+                    <li>هم‌خانواده <strong>مهمان</strong>، <strong>مهمانی</strong> است. </li>
+                    <li>هم‌خانواده <strong>نشاط</strong>، <strong>شاد</strong> است. </li>
+                    <li>هم‌خانواده <strong>خروش</strong>، <strong>خروشان</strong> است. </li>
+                    <li>هم‌خانواده <strong>اندیشه</strong>، <strong>فکر</strong> است. </li>
+                    <li>هم‌خانواده <strong>پاک</strong>، <strong>پاکیزه</strong> است. </li>
+                    <li>هم‌خانواده <strong>چشم</strong>، <strong>چشم‌انتظار</strong> است. </li>
+                    <li>درس «مهمان شهر ما» بر <strong>محبت، امید و تلاش همراه با تفکر</strong> تأکید دارد. </li>
+                    <li>داستان درخت سیب، <strong>نگاه مثبت و پرهیز از حسادت</strong> را به ما می‌آموزد. </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>منظور از «مهمان شهر ما» در این درس چه کسی بود؟</strong> </li>
+                    <li><strong>انتظار مردم چگونه در متن درس بیان شده است؟</strong> </li>
+                    <li><strong>چرا تلاش‌های ما باید با فکر کردن همراه باشد؟</strong> </li>
+                    <li><strong>منظور درخت سیب از «بوی محبت» چه بود؟</strong> </li>
+                    <li><strong>چرا گل از اینکه از شاخه جدا شد، خوشحال بود؟</strong> </li>
+                    <li><strong>تفاوت رفتار درخت سیب و گل‌های سوسن چه بود؟</strong> </li>
+                    <li><strong>مَثَل «جوینده، یابنده است» چه معنایی دارد؟</strong> </li>
+                    <li><strong>معنی کلمه «خروش» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «دوست» را بنویسید.</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «نشاط» را بنویسید.</strong> </li>
+                    <li><strong>از داستان درخت سیب چه پیامی می‌گیرید؟</strong> </li>
+                    <li><strong>جنب و جوش گنجشک‌ها نشانه چه چیزی بود؟</strong> </li>
+                    <li><strong>معنی کلمه «چشم‌انتظار» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «خوشحال» چیست؟</strong> </li>
+                    <li><strong>چرا در این درس از مَثَل «جوینده، یابنده است» استفاده شده است؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۷ (مهمان شهر ما):</strong></p>
+                <p>• <strong>موضوع:</strong> استقبال و انتظار مردم برای دیدار با مقام معظم رهبری [citation:1].</p>
+                <p>• <strong>پیام اصلی:</strong> محبت، احترام به رهبر، امید به آینده و تلاش همراه با تفکر.</p>
+                <p>• <strong>داستان درخت سیب:</strong> نگاه مثبت، پرهیز از حسادت و ارزش فداکاری [citation:1].</p>
+                <p>• <strong>مَثَل درس:</strong> «جوینده، یابنده است» [citation:1].</p>
+                <p>• <strong>کلمات مهم:</strong> استقبال، سرور، خروش، مشتاق، حدس، نشاط، چشم‌انتظار، پیشاپیش، جنب و جوش.</p>
+                <p>• <strong>متضادهای مهم:</strong> آمدن/رفتن، دوست/دشمن، خوشحال/غمگین، نزدیک/دور.</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> مهمان/مهمانی، نشاط/شاد، خروش/خروشان، اندیشه/فکر.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

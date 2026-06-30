@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۶: فداکاران</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🫂 درس ۶: فداکاران</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس ششم کتاب فارسی پایه سوم با عنوان <strong>«فداکاران»</strong> به موضوع <strong>ایثار و از خودگذشتگی</strong> در راه وطن و همنوعان می‌پردازد. این درس، دانش‌آموزان را با زندگی و فداکاری چند تن از قهرمانان ملی آشنا می‌کند و بر اهمیت ماندگاری نام این انسان‌های بزرگ در اذهان عمومی تأکید دارد [citation:2][citation:3].</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفهوم <strong>فداکاری</strong> و <strong>ایثار</strong>
+                <br>• شناخت چند تن از <strong>قهرمانان ملی</strong> و فداکاران ایران
+                <br>• یادگیری کلمات جدید و کاربرد آنها در جمله
+                <br>• آشنایی با <strong>زمان گذشته</strong> در جمله‌های فارسی
+                <br>• تقویت <strong>مهارت خواندن</strong> و <strong>درک مطلب</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📝 متن کامل درس</h2>
+            <div class="highlight-blue">
+                <p>همیشه انسان‌های بزرگ و فداکاری هستند که برای نجات جان دیگران یا کمک به همنوعان، جان خود را به خطر می‌اندازند؛ به همین سبب نام و یاد این افراد فداکار، در ذهن مردم، جاودانه می‌ماند [citation:2].</p>
+                <p>از اینگونه انسان‌های بزرگ و افتخارآفرین، در هر کشوری، بسیار هست. در کشور بزرگ ایران نیز مردان و زنان، حتّی کودکان و نوجوانانِ فداکار، فراوانند. زندگی این انسان‌ها، سرمشق و چراغ راه ماست [citation:2].</p>
+                <p>آیا تاکنون نام شهید سَهام خیّام، شهید محمّدحسین فهمیده، ریزعلی خواجَوی و حسن امیدزاده را شنیده‌اید؟ [citation:2]</p>
+                <p><strong>سَهام خیّام</strong>، دختر دوازده ساله‌ای بود که در شهر هویزه زندگی می‌کرد. او دختری درس‌خوان و باهوش بود. سَهام دوره‌ی دبستان را با موفّقیت به پایان رساند و با اشتیاق در کلاس اوّل راهنمایی ثبت نام کرد؛ ولی به علّت آغاز جنگ تحمیلی و اشغال شهر، نتوانست به مدرسه برود. سَهام از اینکه شهر و مدرسه‌اش را در چنگ دشمن می‌دید، آرام و قرار نداشت و با پرتاب سنگ، دشمن را آزار می‌داد. سرانجام در پانزدهم مهرماه ۱۳۵۹، رگبار گلوله‌ی اشغالگران، سَهام را به آغوش خدا رساند [citation:2].</p>
+                <p><strong>محمّدحسین فهمیده</strong>، نوجوان فداکاری بود که نارنجک به کمر بست و در زیر زنجیرهای تانک دشمن، جان خود را فدا کرد تا از پیشروی آنان به سوی خاک ایران جلوگیری کند. هنگامیکه خبرِ شهادت دِلیرانه‌ی او پخش شد، امام خمینی «قدِّسَ سِرُّهُ» فرمودند: «رهبر ما آن طفل دوازده ساله‌ای است که با نارنجک، خود را زیر تانک دشمن انداخت» [citation:2][citation:3].</p>
+                <p>در غروب یک روز سرد پاییزی، وقتی <strong>ریزعلی خواجَوی</strong> از مزرعه به خانه برمی‌گشت، متوجّه شد که بر اثر ریزش کوه، مسیر حرکت قطار، بسته شده است [citation:2].</p>
+                <p>در این هنگام، صدای آمدن قطار، در کوه پیچید. ریزعلی به سرعت، پیراهنش را به چوب دستی بست، نفت فانوسی را که به دست داشت، رویِ آن ریخت و آتش زد و به سمت قطار دوید. راننده‌ی قطار، با دیدن آتش، قطار را نگه داشت و جان مسافران از مرگ حتمی، نجات یافت [citation:2].</p>
+                <p><strong>حسن امیدزاده</strong>، معلّم فداکاری بود که در یک واقعه‌ی آتش‌سوزی، جان دانش‌آموزان را نجات داد. وقتی بخاریِ کلاس، آتش گرفت و دودکش آن افتاد، دانش‌آموزان در میانِ شعله‌های آتش و دود، گرفتار شدند. این معلّم شجاع و فداکار، جان خود را به خطر انداخت و عدّه‌ای از دانش‌آموزان را نجات داد [citation:2].</p>
+                <p>ما به اینگونه دانش‌آموزان، دهقانان و معلّمان فداکار، افتخار می‌کنیم؛ آنان انسان‌های بزرگی هستند. اگر به کوچه‌ها و خیابان‌های شهرها و روستاها نگاه کنید، نام این انسان‌های شریف و فداکار را می‌بینید [citation:2].</p>
+                <p>ما به این انسان‌های بزرگ و دوست داشتنی، احترام می‌گذاریم و می‌کوشیم تا از آنها سرمشق بگیریم [citation:2].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <p><strong>فداکار:</strong> کسی که از مال یا جان خود برای کمک به دیگران می‌گذرد</p>
+                <p><strong>افتخارآفرین:</strong> کسی که باعث سربلندی و افتخار شود</p>
+                <p><strong>سرمشق:</strong> الگو، نمونه‌ی خوب برای پیروی</p>
+                <p><strong>چراغ راه:</strong> راهنما، کسی که راه را نشان می‌دهد</p>
+                <p><strong>دلیرانه:</strong> شجاعانه، با دلیری</p>
+                <p><strong>اشغال:</strong> تصرف، به دست گرفتن</p>
+                <p><strong>آرام و قرار:</strong> آسایش و آرامش</p>
+                <p><strong>رگبار:</strong> تیراندازی پیاپی</p>
+                <p><strong>نارنجک:</strong> بمب دستی کوچک</p>
+                <p><strong>زنجیرهای تانک:</strong> مسیر حرکت تانک</p>
+                <p><strong>دودکش:</strong> لوله‌ی خروج دود</p>
+                <p><strong>شعله:</strong> آتش، زبانه‌های آتش</p>
+                <p><strong>دشمن:</strong> مخالف، بیگانه</p>
+                <p><strong>مسافران:</strong> کسانی که با قطار سفر می‌کنند</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: پاسخ سوالات کتاب ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۵۳)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> ریزعلی چیزی برای آتش زدن نداشت.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong> [citation:3]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> حسن امیدزاده، اهل هویزه بود.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> [citation:3]</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۵۳)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> رفتار شهید خیّام و شهید فهمیده، چه شباهتی با هم داشتند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> هر دو با آنچه که در دست داشتند، جانشان را برای دفاع از میهن خویش فدا کردند و برای همیشه در یادها زنده ماندند [citation:3].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> غیر از افرادی که نام آنها در درس آمده، چه کسانی را می‌شناسی که با فداکاری خود، به دیگران کمک کرده‌اند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> دکتر سید محمد موسوی (شهید سلامت)، شهید علی امینی (شهید آتشنشان)، شهید حسین تقی‌پور (شهید مدافع امنیت) [citation:3].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> جمله معروف امام خمینی «قُدِّسَ سِرُّه» بعد از شهادت محمد حسین فهمیده چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> فرمودند: «رهبر ما آن طفل دوازده ساله‌ای است که با نارنجک، خود را زیر تانک دشمن انداخت» [citation:2][citation:3].</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۵۳)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به جمله‌های زیر دقّت کن و جاهای خالی را با کلمه‌های مناسب کامل کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:3]<br>
+                    خط‌کش، وسیله‌ای است که با آن، خط می‌کشند.<br>
+                    میخ‌کش، وسیله‌ای است که با آن، میخ را از تخته بیرون می‌کشند.<br>
+                    <strong>حالا تو بگو:</strong><br>
+                    دودکش وسیله‌ای است که دود را از خانه بیرون می‌کشد.<br>
+                    بارکش، وسیله‌ای است که با آن بار می‌کشند.
+                </div>
+            </div>
+
+            <h3>📌 نگاه کن و بگو (صفحه ۵۴)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به تصویرها نگاه کن و درباره‌ی آنها گفت‌وگو کنید.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:3]<br>
+                    ۱- یک روز وقتی محمّد از مدرسه برمی‌گشت، کنار خیابان جانبازی را دید که قصد عبور از خیابان را دارد ولی عبور ماشین‌ها به او اجازه این کار را نمی‌دهند.<br>
+                    ۲- جلوتر رفت و گفت: «اجازه می‌دهید کمکتان کنم؟» مرد با خوش‌رویی لبخندی زد و پاسخ داد: «محبّت می‌کنی.» محمّد دسته ویلچر را گرفت.<br>
+                    ۳- برای ماشینی که به آنها نزدیک می‌شد، دستش را بلند کرد، ماشین ایستاد، ویلچر را به آرامی به سمت دیگر خیابان حرکت داد و هر دو از خیابان رد شدند.
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۵۴)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به متن زیر دقت کن و بگو: «دیروز چه کارهایی انجام دادی؟»</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">
+                    📗 <strong>پاسخ:</strong> [citation:3]<br>
+                    دیروز با اجازه پدر و مادرم برای درس خواندن به خانه‌ی دوستم رفتم. مطالب را با هم خواندیم و اشکالات یکدیگر را برطرف کردیم و برای پرسش و پاسخ کلاس آماده شدیم.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>فداکار، افتخارآفرین، سرمشق، چراغ راه، اشغال، دلیرانه، آرام و قرار، رگبار، نارنجک، دودکش، مسافران، شجاعت، ایثار، هویزه، خیّام، فهمیده، خواجَوی، امیدزاده، مقدس، تحمیلی، زنجیر، تانک، فانوس، حتمی، نجات، شعله، احترام، میکوشیم</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس بر <strong>اهمیت فداکاری و از خودگذشتگی</strong> در راه وطن و همنوعان تأکید دارد. دانش‌آموزان با زندگی قهرمانانی آشنا می‌شوند که با ایثار خود، نامشان را در تاریخ ماندگار کرده‌اند و یاد می‌گیرند که این انسان‌های بزرگ، <strong>سرمشق و چراغ راه</strong> زندگی ما هستند [citation:2].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۶ (فداکاران):</strong></p>
+                <p>• <strong>موضوع:</strong> فداکاری و ایثار در راه وطن و همنوعان</p>
+                <p>• <strong>قهرمانان درس:</strong> سَهام خیّام، محمّدحسین فهمیده، ریزعلی خواجَوی، حسن امیدزاده [citation:2]</p>
+                <p>• <strong>پیام درس:</strong> نام و یاد انسان‌های فداکار در ذهن مردم جاودانه می‌ماند</p>
+                <p>• <strong>زمان در درس:</strong> فعل‌های این درس در زمان گذشته هستند</p>
+                <p>• <strong>ساختار کلمات:</strong> کلماتی مثل دودکش، بارکش، خط‌کش و میخ‌کش</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> رفتار شهید خیّام و شهید فهمیده چه شباهتی با هم داشت؟</p>
+                <p><strong>۲.</strong> جمله معروف امام خمینی درباره محمدحسین فهمیده چیست؟</p>
+                <p><strong>۳.</strong> ریزعلی خواجَوی چگونه مسافران قطار را نجات داد؟</p>
+                <p><strong>۴.</strong> هم‌خانواده کلمات «دودکش» و «بارکش» را بنویسید.</p>
+                <p><strong>۵.</strong> درس «فداکاران» چه پیامی به ما می‌دهد؟</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

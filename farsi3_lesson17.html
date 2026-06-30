@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۱۷: چشم‌های آسمان</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>⭐ درس ۱۷: چشم‌های آسمان</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس هفدهم و آخرین درس کتاب فارسی پایه سوم با عنوان <strong>«چشم‌های آسمان»</strong> به موضوع <strong>آفرینش آسمان</strong> و <strong>شگفتی‌های آن</strong> می‌پردازد . این درس در دو بخش اصلی ارائه شده است: <strong>«بخوان و بیندیش»</strong> با عنوان «چشم‌های آسمان» و <strong>«آفرینش حلزون»</strong> که داستان جذابی از زبان ملخ و عنکبوت است . همچنین در پایان درس، شعر <strong>«نیایش»</strong> به موضوع <strong>سپاس از خدای یکتا</strong> و <strong>اهمیت درس خواندن</strong> می‌پردازد .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>شگفتی‌های آفرینش آسمان</strong> و <strong>عظمت خداوند</strong>
+                <br>• درک مفهوم <strong>چرخش زمین</strong> و <strong>پیدایش روز و شب</strong> و <strong>چهار فصل</strong> [citation:1] 
+                <br>• یادگیری <strong>داستان تمثیلی</strong> «آفرینش حلزون» و پیام‌های آن درباره <strong>همدلی</strong> و <strong>پرهیز از قضاوت عجولانه</strong>
+                <br>• آشنایی با <strong>شعر نیایش</strong> و <strong>سپاس از خداوند</strong> برای نعمت علم و دانش
+                <br>• یادگیری <strong>پسوند «انه»</strong> برای ساختن صفت (زنانه، مردانه، کودکانه، دوستانه)
+                <br>• تقویت <strong>مهارت خواندن</strong>، <strong>درک مطلب</strong> و <strong>نوشتن گزارش</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن درس اول - چشم‌های آسمان ===== -->
+        <div class="section">
+            <h2>📖 چشم‌های آسمان (متن اول)</h2>
+            <div class="highlight-blue" style="line-height:2.5; font-size:1.1rem;">
+                <p>آسمان شب را تماشا کن! در این آسمان تاریک و گسترده، خورشید، ماه، ستاره‌ها، سیاره‌ها و … چشمانی هستند که در شب نورافشانی می‌کنند. بعضی از آنها کوچک‌اند و برخی بزرگ. هرکدام جای خود را دارند و به نوبه‌ی خود، بر زیبایی آسمان می‌افزایند .</p>
+                <p>آسمان عظیم و بی‌نهایت، هر روز و هر شب، منظره‌های شگفت‌انگیزی را به ما نشان می‌دهد . آسمان روز، خورشید را به ما نشان می‌دهد و آسمان شب، ماه و ستارگان را .</p>
+                <p>زمین ما هر شبانه‌روز یک بار به دور خود می‌چرخد. در این چرخش، وقتی روبه‌روی خورشید قرار می‌گیریم، <strong>روز</strong> می‌شود و ما خورشید را می‌بینیم. وقتی پشت به خورشید می‌شویم، <strong>شب</strong> می‌شود و ماه و ستارگان را می‌بینیم .</p>
+                <p>زمین همچنین سالی یک بار به دور ستاره‌ی خورشید می‌چرخد و <strong>چهار فصل</strong> زیبا، که هدیه‌ی خداوند مهربان است، نتیجه‌ی این چرخش عظیم و باشکوه است [citation:1] .</p>
+                <p>چه زیباست این نظام دقیق و حساب‌شده! هرچه بیشتر به آسمان بنگریم، بیشتر به <strong>عظمت</strong> و <strong>قدرت</strong> آفریدگار پی می‌بریم و به او نزدیک‌تر می‌شویم.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: متن دوم - آفرینش حلزون ===== -->
+        <div class="section">
+            <h2>🐌 آفرینش حلزون (متن دوم)</h2>
+            <div class="highlight-green" style="line-height:2.5; font-size:1.1rem;">
+                <p>روزی <strong>ملخ</strong> و <strong>عنکبوت</strong> روی تخته سنگی نشسته بودند و از زیبایی‌های طبیعت لذت می‌بردند. ناگهان <strong>حلزون</strong> از کنار آنها عبور کرد. ولی ناگهان لیز خورد و روی زمین افتاد. عنکبوت وقتی این صحنه را دید، حسابی خنده‌اش گرفت .</p>
+                <p>ملخ به عنکبوت گفت: «چرا مسخره‌اش می‌کنی؟!»</p>
+                <p>عنکبوت گفت: «نه دوست من، از من ناراحت نشو! من تو را مسخره نمی‌کنم. اصلاً به من بگو ببینم چه کسی اینجا را لیز کرده است تا خودم حسابش را برسم!» [citation:1]</p>
+                <p>ملخ که این حرف را شنید، به حلزون گفت: «راستی! تو که اینجا را لیز کردی!»</p>
+                <p>حلزون گفت: «نه! نه! من لیز نکردم. از شما خواهش می‌کنم به حرف‌هایم گوش کنید. من وقتی راه می‌روم، از خودم مایعی لغزنده ترشح می‌شود تا بهتر حرکت کنم. این مایع باعث می‌شود که راحت‌تر بروم.»  </p>
+                <p>ملخ و عنکبوت از حرف حلزون شرمنده شدند و از او عذرخواهی کردند و با هم دوست شدند .</p>
+                <p>داستان به ما یاد می‌دهد که باید <strong>جلوی پایمان را خوب نگاه کنیم</strong> تا زمین نخوریم و کسی را هم <strong>سرزنش نکنیم</strong>. نباید دیگران را بدون دلیل مسخره کنیم و باید <strong>مهربان</strong> باشیم [citation:1][citation:7].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: شعر نیایش ===== -->
+        <div class="section">
+            <h2>📜 شعر نیایش</h2>
+            <div class="highlight-purple" style="text-align:center; line-height:2.8; font-size:1.15rem;">
+                <p>حَمد بر کردگار یکتا باد</p>
+                <p>که مرا شوق درس خواندن داد</p>
+                <br>
+                <p>آشنا کرد چشم مرا با کتاب</p>
+                <p>داد توفیق خیرم از هر باب</p>
+                <br>
+                <p>در سر من هوای درس نهاد</p>
+                <p>در دل من محبّت استاد</p>
+                <br>
+                <p>مهربان است آن که بنده نواز است</p>
+                <p>سپاسش باد، کز سپاس بی‌نیاز است</p>
+            </div>
+            <div class="highlight-gold">
+                <p><strong>📚 معنی شعر نیایش:</strong></p>
+                <p>• <strong>حَمد بر کردگار یکتا باد / که مرا شوق درس خواندن داد</strong> → سپاس و ستایش مخصوص خدای یگانه است که به من اشتیاق و علاقه‌ی درس خواندن داد [citation:7].</p>
+                <p>• <strong>آشنا کرد چشم مرا با کتاب / داد توفیق خیرم از هر باب</strong> → خداوند چشم مرا با کتاب آشنا کرد و در هر زمینه‌ای توفیق نیکی به من عطا کرد [citation:7].</p>
+                <p>• <strong>در سر من هوای درس نهاد / در دل من محبّت استاد</strong> → خداوند در سر من میل به درس خواندن و در قلبم عشق به معلم را قرار داد [citation:7].</p>
+                <p>• <strong>مهربان است آن که بنده نواز است / سپاسش باد، کز سپاس بی‌نیاز است</strong> → خداوند مهربان است و بندگانش را نوازش می‌کند. سپاس مخصوص اوست که از سپاس ما بی‌نیاز است [citation:7].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>آسمان</td><td>فضای بالای سر ما، محل قرار گرفتن خورشید، ماه و ستارگان</td></tr>
+                        <tr><td>عظیم</td><td>بسیار بزرگ، با عظمت</td></tr>
+                        <tr><td>نورافشانی</td><td>پرتو افکندن، روشنایی بخشیدن</td></tr>
+                        <tr><td>شگفت‌انگیز</td><td>باعث تعجب، بسیار جالب</td></tr>
+                        <tr><td>بی‌نهایت</td><td>بی‌پایان، بدون انتها</td></tr>
+                        <tr><td>آفرینش</td><td>خلقت، آفریدن</td></tr>
+                        <tr><td>چرخش</td><td>گردش، چرخیدن</td></tr>
+                        <tr><td>شبانه‌روز</td><td>یک شب و یک روز، ۲۴ ساعت</td></tr>
+                        <tr><td>سیاره</td><td>جرم آسمانی که به دور خورشید می‌چرخد</td></tr>
+                        <tr><td>اشتیاق</td><td>شوق و علاقه شدید</td></tr>
+                        <tr><td>آراسته</td><td>آرایش کرده، زیبا کرده</td></tr>
+                        <tr><td>فضایی</td><td>مربوط به فضا</td></tr>
+                        <tr><td>محافظت</td><td>مراقبت، نگهداری</td></tr>
+                        <tr><td>عنکبوت</td><td>حشره‌ای که تار می‌تند</td></tr>
+                        <tr><td>لغزنده</td><td>لیز، سرخورنده</td></tr>
+                        <tr><td>معمولاً</td><td>بیشتر وقت‌ها</td></tr>
+                        <tr><td>شادمان</td><td>خوشحال و شاد</td></tr>
+                        <tr><td>حمد</td><td>ستایش</td></tr>
+                        <tr><td>کردگار</td><td>آفریدگار، خالق</td></tr>
+                        <tr><td>یکتا</td><td>یگانه، بی‌همتا</td></tr>
+                        <tr><td>توفیق</td><td>موفقیت، کامیابی</td></tr>
+                        <tr><td>باب</td><td>موضوع، زمینه، بخش</td></tr>
+                        <tr><td>محبت</td><td>دوست داشتن، عشق</td></tr>
+                        <tr><td>استاد</td><td>معلم، آموزگار</td></tr>
+                        <tr><td>بنده‌نواز</td><td>کسی که به بندگانش مهربانی می‌کند</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>روز</td><td>شب [citation:2][citation:7]</td></tr>
+                        <tr><td>شادمان</td><td>غمگین [citation:2][citation:7]</td></tr>
+                        <tr><td>بزرگ</td><td>کوچک [citation:7]</td></tr>
+                        <tr><td>سکوت</td><td>سر و صدا [citation:2][citation:7]</td></tr>
+                        <tr><td>پر</td><td>خالی [citation:7]</td></tr>
+                        <tr><td>وصل کردن</td><td>جدا کردن [citation:2][citation:7]</td></tr>
+                        <tr><td>تابستان</td><td>زمستان [citation:7]</td></tr>
+                        <tr><td>هرگز</td><td>همیشه [citation:7]</td></tr>
+                        <tr><td>دوستانه</td><td>دشمنانه</td></tr>
+                        <tr><td>پایین</td><td>بالا [citation:2]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>عظیم</td><td>عظمت، تعظیم [citation:2][citation:7]</td></tr>
+                        <tr><td>اشتیاق</td><td>شوق، مشتاق [citation:2][citation:7]</td></tr>
+                        <tr><td>وسیع</td><td>وسعت، واسع [citation:2][citation:7]</td></tr>
+                        <tr><td>معمولاً</td><td>معمولی، معمول [citation:2][citation:7]</td></tr>
+                        <tr><td>شکل</td><td>اشکال، متشکل، تشکیل [citation:2][citation:7]</td></tr>
+                        <tr><td>حال</td><td>احوال، حالا [citation:2][citation:7]</td></tr>
+                        <tr><td>حمد</td><td>حمدان، حمدیه [citation:7]</td></tr>
+                        <tr><td>کردگار</td><td>کردار [citation:7]</td></tr>
+                        <tr><td>یکتا</td><td>یکتایی [citation:7]</td></tr>
+                        <tr><td>آشنا</td><td>آشنایی [citation:7]</td></tr>
+                        <tr><td>چشم</td><td>چشمه، چشم‌انداز [citation:7]</td></tr>
+                        <tr><td>توفیق</td><td>توفیق‌یاب، توفیق‌مند [citation:7]</td></tr>
+                        <tr><td>خیر</td><td>خیرات، خیرخواه [citation:7]</td></tr>
+                        <tr><td>محبت</td><td>محبوب [citation:7]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: کلمات با پسوند «انه» ===== -->
+        <div class="section">
+            <h2>🌸 کلمات با پسوند «انه»</h2>
+            <div class="highlight-pink">
+                <p>در این درس با پسوند <strong>«انه»</strong> آشنا می‌شویم که برای ساختن صفت به کار می‌رود [citation:1] [citation:7].</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>زنانه</td><td>مربوط به زن</td></tr>
+                        <tr><td>مردانه</td><td>مربوط به مرد</td></tr>
+                        <tr><td>کودکانه</td><td>مربوط به کودک</td></tr>
+                        <tr><td>دوستانه</td><td>مربوط به دوستی</td></tr>
+                        <tr><td>روزانه</td><td>مربوط به روز</td></tr>
+                        <tr><td>شبانه</td><td>مربوط به شب</td></tr>
+                        <tr><td>پدرانه</td><td>مربوط به پدر</td></tr>
+                        <tr><td>مادرانه</td><td>مربوط به مادر</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>💡 نکته:</strong> پسوند «انه» به کلمه اضافه می‌شود و آن را به صفت تبدیل می‌کند که نشان‌دهنده‌ی تعلق یا نسبت به چیزی است  .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۱۲۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> یک سال طول می‌کشد تا زمین یک بار دور خود بچرخد.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> یک شبانه‌روز (۲۴ ساعت) طول می‌کشد [citation:1] [citation:7].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> خورشید یک سیاره‌ی در حال حرکت است.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> خورشید یک ستاره است و در حال حرکت نیست [citation:1] [citation:7].</div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۱۲۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> چرا در طول روز، خورشید را می‌بینیم؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> چون در هر شبانه‌روز، زمین یک بار به دور خود می‌چرخد. در این چرخش، وقتی زمین روبه‌روی خورشید قرار می‌گیرد، روز می‌شود و ما خورشید را می‌بینیم [citation:1] [citation:7].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> از مشاهده‌ی آسمان باشکوه و زیبا به یاد چه می‌افتی؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> به یاد عظمت و قدرت خدای بزرگ و مهربان که این همه زیبایی را آفریده است [citation:1] [citation:7].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> نتیجه‌ی چرخش زمین به دور خورشید چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> چهار فصل زیبا (بهار، تابستان، پاییز و زمستان) که هدیه‌ی خداوند مهربان است [citation:1] .</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۱۲۲)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به جمله‌های زیر دقّت کن و جاهای خالی را پر کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    روسری، پوشاک زنانه است. <br>
+                    نشستن روی ستاره و سفر در آسمان، رؤیای کودکانه است. <br>
+                    فعالیت‌های گروهی در کلاس، نوعی رابطه‌ی دوستانه است. <br>
+                    <strong>حالا تو بگو:</strong> <br>
+                    دامن، لباس <strong>زنانه</strong> است. <br>
+                    کشتی، ورزش <strong>مردانه</strong> است [citation:1] [citation:7].
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۱۲۳)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>آیا تاکنون در هنگام گردش علمی یادداشت‌برداری کرده‌ای؟ در مورد آن برای دوستانت صحبت کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">📗 <strong>پاسخ:</strong> بله، یک بار من و همکلاسی‌هایم برای گردش علمی به موزه رفته بودیم. به خوبی به اطراف نگاه کردیم و توضیحات مسئول موزه را خوب گوش دادیم و از هر چه دیدیم و شنیدیم یادداشت‌برداری کردیم. بعد از بازگشت مطالب را دسته‌بندی و پاکنویس کردیم و به معلم‌مان ارائه دادیم [citation:1] .</div>
+            </div>
+
+            <h3>📌 ایستگاه اندیشه - آفرینش حلزون (صفحه ۱۲۴ تا ۱۲۶)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> عنکبوت از چه چیزی خنده‌اش گرفته بود؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">📗 <strong>پاسخ:</strong> از دیدن ملخ که روی زمین پهن شده بود و لیز خورده بود [citation:1][citation:7].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> آیا عنکبوت و ملخ، مهربان بودند؟ از کدام قسمت داستان فهمیدی؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a9')">نمایش پاسخ</button>
+                <div id="a9" class="answer-box">📗 <strong>پاسخ:</strong> بله، آنها مهربان بودند. چون به خاطر حرف‌ها و رفتارشان که به خاطر ندانستن بود از حلزون عذرخواهی کردند [citation:1] .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> خانه‌ی حلزون کجاست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a10')">نمایش پاسخ</button>
+                <div id="a10" class="answer-box">📗 <strong>پاسخ:</strong> صدفی که پشت حلزون است، خانه‌ی اوست [citation:1][citation:7].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴.</strong> هدف نویسنده از عبارت «ما باید جلوی پایمان را خوب نگاه کنیم تا زمین نخوریم و کسی را سرزنش نکنیم.» چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a11')">نمایش پاسخ</button>
+                <div id="a11" class="answer-box">📗 <strong>پاسخ:</strong> منظور نویسنده این است که ما باید قبل از هر کاری خوب فکر کنیم و حواسمان به کارهای خودمان باشد. اگر دقت نکنیم ممکن است اشتباه کنیم و بعد تقصیر را گردن دیگران بیندازیم. پس باید مواظب رفتار خودمان باشیم و دیگران را بیدلیل سرزنش نکنیم [citation:1][citation:7].</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>عظیم، آفرینش، شبانه‌روز، فضایی، اشتیاق، چرخش، مشغول، گسترده، عظمت، تشکر، نورافشانی، شگفت‌انگیز، بی‌نهایت، محافظت، عنکبوت، لغزنده، شادمان، حمد، کردگار، یکتا، توفیق، محبت، استاد، بنده‌نواز </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس دانش‌آموزان را با <strong>شگفتی‌های آفرینش</strong> و <strong>نظم دقیق جهان</strong> آشنا می‌کند. بخش اول درس به <strong>علم نجوم</strong> و <strong>چرخش زمین</strong> به دور خود و خورشید می‌پردازد و نشان می‌دهد که چگونه روز و شب و چهار فصل به وجود می‌آیند [citation:1] .</p>
+                <p>بخش دوم درس، داستان <strong>آفرینش حلزون</strong> است که پیام‌های اخلاقی مهمی دارد: <strong>پرهیز از مسخره کردن دیگران</strong>، <strong>دوری از قضاوت عجولانه</strong> و <strong>اهمیت همدلی و مهربانی</strong> [citation:1][citation:7].</p>
+                <p>شعر <strong>نیایش</strong> نیز دانش‌آموزان را به <strong>سپاس‌گزاری از خداوند</strong> به خاطر نعمت علم و دانش و همچنین <strong>احترام به معلم</strong> تشویق می‌کند [citation:7].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 12: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱۷ (چشم‌های آسمان):</strong></p>
+                <p>• <strong>موضوع:</strong> شگفتی‌های آسمان و آفرینش حلزون</p>
+                <p>• <strong>چرخش زمین:</strong> هر شبانه‌روز یک بار به دور خود (روز و شب) و سالی یک بار به دور خورشید (چهار فصل) [citation:1] </p>
+                <p>• <strong>پیام اخلاقی:</strong> نباید دیگران را مسخره کنیم و از قضاوت عجولانه بپرهیزیم</p>
+                <p>• <strong>پسوند «انه»:</strong> زنانه، مردانه، کودکانه، دوستانه [citation:1] </p>
+                <p>• <strong>شعر نیایش:</strong> سپاس از خداوند برای نعمت علم و محبت به استاد</p>
+                <p>• <strong>متضادهای مهم:</strong> روز/شب، شادمان/غمگین، سکوت/سر و صدا [citation:2][citation:7]</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> عظیم/عظمت، اشتیاق/شوق، وسیع/وسعت [citation:2][citation:7]</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> چرا در طول روز خورشید را می‌بینیم و شب‌ها ستارگان را؟</p>
+                <p><strong>۲.</strong> نتیجه‌ی چرخش زمین به دور خورشید چیست؟</p>
+                <p><strong>۳.</strong> کلمه‌های «دامن، لباس .......... است» و «کشتی، ورزش .......... است» را کامل کنید.</p>
+                <p><strong>۴.</strong> از داستان «آفرینش حلزون» چه درسی گرفتی؟</p>
+                <p><strong>۵.</strong> هم‌خانواده کلمه «عظیم» را بنویسید.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - انتخاب کتاب</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+        @keyframes slowGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(6px);
+        }
+        .container { max-width: 1300px; margin: 0 auto; position: relative; z-index: 1; }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .back-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+        .back-btn:hover {
+            background: rgba(255,215,0,0.1);
+            color: #ffd700;
+            border-color: rgba(255,215,0,0.2);
+        }
+        .page-title {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 1.5rem;
+            margin: 20px 0 30px;
+        }
+        .page-title span { color: #ffd700; }
+        .subjects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        .subject-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 25px;
+            padding: 30px 40px;
+            min-width: 180px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .subject-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255,215,0,0.08);
+            border-color: rgba(255,215,0,0.2);
+        }
+        .subject-card .icon { font-size: 3rem; display: block; margin-bottom: 10px; }
+        .subject-card .name { font-size: 1.4rem; color: rgba(255,255,255,0.8); font-weight: bold; }
+        .subject-card .desc { font-size: 0.8rem; color: rgba(255,255,255,0.2); margin-top: 5px; }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: rgba(255,255,255,0.1);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255,255,255,0.03);
+        }
+        @media (max-width: 768px) {
+            .logo { font-size: 1.8rem; }
+            .subject-card { padding: 20px 25px; min-width: 140px; }
+            .subject-card .icon { font-size: 2.2rem; }
+            .subject-card .name { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="index.html" class="back-btn">← صفحه اصلی</a>
+        </div>
+
+        <div class="page-title">
+            📖 پایه <span id="gradeDisplay">اول</span> - کتاب خود را انتخاب کنید
+        </div>
+
+        <div class="subjects-grid" id="booksContainer"></div>
+
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به <span style="color:#ffd700; opacity:0.3;">عرفان علی احمد</span> می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const grade = urlParams.get('grade') || '1';
+        const gradeNames = ['', 'اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم'];
+        document.getElementById('gradeDisplay').textContent = gradeNames[parseInt(grade)];
+
+        // ===== کتاب‌های هر پایه =====
+        const books = {
+            1: [
+                { name: 'ریاضی', icon: '🔢', link: 'riazi1.html' },
+                { name: 'علوم', icon: '🔬', link: 'oloom1.html' },
+                { name: 'فارسی', icon: '📖', link: 'farsi1.html' }
+            ],
+            2: [
+                { name: 'ریاضی', icon: '🔢', link: 'riazi2.html' },
+                { name: 'علوم', icon: '🔬', link: 'oloom2.html' },
+                { name: 'فارسی', icon: '📖', link: 'farsi2.html' }
+            ],
+            3: [
+                { name: 'ریاضی', icon: '🔢', link: 'riazi3.html' },
+                { name: 'علوم', icon: '🔬', link: 'oloom3.html' },
+                { name: 'فارسی', icon: '📖', link: 'farsi3.html' }
+            ],
+            4: [
+                { name: 'ریاضی', icon: '🔢', link: 'riazi4.html' },
+                { name: 'علوم', icon: '🔬', link: 'oloom4.html' },
+                { name: 'فارسی', icon: '📖', link: 'farsi4.html' }
+            ],
+            5: [
+                { name: 'ریاضی', icon: '🔢', link: 'riazi5.html' },
+                { name: 'علوم', icon: '🔬', link: 'oloom5.html' },
+                { name: 'فارسی', icon: '📖', link: 'farsi5.html' }
+            ],
+            6: [
+                { name: 'ریاضی', icon: '🔢', link: 'riazi6.html' },
+                { name: 'علوم', icon: '🔬', link: 'oloom6.html' },
+                { name: 'فارسی', icon: '📖', link: 'farsi6.html' }
+            ]
+        };
+
+        const container = document.getElementById('booksContainer');
+        const gradeBooks = books[grade] || books[1];
+
+        gradeBooks.forEach(book => {
+            const card = document.createElement('div');
+            card.className = 'subject-card';
+            card.innerHTML = `
+                <span class="icon">${book.icon}</span>
+                <span class="name">${book.name}</span>
+                <span class="desc">پایه ${gradeNames[parseInt(grade)]}</span>
+            `;
+            card.onclick = () => { window.location.href = book.link; };
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>

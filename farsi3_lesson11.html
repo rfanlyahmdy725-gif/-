@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۱۱: نویسنده‌ی بزرگ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>✍️ درس ۱۱: نویسنده‌ی بزرگ</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس یازدهم کتاب فارسی پایه سوم با عنوان <strong>«نویسنده‌ی بزرگ»</strong> به معرفی شخصیت بزرگ <strong>سعدی شیرازی</strong>، شاعر و نویسنده‌ی نامدار ایرانی، می‌پردازد . این درس شامل بخش‌های مختلفی از جمله <strong>«حکایت حاتم طایی و خارکن»</strong> و <strong>«خواب خلیفه»</strong> است که هر کدام پندهای ارزشمندی دارند[citation:5]. دانش‌آموزان با این درس با مفهوم <strong>جوانمردی</strong>، <strong>سخاوت</strong> و <strong>بخشندگی</strong> آشنا می‌شوند و اهمیت کار و تلاش را درک می‌کنند .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>سعدی</strong> و آثار ارزشمند او (گلستان و بوستان) citation:7]
+                <br>• درک مفهوم <strong>جوانمردی</strong> و <strong>سخاوت</strong> از طریق داستان حاتم طایی و خارکن 
+                <br>• یادگیری <strong>پسوند «ستان»</strong> برای ساختن اسم مکان (گلستان، دبیرستان، بیمارستان)[citation:1] 
+                <br>• آشنایی با مفهوم <strong>حکایت</strong> و تفاوت آن با داستان‌های معمولی[citation:1] 
+                <br>• تقویت <strong>درک مطلب</strong> از طریق داستان «خواب خلیفه»[citation:5]
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس (حکایت حاتم طایی و خارکن) ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس (حکایت حاتم طایی و خارکن)</h2>
+            <div class="highlight-blue" style="line-height:2.5; font-size:1.1rem;">
+                <p>به حاتم طایی گفتند: «کسی را از خودت بخشنده‌تر دیدی یا درباره‌اش شنیدی؟» گفت: «بله. یک روز برای فرمانروایان عرب، چهل شتر قربانی کرده بودند تا با آن غذا درست کنند و خودم برای انجام کاری به صحرا رفته بودم. یک مرد خارکن را دیدم که مقداری خار جمع کرده بود و بر پشت خودش گذاشته بود.»</p>
+                <p>به او گفتم: «چرا به مهمانی حاتم نمی‌روی؟ افراد زیادی دور سفره‌ی او جمع شده‌اند.»</p>
+                <p>آن مرد پاسخ داد: «هر کسی که حاصل تلاش و کار خود را بخورد، محتاج کس دیگری نمی‌شود، حتی اگر آن شخص حاتم طایی باشد.»</p>
+                <p>حاتم طایی گفت: «من او را باگذشت‌تر و جوانمردتر از خودم دیدم.» citation:7]</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>حاتم طایی</td><td>شخصی که به بخشندگی و سخاوت مشهور بود[citation:7][citation:9]</td></tr>
+                        <tr><td>بزرگ همت‌تر</td><td>بخشنده‌تر، باگذشت‌تر[citation:7][citation:8]</td></tr>
+                        <tr><td>خارکن</td><td>کسی که کارش کندن خار است[citation:7][citation:9]</td></tr>
+                        <tr><td>پشته</td><td>توده، تپه؛ باری که به پشت ببندند[citation:8][citation:9]</td></tr>
+                        <tr><td>سماط</td><td>سفره[citation:7][citation:9]</td></tr>
+                        <tr><td>امرای عرب</td><td>فرمانروایان عرب[citation:7][citation:9]</td></tr>
+                        <tr><td>حاجت</td><td>نیاز، احتیاج[citation:7][citation:8]</td></tr>
+                        <tr><td>حاصل</td><td>نتیجه، سود[citation:7][citation:8]</td></tr>
+                        <tr><td>جوانمردی</td><td>بخشندگی، مردانگی[citation:7][citation:8]</td></tr>
+                        <tr><td>حکایت</td><td>سخن کوتاهی که پند و اندرزی بیان کند[citation:7][citation:8]</td></tr>
+                        <tr><td>احادیث</td><td>جمع حدیث، سخنان پیامبران و امامان[citation:7][citation:9]</td></tr>
+                        <tr><td>آثار</td><td>جمع اثر، نشانه‌ها، نوشته‌ها[citation:7][citation:8]</td></tr>
+                        <tr><td>آرامگاه</td><td>قبر، مزار، محل دفن[citation:7][citation:8]</td></tr>
+                        <tr><td>خلیفه</td><td>جانشین، نماینده، حاکم[citation:7][citation:8]</td></tr>
+                        <tr><td>خواب‌گزار</td><td>کسی که خواب دیگران را تعبیر می‌کند[citation:7][citation:8]</td></tr>
+                        <tr><td>مجازات</td><td>تنبیه[citation:8][citation:9]</td></tr>
+                        <tr><td>مژده</td><td>خبر خوب[citation:8][citation:9]</td></tr>
+                        <tr><td>هراسان</td><td>ترسناک، بیمناک[citation:7]</td></tr>
+                        <tr><td>گرد آمدن</td><td>جمع شدن[citation:7][citation:8]</td></tr>
+                        <tr><td>بلی</td><td>آری، بله[citation:8]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>جوانمردی</td><td>ناجوانمردی[citation:7][citation:8]</td></tr>
+                        <tr><td>کامل</td><td>ناقص[citation:7]</td></tr>
+                        <tr><td>بلی</td><td>خیر[citation:8]</td></tr>
+                        <tr><td>بیرون</td><td>درون[citation:8]</td></tr>
+                        <tr><td>مهمان</td><td>میزبان[citation:8]</td></tr>
+                        <tr><td>برتر</td><td>پایین‌تر، کمتر[citation:8]</td></tr>
+                        <tr><td>ابتدا</td><td>انتها[citation:8]</td></tr>
+                        <tr><td>باارزش</td><td>بی‌ارزش[citation:7][citation:8]</td></tr>
+                        <tr><td>بیشتر</td><td>کمتر[citation:7]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>احادیث</td><td>حدیث، محدثه[citation:7][citation:8]</td></tr>
+                        <tr><td>حاصل</td><td>محصول، محصل، تحصیل، حصول[citation:7][citation:8]</td></tr>
+                        <tr><td>کامل</td><td>تکمیل، کمال، مکمل[citation:7]</td></tr>
+                        <tr><td>افتخار</td><td>فاخر، فخر، مفتخر[citation:7][citation:8]</td></tr>
+                        <tr><td>امرا</td><td>امر، امیران[citation:7][citation:8]</td></tr>
+                        <tr><td>خلق</td><td>خالق، خلقت، مخلوق[citation:7][citation:8]</td></tr>
+                        <tr><td>عمل</td><td>عامل، عملیات، معامله[citation:7][citation:8]</td></tr>
+                        <tr><td>شعر</td><td>شاعر، مشاعره[citation:7][citation:8]</td></tr>
+                        <tr><td>سفر</td><td>مسافرت، سفیر، سفارت[citation:7][citation:8]</td></tr>
+                        <tr><td>منت</td><td>ممنون، تمنّا[citation:8]</td></tr>
+                        <tr><td>زیارت</td><td>زائر، مزار[citation:8]</td></tr>
+                        <tr><td>آثار</td><td>اثر، تأثیر، مؤثر[citation:8]</td></tr>
+                        <tr><td>علاقه</td><td>تعلق[citation:8]</td></tr>
+                        <tr><td>قربانی</td><td>قربان[citation:8]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: کلمات با پسوند «ستان» ===== -->
+        <div class="section">
+            <h2>🏛️ کلمات با پسوند «ستان» (اسم مکان)</h2>
+            <div class="highlight-pink">
+                <p>در این درس با پسوند <strong>«ستان»</strong> آشنا می‌شویم که برای ساختن اسم مکان به کار می‌رود[citation:1] .</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>گلستان</td><td>جایی که پر از گل است </td></tr>
+                        <tr><td>دبیرستان</td><td>جایی که دبیران در آن درس می‌دهند </td></tr>
+                        <tr><td>بیمارستان</td><td>جایی که بیماران در آن درمان می‌شوند </td></tr>
+                        <tr><td>کتابستان</td><td>جایی که کتاب‌ها در آن جمع‌آوری می‌شوند</td></tr>
+                        <tr><td>بوستان</td><td>جایی که بوی خوش می‌دهد (بوستان سعدی)</td></tr>
+                        <tr><td>آرامستان</td><td>جایی که برای آرامش افراد است</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>💡 نکته:</strong> کلماتی مثل «گلستان»، «دبیرستان» و «بیمارستان» با پسوند «ستان» ساخته شده‌اند و به صورت سرهم نوشته می‌شوند[citation:1].</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: پاسخ سوالات کتاب ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۸۷) citation:5]</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> خارکن به مهمانی حاتم طایی رفت.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong>  </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> حاتم طایی مردی سخاوتمند و بخشنده بود.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong>  </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۸۸) </h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> چرا حاتم طایی خارکن را جوانمردتر از خود می‌دانست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> چون خارکن با کار و زحمت خود روزی به دست می‌آورد و به دیگران محتاج نبود و چشم امید به بخشش دیگران نداشت citation:5].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> آیا به غیر از سعدی، شاعران دیگری را نیز می‌شناسی؟ آنها را معرّفی کن.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> بله، مولوی، حافظ، فردوسی، رودکی، شهریار، مصطفی رحماندوست و سهراب سپهری citation:5].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> دو اثر ارزشمند سعدی را نام ببر.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> کتاب‌های «گلستان» و «بوستان» citation:7].</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۸۸) </h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به جمله‌های زیر دقّت کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    گلستان، یعنی جایی که پر از گل است.<br>
+                    دبیرستان، یعنی جایی که دبیران در آن درس می‌دهند.<br>
+                    بیمارستان، یعنی <strong>جایی که بیماران در آن درمان می‌شوند</strong> .
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۸۹) </h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>حکایت چیست؟ حکایت دیگری را برای دوستانت تعریف کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> حکایت، داستان کوتاهی است که از روزگار گذشته بر جای مانده است و با پند، اندرز و نصیحت همراه است و تجربه‌ای از زندگی را بازگو می‌کند .<br>
+                    <strong>حکایت پادشاه و غلام:</strong> پادشاهی با غلامی در کشتی نشست. غلام دریا را تا آن زمان ندیده بود و از ترس می‌گریست. حکیمی در کشتی بود. فرمان داد تا غلام را به دریا انداختند. چند بار غوطه خورد و او را گرفتند. چون به کشتی آمد، آرام نشست. پادشاه پرسید: در این چه حکمت بود؟ گفت: از اول رنج غرق شدن نچشیده بود و قدر سلامتی نمی‌دانست. کسی قدر عافیت را می‌داند که به مصیبتی گرفتار آید[citation:5].
+                </div>
+            </div>
+
+            <h3>📌 گوش کن و بگو (صفحه ۸۹) citation:5]</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>با دقّت به داستان کوتاه گوش کن و ترتیب درست جمله‌ها را بگو.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    ۱. روزی خرگوش تصمیم گرفت برای دیدن عمویش به آن طرف رودخانه برود.[citation:5]<br>
+                    ۲. خرگوش به قورباغه‌ای که کنار رودخانه بود، گفت: «اگر جای من بودی، چطور از رودخانه می‌گذشتی؟!»[citation:5]<br>
+                    ۳. گنجشک در پاسخ گفت: «من اگر جای تو بودم، پرواز می‌کردم.»[citation:5]<br>
+                    ۴. فیل گفت: «اگر جای تو بودم، اصلاً به آن طرف رودخانه نمی‌رفتم.»[citation:5]<br>
+                    ۵. خرگوش خیلی خوشحال شد و از فیل، گنجشک و قورباغه تشکر کرد.[citation:5]
+                </div>
+            </div>
+
+            <h3>📌 ایستگاه اندیشه (خواب خلیفه - صفحه ۹۰ و ۹۱) citation:5]</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> چرا خلیفه خسته و خواب‌آلود بود؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a9')">نمایش پاسخ</button>
+                <div id="a9" class="answer-box">📗 <strong>پاسخ:</strong> چون شب قبل، خواب بدی دیده بود و هراسان از خواب بیدار شده بود و دیگر خوابش نبرده بود و آرام و قرارش را از دست داده بود citation:5].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> چرا خلیفه خواب‌گزار اول را نادان نامید؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a10')">نمایش پاسخ</button>
+                <div id="a10" class="answer-box">📗 <strong>پاسخ:</strong> چون خلیفه از تعبیر خوابی که خواب‌گزار کرد، ناراحت شد و کلمات زشت و ناپسندی به کار برد[citation:5].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> کلمه‌ی «تو» که در متن مشخص شده است، به چه کسی اشاره می‌کند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a11')">نمایش پاسخ</button>
+                <div id="a11" class="answer-box">📗 <strong>پاسخ:</strong> به «خواب‌گزار اول» اشاره دارد citation:5].</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴.</strong> چرا با اینکه دو خواب‌گزار یک حرف را زدند، یکی مجازات شد و دیگری پاداش گرفت؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a12')">نمایش پاسخ</button>
+                <div id="a12" class="answer-box">📗 <strong>پاسخ:</strong> حرف را همه جور می‌توان بر زبان آورد. یکی بد حرف زد و مجازات شد و یکی همان حرف را با زبان خوش گفت و پاداش گرفت. بنابراین برای گفتن هر سخنی، اول باید فکر کنیم که چگونه آن را بیان کنیم .</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>حاجتی، سماط، عمل خویش، تحصیلات حاصل، افتخارات، حاتم طایی، بوستان، گلستان، بزرگ همت‌تر، مهمانی، امرای عرب، قربانی، مکه، جوانمردی، حکایت، آرامگاه، احادیث، آثار، خلیفه، خواب‌گزار، مجازات، مژده، هراسان، گرد آمدن، صحرا، پشته، خارکن، فراهم نهادن، دبیرستان، بیمارستان، بیماران[citation:7]</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس ما را با <strong>سعدی</strong>، نویسنده‌ی بزرگ ایرانی، و آثار ارزشمند او یعنی <strong>«گلستان»</strong> و <strong>«بوستان»</strong> آشنا می‌کند citation:7].</p>
+                <p>از طریق <strong>حکایت حاتم طایی و خارکن</strong>، مفهوم <strong>جوانمردی</strong> و <strong>سخاوت</strong> را می‌آموزیم که جوانمردی تنها در بخشش نیست، بلکه در <strong>کار و تلاش</strong> و <strong>محتاج نبودن به دیگران</strong> نیز هست citation:5].</p>
+                <p>در بخش «خواب خلیفه» نیز با مفهوم <strong>حسن انتخاب کلام</strong> و <strong>چگونگی بیان یک حقیقت</strong> آشنا می‌شویم و می‌آموزیم که برای گفتن هر سخنی، ابتدا باید بیندیشیم که چگونه آن را بیان کنیم .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱۱ (نویسنده‌ی بزرگ):</strong></p>
+                <p>• <strong>موضوع:</strong> معرفی سعدی و آثارش، حکایت حاتم طایی و خارکن، خواب خلیفه</p>
+                <p>• <strong>شخصیت‌های اصلی:</strong> حاتم طایی، خارکن، سعدی، خلیفه</p>
+                <p>• <strong>آثار سعدی:</strong> گلستان و بوستان </p>
+                <p>• <strong>پسوند «ستان»:</strong> گلستان، دبیرستان، بیمارستان </p>
+                <p>• <strong>حکایت:</strong> داستان کوتاه با پند و اندرز </p>
+                <p>• <strong>جوانمردی:</strong> بخشندگی و کار و تلاش </p>
+                <p>• <strong>متضادهای مهم:</strong> جوانمردی/ناجوانمردی، باارزش/بی‌ارزش، بیشتر/کمتر[citation:7][citation:8]</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> چرا حاتم طایی خارکن را جوانمردتر از خود می‌دانست؟ </p>
+                <p><strong>۲.</strong> دو اثر ارزشمند سعدی را نام ببر. </p>
+                <p><strong>۳.</strong> پسوند «ستان» چه معنایی به کلمه می‌دهد؟ چند مثال بزن. </p>
+                <p><strong>۴.</strong> هم‌خانواده کلمه «عمل» چیست؟[citation:7][citation:8]</p>
+                <p><strong>۵.</strong> چرا با اینکه دو خواب‌گزار یک حرف را زدند، یکی مجازات و دیگری پاداش گرفت؟ </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

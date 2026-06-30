@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۱: محلّه‌ی ما</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>📖 درس ۱: محلّه‌ی ما</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس اول کتاب فارسی پایه سوم با عنوان <strong>«محلّه‌ی ما»</strong> به موضوع نهادهای اجتماعی و آشنایی با محیط پیرامون دانش‌آموزان می‌پردازد. این درس داستان امید را روایت می‌کند که به محلّه‌ی جدیدی نقل مکان کرده و در ابتدا احساس غربت می‌کند؛ اما با شرکت در یک مسابقه‌ی فوتبال، دوستان جدیدی پیدا می‌کند و با محلّه‌ی جدید خود آشنا می‌شود .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با <strong>نهادهای اجتماعی</strong> و اجزای یک محلّه
+                <br>• تقویت <strong>مهارت خواندن</strong> و <strong>درک مطلب</strong>
+                <br>• یادگیری <strong>کلمات جدید</strong> و <strong>هم‌خانواده</strong> آنها
+                <br>• آشنایی با <strong>مفهوم مشارکت</strong> و همکاری در جامعه
+                <br>• تقویت <strong>روان خوانی</strong> و <strong>درست خوانی</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: خلاصه داستان ===== -->
+        <div class="section">
+            <h2>📝 خلاصه داستان</h2>
+            <div class="highlight-blue">
+                <p>امید به همراه خانواده‌اش به یک محلّه‌ی جدید نقل مکان کرده است. او که در محلّه‌ی قبلی خود دروازه‌بان تیم فوتبال بود، در محلّه‌ی جدید هیچ دوستی ندارد و ناراحت است. پدرش به او پیشنهاد می‌دهد در مسابقه‌ی فوتبالی که قرار است بین محلّه‌ی جدیدشان و محلّه‌ی بهارستان برگزار شود، شرکت کند. او در دروازه می‌ایستد و عملکرد خوبی دارد و با اعضای تیم فوتبال دوست می‌شود .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>کلمه</th>
+                        <th>معنی</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>انتها</td><td>آخر، پایان</td></tr>
+                    <tr><td>بوستان</td><td>پارک، باغ با صفا</td></tr>
+                    <tr><td>بغل</td><td>آغوش، میان دو دست</td></tr>
+                    <tr><td>خاطرات</td><td>یادها، خاطره‌ها</td></tr>
+                    <tr><td>درون</td><td>داخل</td></tr>
+                    <tr><td>محلّه</td><td>قسمتی از یک شهر یا روستا</td></tr>
+                    <tr><td>قنّادی</td><td>شیرینی‌فروشی</td></tr>
+                    <tr><td>صمیمی</td><td>همدل و مهربان</td></tr>
+                    <tr><td>ثبت نام</td><td>نوشتن اسم، نام‌نویسی</td></tr>
+                    <tr><td>نگران</td><td>دلواپس</td></tr>
+                    <tr><td>ناراحت</td><td>غمگین</td></tr>
+                    <tr><td>عادت</td><td>آنچه بر اثر تکرار، رفتار همیشگی انسان می‌شود</td></tr>
+                    <tr><td>فیروزه‌ای</td><td>به رنگ فیروزه (آبی متمایل به سبز)</td></tr>
+                    <tr><td>کینه</td><td>دشمنی کسی را در دل داشتن</td></tr>
+                    <tr><td>عظمت</td><td>بزرگی، شکوه</td></tr>
+                    <tr><td>اطراف</td><td>دور و بر</td></tr>
+                    <tr><td>لحظه</td><td>زمان</td></tr>
+                    <tr><td>برگزار</td><td>برپا، انجام</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>کلمه</th>
+                        <th>متضاد</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>انتها</td><td>ابتدا</td></tr>
+                    <tr><td>داخل</td><td>خارج</td></tr>
+                    <tr><td>ناراحت</td><td>خوشحال</td></tr>
+                    <tr><td>جدید</td><td>قدیم</td></tr>
+                    <tr><td>آشنا</td><td>غریب</td></tr>
+                    <tr><td>بیمار</td><td>سالم</td></tr>
+                    <tr><td>آغاز</td><td>پایان</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>کلمه</th>
+                        <th>هم‌خانواده</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>محلّه</td><td>محل، محلی</td></tr>
+                    <tr><td>عظمت</td><td>عظیم</td></tr>
+                    <tr><td>خاطرات</td><td>خاطره، خاطر</td></tr>
+                    <tr><td>لحظه</td><td>لحظات</td></tr>
+                    <tr><td>اطراف</td><td>طرف</td></tr>
+                    <tr><td>خارج</td><td>خروج</td></tr>
+                    <tr><td>حس</td><td>حساس</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== بخش 6: پاسخ سوالات کتاب ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۱۵)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> محلّه‌ی جدید، نانوایی، مسجد و بازار داشت.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong>  </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> روبه‌روی مدرسه‌ی امید، بوستان بزرگی است.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۱۵)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> آن روز، امید چگونه توانست دوستان زیادی پیدا کند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> آن روز قرار بود مسابقه‌ی فوتبال بین محلّه‌ی جدید امید و محلّه‌ی بهارستان برگزار شود، ولی دروازه‌بان تیم آنها بیمار شده بود و نمی‌توانست بازی کند. امید که در محلّه‌ی قبلی خودشان دروازه‌بان بود، به پیشنهاد پدرش در دروازه ایستاد و خوب بازی کرد، بنابراین با اعضای تیم فوتبال دوست شد. </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> با توجّه به متن درس، حالا تو محلّه‌ی خود را برای دوستانت معرّفی کن.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> در خیابان محلّه‌ی ما، مغازه‌های بزرگ و کوچک و نانوایی وجود دارد. مسجد بزرگی با گلدسته‌های بلند در محلّه است. در انتهای خیابان بوستان بزرگی است که در آن فضای سبز و وسایل بازی وجود دارد. (پاسخ دانش‌آموزان می‌تواند متفاوت باشد.) </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> چرا امید ناراحت بود؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> چون هنوز به محلّه‌ی جدید عادت نکرده بود و از اینکه دوستی در آنجا نداشت، ناراحت بود. </div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۱۶)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به این نمودار با دقّت نگاه کن و جاهای خالی را با کلمه‌های مناسب کامل کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong><br>
+                    شهر ← شهرداری، شهر بازی، <strong>محلّه</strong>، دانشگاه، مدرسه<br>
+                    محلّه ← خیابان، <strong>کوچه</strong>، مسجد، مغازه<br>
+                    خیابان ← وسایل نقلیه، چراغ راهنمایی، <strong>تابلوهای راهنمایی</strong><br>
+                    کوچه ← خانه، تیر برق، <strong>باغچه</strong><br>
+                    وسایل نقلیه ← اتوبوس، کامیون، <strong>سواری</strong><br>
+                    خانه ← حیاط، اتاق، <strong>پنجره</strong> 
+                </div>
+            </div>
+
+            <h3>📌 نگاه کن و بگو (صفحه ۱۷)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به تصویرها نگاه کن و درباره‌ی آنها گفت‌وگو کنید.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong><br>
+                    ۱- دیوار خرابِ محلّه توجّه بچه‌های محل را به خود جلب می‌کند و آنها با هم درباره‌ی تعمیر و زیباسازی آن گفت‌وگو می‌کنند.<br>
+                    ۲- بچّه‌ها برای تعمیر و زیباسازی دیوارِ خراب به کمک بزرگترها نیاز داشتند، بنابراین موضوع را با پدر و مادرشان در میان گذاشتند.<br>
+                    ۳- بزرگترها از تصمیم بچّه‌ها استقبال می‌کنند و به آنها کمک می‌کنند تا وسایل مورد نیازشان را تهیه کنند.<br>
+                    ۴- بچّه‌ها با شور و شوق و با همکاری هم تصمیمشان را عملی می‌کنند و محلّه‌ی آنها دارای دیواری با نقاشی‌های زیبا می‌شود. 
+                </div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۱۸)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>اکنون با دقّت به نوشته‌ی زیر توجّه کن و سپس جاهای خالی را پر کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">
+                    📗 <strong>پاسخ:</strong><br>
+                    موجودات، یعنی چند موجود، موجودها.<br>
+                    جملات، یعنی چند جمله، جمله‌ها.<br>
+                    حیوانات، یعنی چند حیوان، حیوان‌ها.<br>
+                    کلمات، یعنی چند کلمه، کلمه‌ها.<br>
+                    <strong>حالا تو بگو:</strong><br>
+                    خاطرات، یعنی <strong>چند خاطره، خاطره‌ها</strong>.<br>
+                    لحظات، یعنی <strong>چند لحظه، لحظه‌ها</strong>.<br>
+                    قطعات، یعنی <strong>چند قطعه، قطعه‌ها</strong>. 
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>محلّه، عادت، همراه، دکّان، قنّادی، مسجد، فضا، عظمت، گنبد، فیروزه‌ای، خاطرات، ثبت نام، صف، نانوایی، مواد غذایی، زمین فوتبال، دروازه‌بان، معرّفی، شروع، لحظه، احساس</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: نکته کلیدی ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>هدف از این درس، آشنایی دانش‌آموزان با <strong>نهادهای اجتماعی</strong> و <strong>اجزای یک محلّه</strong> است. دانش‌آموزان یاد می‌گیرند که محلّه از بخش‌های مختلفی مانند خیابان، کوچه، مسجد، مغازه و ... تشکیل شده است و هر بخش نیز اجزای کوچک‌تری دارد . همچنین درس بر <strong>مفهوم مشارکت و همکاری</strong> در جامعه تأکید دارد.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱ (محلّه‌ی ما):</strong></p>
+                <p>• <strong>موضوع:</strong> آشنایی با محلّه و نهادهای اجتماعی</p>
+                <p>• <strong>شخصیت اصلی:</strong> امید</p>
+                <p>• <strong>پیام درس:</strong> مشارکت و همکاری در جامعه</p>
+                <p>• <strong>کلمات جدید:</strong> محلّه، عادت، خاطرات، عظمت، فیروزه‌ای</p>
+                <p>• <strong>متضادها:</strong> انتها/ابتدا، داخل/خارج، ناراحت/خوشحال</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> امید چگونه توانست دوستان جدید پیدا کند؟</p>
+                <p><strong>۲.</strong> چرا امید در محلّه جدید ناراحت بود؟</p>
+                <p><strong>۳.</strong> هم‌خانواده کلمه «عظمت» چیست؟</p>
+                <p><strong>۴.</strong> متضاد کلمه «داخل» چیست؟</p>
+                <p><strong>۵.</strong> محلّه چیست و از چه بخش‌هایی تشکیل شده است؟</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

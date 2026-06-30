@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی سوم | درس ۱۴: ایران آباد</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            table { font-size: 0.85rem; }
+            table th, table td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi3.html" class="back-btn">← بازگشت به فارسی سوم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🇮🇷 درس ۱۴: ایران آباد</h1>
+            <p>فارسی پایه سوم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس چهاردهم کتاب فارسی پایه سوم با عنوان <strong>«ایران آباد»</strong> به موضوع <strong>میهن‌پرستی، دفاع از کشور و نقش مرزنشینان</strong> می‌پردازد . این درس شامل بخش‌های مختلفی از جمله <strong>«بخوان و بیندیش»</strong>، تمرینات واژه‌آموزی، <strong>«بیاموز و بگو»</strong> و همچنین داستان <strong>«خوابِ خلیفه»</strong> است .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفاهیم <strong>وطن‌دوستی</strong>، <strong>دفاع از کشور</strong> و <strong>نقش مرزنشینان</strong>
+                <br>• یادگیری <strong>کلمات جدید</strong>، <strong>هم‌خانواده</strong> و <strong>متضاد</strong> آنها
+                <br>• آشنایی با <strong>پسوند «ی»</strong> برای ساختن اسم مکان (نانوایی، قصابی، خیّاطی)
+                <br>• یادگیری <strong>فاعل و فعل</strong> در جمله‌های فارسی
+                <br>• تقویت <strong>مهارت خواندن</strong> و <strong>درک مطلب</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue" style="line-height:2.5; font-size:1.1rem;">
+                <p>ایران، سرزمینی کهن و باشکوه است. ما ایرانیان باید این میراث ارزشمند را پاس بداریم و برای آبادی و سربلندی آن بکوشیم .</p>
+                <p>زبان فارسی، زبان ملّی ماست. این زبان، گنجینه‌ی ارزشمندی است که فرهنگ و تاریخ کهن ما را در خود جای داده است. هر ایرانی باید به زبان فارسی خود افتخار کند و آن را پاس دارد .</p>
+                <p>ایران دارای مناطق مختلف با فرهنگ‌ها و گویش‌های گوناگون است. مردم هر منطقه با حفظ آداب و رسوم خود، در کنار یکدیگر با <strong>همبستگی</strong> و <strong>اتحاد</strong> زندگی می‌کنند .</p>
+                <p>در طول تاریخ، دشمنان همواره به ایران چشم طمع داشته‌اند؛ امّا <strong>مرزنشینان</strong> غیور و <strong>رزمندگان</strong> دلاور، با ایثار و فداکاری، از خاک این سرزمین دفاع کرده‌اند. خلبانان شجاع نیروی هوایی، مانند شهید عباس دوران، با عملیات‌های <strong>دلاورانه</strong>‌ی خود، حماسه‌هایی ماندگار آفریدند .</p>
+                <p>امروز نیز وظیفه‌ی همه‌ی ما، به ویژه دانش‌آموزان، این است که با درس خواندن و تلاش، در آبادی و سربلندی میهن خود سهیم باشیم. با <strong>همفکری</strong> و <strong>مشورت</strong> می‌توانیم ایران را آبادتر و سرافرازتر کنیم .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>آباد</td><td>آماده و دارای آب و گیاه، سرسبز، پربرکت</td></tr>
+                        <tr><td>کهن</td><td>قدیمی، دیرینه</td></tr>
+                        <tr><td>ملی</td><td>مربوط به همه‌ی مردم یک کشور </td></tr>
+                        <tr><td>گنجینه</td><td>مجموعه چیزهای باارزش، جای نگهداری اشیاء گران‌بها </td></tr>
+                        <tr><td>مرزنشینان</td><td>کسانی که در مناطق مرزی کشور زندگی می‌کنند </td></tr>
+                        <tr><td>همبستگی</td><td>اتحاد، همدلی، همراهی </td></tr>
+                        <tr><td>اتحاد</td><td>یگانگی، یک‌دلی </td></tr>
+                        <tr><td>دلاورانه</td><td>شجاعانه، با دلاوری </td></tr>
+                        <tr><td>دفاع</td><td>نگهداری و محافظت، تلاش برای حفظ خود در برابر دشمن </td></tr>
+                        <tr><td>رزمنده</td><td>جنگجو، مبارز </td></tr>
+                        <tr><td>همفکری</td><td>با هم درباره موضوعی فکر کردن </td></tr>
+                        <tr><td>مشورت</td><td>نظر دیگران را خواستن، همفکری </td></tr>
+                        <tr><td>وظیفه</td><td>تکلیف، کاری که باید انجام داد </td></tr>
+                        <tr><td>سربلندی</td><td>احساس افتخار داشتن </td></tr>
+                        <tr><td>حماسه</td><td>داستان پهلوانی و افتخارآمیز </td></tr>
+                        <tr><td>فداکاری</td><td>از خودگذشتگی </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد (مخالف) کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>آباد</td><td>خراب </td></tr>
+                        <tr><td>کهن</td><td>نو، جدید </td></tr>
+                        <tr><td>باارزش</td><td>بی‌ارزش </td></tr>
+                        <tr><td>بااهمیت</td><td>بی‌اهمیت </td></tr>
+                        <tr><td>دلاورانه</td><td>بزدلانه </td></tr>
+                        <tr><td>اصلی</td><td>فرعی </td></tr>
+                        <tr><td>گذشته</td><td>آینده </td></tr>
+                        <tr><td>گروهی</td><td>فردی </td></tr>
+                        <tr><td>شجاعانه</td><td>بزدلانه </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>رسم</td><td>رسوم، مرسوم </td></tr>
+                        <tr><td>نظر</td><td>ناظر، منظور، نظارت، مناظره، انتظار، منتظر </td></tr>
+                        <tr><td>مشورت</td><td>شورا، مشاور، مشاوره </td></tr>
+                        <tr><td>درس</td><td>تدریس، دروس، مدرس </td></tr>
+                        <tr><td>مختلف</td><td>اختلاف، خلاف، مخالف </td></tr>
+                        <tr><td>مقدس</td><td>قدس، قداست، تقدیس </td></tr>
+                        <tr><td>عمل</td><td>عامل، معامله، عملیات </td></tr>
+                        <tr><td>معروف</td><td>عارف، تعریف، عرفان </td></tr>
+                        <tr><td>اتحاد</td><td>متحد، توحید، وحدت </td></tr>
+                        <tr><td>دفاع</td><td>مدافع، دفع </td></tr>
+                        <tr><td>حفظ</td><td>حافظ، محافظ، حفاظت </td></tr>
+                        <tr><td>وظیفه</td><td>وضایف </td></tr>
+                        <tr><td>علم</td><td>عالم، علمی، معلم، معلوم </td></tr>
+                        <tr><td>صنعت</td><td>صنایع، صنعتی، مصنوعی </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: کلمات با پسوند «ی» ===== -->
+        <div class="section">
+            <h2>🏪 کلمات با پسوند «ی» (اسم مکان)</h2>
+            <div class="highlight-pink">
+                <p>در این درس با پسوند <strong>«ی»</strong> آشنا می‌شویم که برای ساختن اسم مکان از کلمات مربوط به شغل‌ها به کار می‌رود .</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>نانوایی</td><td>محل کار نانوا </td></tr>
+                        <tr><td>قصابی</td><td>محل کار قصاب </td></tr>
+                        <tr><td>خیّاطی</td><td>محل کار خیاط </td></tr>
+                        <tr><td>عکّاسی</td><td>محل کار عکاس </td></tr>
+                        <tr><td>بزّازی</td><td>محل کار بزاز (پارچه‌فروش)</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>💡 نکته:</strong> پسوند «ی» به کلمات اضافه می‌شود و آنها را به اسم مکان تبدیل می‌کند. این پسوند هم برای معرفی شغل و هم برای معرفی محل کار به کار می‌رود .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: فاعل و فعل در جمله ===== -->
+        <div class="section">
+            <h2>✍️ فاعل و فعل در جمله</h2>
+            <div class="highlight-blue">
+                <p>در این درس با مفهوم <strong>فاعل</strong> و <strong>فعل</strong> در جمله آشنا می‌شویم .</p>
+                <p><strong>فاعل:</strong> کسی یا چیزی که کار را انجام می‌دهد.</p>
+                <p><strong>فعل:</strong> کاری که انجام می‌شود.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>جمله</th>
+                            <th>فاعل</th>
+                            <th>فعل</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>علی رفت.</td><td>علی</td><td>رفت</td></tr>
+                        <tr><td>نرگس رفت.</td><td>نرگس</td><td>رفت</td></tr>
+                        <tr><td>بچّه‌ها خندیدند.</td><td>بچّه‌ها</td><td>خندیدند</td></tr>
+                        <tr><td>دانش‌آموزان خندیدند.</td><td>دانش‌آموزان</td><td>خندیدند</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>💡 نکته:</strong> فعل «رفت» برای یک نفر و فعل «خندیدند» برای چند نفر به کار می‌رود. پس فاعل تعیین می‌کند که فعل به چه صورتی باشد .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: پاسخ سوالات کتاب ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۱۰۴)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> زبان فارسی، زبان ملّی ایرانیان است.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong>  </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> شهید عباس دوران از شهدای نیروی دریایی است.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong>  </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۱۰۴)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> دانش‌آموزان برای سربلندی میهن خود چه وظیفه‌ای دارند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">📗 <strong>پاسخ:</strong> وظیفه دارند با خوب درس‌خواندن و یادگیری علوم و فنون مختلف در جهت سربلندی میهن خود گام بردارند .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> آیا از دلاوری‌های خلبانان در دفاع مقدّس، چیزی می‌دانی؟ درباره‌ی این موضوع با همکلاسی‌هایت گفت‌وگو کن.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> شهید عباس بابایی از خلبانان نیروی هوایی ارتش جمهوری اسلامی بود که در دوران دفاع مقدس ۶۰ عملیات پروازی موفق انجام داد و سرانجام هواپیمایش در ۱۵ مرداد سال ۱۳۶۶ پس از انجام عملیات شناسایی و هنگام بازگشت مورد اصابت گلوله توپ قرار گرفت و به درجه رفیع شهادت نائل گشت .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> نگهبانان اصلی وطن چه کسانی هستند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> مرزنشینانی که در مناطق مرزی میهن زندگی می‌کنند، نگهبانان اصلی وطن هستند .</div>
+            </div>
+
+            <h3>📌 واژه‌آموزی (صفحه ۱۰۴)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به این جمله‌ها توجّه کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    خیّاط کسی است که لباس می‌دوزد و خیّاطی محل کار اوست.<br>
+                    عکّاس کسی است که عکس می‌گیرد و عکّاسی محل کار اوست.<br>
+                    <strong>حالا تو بگو:</strong><br>
+                    نانوا کسی است که نان می‌پزد و <strong>نانوایی</strong> محلّ کار اوست.<br>
+                    قصّاب کسی است که گوشت می‌فروشد و <strong>قصّابی</strong> محلّ کار اوست.<br>
+                    بزّاز کسی است که پارچه می‌فروشد و <strong>بزّازی</strong> محلّ کار اوست .</div>
+            </div>
+
+            <h3>📌 بیاموز و بگو (صفحه ۱۰۵)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>به این جمله‌ها دقّت کن و درباره‌ی آنها با همکلاسی‌هایت گفت‌وگو کن.</strong></p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">
+                    📗 <strong>پاسخ:</strong> <br>
+                    <strong>رفت</strong><br>
+                    علی ← علی رفت.<br>
+                    نرگس ← نرگس رفت.<br>
+                    مادرم ← مادرم رفت.<br>
+                    📗 <strong>توضیح:</strong> در این جمله‌ها «رفت» در مورد یک نفر به کار می‌رود، کلمات علی، نرگس، مادرم هم یک نفر را نشان می‌دهند.<br><br>
+                    <strong>خندیدند</strong><br>
+                    بچّه‌ها ← بچّه‌ها خندیدند.<br>
+                    دانش‌آموزان ← دانش‌آموزان خندیدند.<br>
+                    دوقلوها ← دوقلوها خندیدند.<br>
+                    📗 <strong>توضیح:</strong> در این جمله‌ها، کلمه «خندیدند» در مورد چند نفر به کار می‌رود و کلمات بچّه‌ها، دانش‌آموزان و دوقلوها هم هر کدام چند نفر را نشان می‌دهند .</div>
+            </div>
+
+            <h3>📌 ایستگاه اندیشه (صفحه ۱۰۶ و ۱۰۷)</h3>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۱.</strong> از بلندگوی مسجد چه آهنگی پخش می‌شد؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">📗 <strong>پاسخ:</strong> آهنگی که در روزهای جنگ پخش می‌شده .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲.</strong> کلمه‌ی «آنجا»، در بند دوم متن، به کجا اشاره می‌کند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a9')">نمایش پاسخ</button>
+                <div id="a9" class="answer-box">📗 <strong>پاسخ:</strong> به «روی میز» اشاره دارد .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳.</strong> چرا هر سال، روز آزادی خرّمشهر را جشن می‌گیرند؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a10')">نمایش پاسخ</button>
+                <div id="a10" class="answer-box">📗 <strong>پاسخ:</strong> چون روزی است که رزمندگان ایرانی موفّق شدند دشمن را از خاک خرّمشهر بیرون کنند .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴.</strong> پدربزرگ امیر چه ویژگی‌هایی داشته است؟ با توجّه به متن بگو.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a11')">نمایش پاسخ</button>
+                <div id="a11" class="answer-box">📗 <strong>پاسخ:</strong> شجاع بود و روحی بلند داشت .</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: کلمات مهم املایی ===== -->
+        <div class="section">
+            <h2>✍️ کلمات مهم املایی</h2>
+            <div class="highlight-gold">
+                <p>ملی، نخست، سربلندی، رزمنده، همبستگی، دلاورانه، مرزنشینان، دفاع، مشورت، نمایندگی، همفکری، بحث، جغرافیا، برخاست، آموخت، گنجینه، حفظ، بااهمیت، معروف، شجاعانه، وظیفه، وطن، صمیمی، خویش </p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: نکته‌ی کلیدی درس ===== -->
+        <div class="section">
+            <h2>💡 نکته‌ی کلیدی درس</h2>
+            <div class="highlight-gold">
+                <p>این درس بر <strong>اهمیت وطن‌دوستی، دفاع از کشور و نقش مرزنشینان</strong> تأکید دارد. دانش‌آموزان یاد می‌گیرند که زبان فارسی، میراث ارزشمند ماست و باید آن را پاس بداریم . همچنین با <strong>پسوند «ی»</strong> برای ساختن اسم مکان (نانوایی، قصابی، خیّاطی، عکّاسی) آشنا می‌شوند و می‌آموزند که <strong>فاعل</strong> و <strong>فعل</strong> در جمله چگونه با هم ارتباط دارند .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 11: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه کامل درس ۱۴ (ایران آباد):</strong></p>
+                <p>• <strong>موضوع:</strong> وطن‌دوستی، دفاع از کشور و مرزنشینان</p>
+                <p>• <strong>زبان فارسی:</strong> گنجینه‌ی ارزشمند فرهنگ و تاریخ کهن</p>
+                <p>• <strong>مرزنشینان:</strong> نگهبانان اصلی وطن </p>
+                <p>• <strong>پسوند «ی»:</strong> نانوایی، قصابی، خیّاطی، عکّاسی </p>
+                <p>• <strong>فاعل و فعل:</strong> علی رفت، بچّه‌ها خندیدند </p>
+                <p>• <strong>متضادهای مهم:</strong> آباد/خراب، کهن/نو، دلاورانه/بزدلانه </p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> رسم/رسوم، نظر/ناظر، مشورت/شورا، اتحاد/متحد </p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۵ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> دانش‌آموزان برای سربلندی میهن خود چه وظیفه‌ای دارند؟ </p>
+                <p><strong>۲.</strong> نگهبانان اصلی وطن چه کسانی هستند؟ </p>
+                <p><strong>۳.</strong> کلمه‌های «نانوایی» و «قصّابی» چه معنایی دارند؟ </p>
+                <p><strong>۴.</strong> هم‌خانواده کلمه «اتحاد» چیست؟ </p>
+                <p><strong>۵.</strong> متضاد کلمه «آباد» چیست؟ </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

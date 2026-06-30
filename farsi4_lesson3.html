@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۳: راز نشانه‌ها</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🕵️ درس ۳: راز نشانه‌ها</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس سوم کتاب فارسی پایه چهارم با عنوان <strong>«راز نشانه‌ها»</strong> یک داستان پندآموز و جذاب درباره‌ی <strong>هوش و قدرت مشاهده</strong> است. این داستان، روایتگر ماجرای مردی است که الاغ خود را گم کرده و با پسر باهوشی روبرو می‌شود که بدون اینکه الاغ را دیده باشد، تمام ویژگی‌های آن را از روی <strong>نشانه‌ها</strong> و <strong>ردپاها</strong> بازگو می‌کند. این درس به دانش‌آموزان می‌آموزد که با <strong>دقت</strong> در محیط اطراف و <strong>تفکر</strong> عمیق، می‌توانند به اطلاعات ارزشمندی دست یابند و بسیاری از معماها را حل کنند.</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با اهمیت <strong>دقت، مشاهده و تفکر</strong> در زندگی
+                <br>• یادگیری <strong>نتیجه‌گیری</strong> از نشانه‌ها و شواهد موجود
+                <br>• شناخت <strong>مهارت‌های حل مسئله</strong> و کاربرد آنها
+                <br>• تقویت <strong>درک مطلب</strong> و تحلیل داستان
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: خلاصه داستان ===== -->
+        <div class="section">
+            <h2>📝 خلاصه داستان</h2>
+            <div class="highlight-blue">
+                <p>مردی کیسه گندم را به آسیاب می‌برد، اما الاغش را در راه گم می‌کند. در راه با پسر باهوشی روبرو می‌شود و نشانه‌های الاغ را از او می‌پرسد. پسر با دقت به رد پاها و نشانه‌های روی زمین نگاه می‌کند و به درستی ویژگی‌های الاغ را شرح می‌دهد. مرد که فکر می‌کند پسر الاغش را دیده است، او را متهم به دزدی می‌کند. اما پسر توضیح می‌دهد که از روی نشانه‌ها و رد پاها این ویژگی‌ها را حدس زده است. مرد شرمنده می‌شود و از پسر عذرخواهی می‌کند و به دنبال الاغ خود می‌رود. این داستان نشان می‌دهد که با دقت و هوش می‌توان از کوچک‌ترین نشانه‌ها به رازهای بزرگ پی برد.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <p>در این بخش، به صورت جدول‌بندی شده، معنی تمامی واژگان کلیدی درس را برای شما گردآوری کرده‌ایم تا با اطمینان کامل از معنی هر کلمه، متن را به خوبی درک کنید.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>آسیاب</td><td>دستگاهی برای خرد کردن و آرد کردن گندم و جو</td></tr>
+                        <tr><td>می‌لنگید</td><td>لنگان لنگان راه می‌رفت، در راه رفتن ناتوان بود</td></tr>
+                        <tr><td>اساس</td><td>پایه، بنیان</td></tr>
+                        <tr><td>حدس زدم</td><td>گمان کردم، پنداشتم</td></tr>
+                        <tr><td>اثاث</td><td>وسایل، ابزار</td></tr>
+                        <tr><td>خوار</td><td>حقیر، بی‌ارزش</td></tr>
+                        <tr><td>قضا</td><td>سرنوشت</td></tr>
+                        <tr><td>زاغک</td><td>زاغ کوچک</td></tr>
+                        <tr><td>قالب</td><td>قطعه، تکه</td></tr>
+                        <tr><td>حیات</td><td>زندگی</td></tr>
+                        <tr><td>حیلت‌ساز</td><td>حیله‌گر، مکار</td></tr>
+                        <tr><td>خوش‌خوان</td><td>خوش‌آواز</td></tr>
+                        <tr><td>طعمه</td><td>خوراکی، خوراک</td></tr>
+                        <tr><td>بربود</td><td>دزدید، ربود</td></tr>
+                        <tr><td>معذرت‌خواهی</td><td>عذرخواهی</td></tr>
+                        <tr><td>پرفریب</td><td>بسیار حیله‌گر</td></tr>
+                        <tr><td>خشمگین</td><td>عصبانی</td></tr>
+                        <tr><td>گود افتاده بود</td><td>فرو رفته بود</td></tr>
+                        <tr><td>فهم</td><td>شعور، درک</td></tr>
+                        <tr><td>حاکم</td><td>فرمانروا</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>کور</td><td>بینا</td></tr>
+                        <tr><td>راست</td><td>چپ</td></tr>
+                        <tr><td>خوشحال</td><td>ناراحت، غمگین</td></tr>
+                        <tr><td>درست</td><td>نادرست، غلط</td></tr>
+                        <tr><td>خوب</td><td>بد</td></tr>
+                        <tr><td>کمتر</td><td>بیشتر</td></tr>
+                        <tr><td>گود</td><td>برآمدگی</td></tr>
+                        <tr><td>خشمگین</td><td>آرام</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <p>دانستن کلمات هم‌خانواده، دایره واژگان شما را گسترش می‌دهد و به شما کمک می‌کند تا کلمات جدید را راحت‌تر به خاطر بسپارید و معنی آنها را حدس بزنید.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>حاکم</td><td>حکم، حکومت، محکوم، حکمرانی</td></tr>
+                        <tr><td>معذرت</td><td>عذر، عذرخواهی</td></tr>
+                        <tr><td>فریب</td><td>فریبنده، فریبا، فریبکار</td></tr>
+                        <tr><td>حیلت</td><td>حیله، حیله‌گر</td></tr>
+                        <tr><td>فهم</td><td>فهمیده، فهیم، فهماندن</td></tr>
+                        <tr><td>گود</td><td>گودال</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+            <p>در این بخش، به تمام سوالات کتاب درسی از جمله فعالیت‌های «درست و نادرست»، «درک مطلب» و «واژه‌آموزی» پاسخ داده شده است.</p>
+
+            <h3>📌 درست و نادرست (صفحه ۳۲)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. مرد کیسه‌ی گندم را به آسیاب می‌برد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. چشم راست الاغ کور بود و پای چپش می‌لنگید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. مرد از شنیدن نشانی‌های درست پسر، تعجب کرد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۳۲)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. چرا مرد فکر کرد که پسر الاغش را دیده است؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> زیرا نشانی‌هایی که پسر در مورد الاغ داد، کاملاً درست بود و مرد فکر کرد که پسر الاغ را دیده و نمی‌خواهد جای آن را بگوید.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. پسر دو ویژگی مهم داشت؛ با توجّه به متن درس، آنها را بگویید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">📗 <strong>پاسخ:</strong> با دقّت نگاه می‌کرد، خوب می‌اندیشید و نتیجه‌گیری می‌کرد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. چرا مرد از پسر عذرخواهی کرد؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">📗 <strong>پاسخ:</strong> وقتی پسر، نشانه‌های الاغ را داد، مرد فکر کرد او را دیده و نمی‌خواهد جای الاغ را بگوید. بعد فهمید که پسر از علامت‌ها و هوش خودش، نشانه‌ها را درست گفته و او اشتباه کرده است، برای همین از پسر به خاطر فکر بدی که درباره‌ی او کرده بود عذرخواهی کرد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴. آیا عنوان «راز نشانه‌ها» برای این درس، مناسب است؟ چرا؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">📗 <strong>پاسخ:</strong> بله، زیرا در هر نشانه‌ای رازی نهفته است که با فهمیدن آن بسیاری از مطالب روشن می‌شود و پسر توانست از روی نشانه‌هایی که دیده بود الاغ گمشده را پیدا کند.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li>این درس داستان <strong>پسر باهوشی</strong> است که از روی نشانه‌ها الاغ گمشده را پیدا می‌کند.</li>
+                    <li>مرد فکر می‌کرد پسر الاغش را <strong>دیده است</strong>.</li>
+                    <li>پسر از روی <strong>رد پاها و نشانه‌ها</strong> ویژگی‌های الاغ را حدس زد.</li>
+                    <li>مرد از پسر <strong>عذرخواهی</strong> کرد.</li>
+                    <li><strong>«آسیاب»</strong> به معنای دستگاهی برای آرد کردن گندم است.</li>
+                    <li><strong>«حیات»</strong> به معنای زندگی است.</li>
+                    <li><strong>«می‌لنگید»</strong> به معنای لنگان لنگان راه رفتن است.</li>
+                    <li><strong>«اساس»</strong> به معنای پایه و بنیان است.</li>
+                    <li><strong>«حدس زدم»</strong> به معنای گمان کردم است.</li>
+                    <li><strong>«اثاث»</strong> به معنای وسایل و ابزار است.</li>
+                    <li><strong>«خوار»</strong> به معنای حقیر و بی‌ارزش است.</li>
+                    <li><strong>«قضا»</strong> به معنای سرنوشت است.</li>
+                    <li><strong>«زاغک»</strong> به معنای زاغ کوچک است.</li>
+                    <li><strong>«قالب»</strong> به معنای قطعه و تکه است.</li>
+                    <li><strong>«حیلت‌ساز»</strong> به معنای حیله‌گر است.</li>
+                    <li><strong>«خوش‌خوان»</strong> به معنای خوش‌آواز است.</li>
+                    <li><strong>«طعمه»</strong> به معنای خوراکی است.</li>
+                    <li><strong>«بربود»</strong> به معنای دزدید است.</li>
+                    <li><strong>«معذرت‌خواهی»</strong> به معنای عذرخواهی است.</li>
+                    <li><strong>مخالف کور</strong>، <strong>بینا</strong> است.</li>
+                    <li><strong>مخالف راست</strong>، <strong>چپ</strong> است.</li>
+                    <li><strong>مخالف خوشحال</strong>، <strong>ناراحت</strong> است.</li>
+                    <li><strong>مخالف درست</strong>، <strong>نادرست</strong> است.</li>
+                    <li><strong>مخالف گود</strong>، <strong>برآمدگی</strong> است.</li>
+                    <li><strong>هم‌خانواده</strong> کلمه «حاکم»، «حکم» و «حکومت» است.</li>
+                    <li><strong>هم‌خانواده</strong> کلمه «فریب»، «فریبنده» و «فریبا» است.</li>
+                    <li><strong>هم‌خانواده</strong> کلمه «فهم»، «فهمیده» و «فهیم» است.</li>
+                    <li>این درس به ما می‌آموزد که با <strong>دقت</strong> در محیط اطراف و <strong>تفکر</strong> می‌توانیم به اطلاعات ارزشمندی دست یابیم.</li>
+                    <li>موضوع درس، <strong>اهمیت مشاهده و استدلال</strong> است.</li>
+                    <li>پیام درس: «هر نشانه‌ای رازی در خود دارد و با <strong>هوش و دقت</strong> می‌توان آن را کشف کرد».</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۱۰ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۰ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>چرا مرد فکر کرد که پسر الاغش را دیده است؟</strong> </li>
+                    <li><strong>پسر چگونه توانست ویژگی‌های الاغ را حدس بزند؟</strong> </li>
+                    <li><strong>چرا مرد از پسر عذرخواهی کرد؟</strong> </li>
+                    <li><strong>آیا عنوان «راز نشانه‌ها» برای این درس مناسب است؟ چرا؟</strong> </li>
+                    <li><strong>مخالف کلمه «درست» چیست؟</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «حاکم» را بنویسید.</strong> </li>
+                    <li><strong>معنی کلمه «آسیاب» چیست؟</strong> </li>
+                    <li><strong>معنی کلمه «قضا» چیست؟</strong> </li>
+                    <li><strong>پسر دو ویژگی مهم داشت، آنها را بنویسید.</strong> </li>
+                    <li><strong>از این درس چه نتیجه‌ای می‌گیرید؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۳ (راز نشانه‌ها):</strong></p>
+                <p>• <strong>موضوع:</strong> داستانی درباره‌ی هوش و قدرت مشاهده و نتیجه‌گیری از نشانه‌ها</p>
+                <p>• <strong>شخصیت‌ها:</strong> مرد (صاحب الاغ)، پسر باهوش</p>
+                <p>• <strong>پیام درس:</strong> با دقت، تفکر و استدلال می‌توان از نشانه‌ها به حقایق پی برد</p>
+                <p>• <strong>کلمات مهم:</strong> آسیاب، حیات، اساس، حدس، اثاث، خوار، قضا، حیلت‌ساز</p>
+                <p>• <strong>متضادهای مهم:</strong> کور/بینا، درست/نادرست، خوشحال/ناراحت، گود/برآمدگی</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> حاکم/حکم، فریب/فریبنده، فهم/فهمیده</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

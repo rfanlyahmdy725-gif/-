@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۱: آفریدگار زیبایی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🎨 درس ۱: آفریدگار زیبایی</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس اول کتاب فارسی پایه چهارم با عنوان <strong>«آفریدگار زیبایی»</strong> نثری ادبی و زیبا درباره‌ی <strong>نقاشی چهار فصل</strong> توسط <strong>طبیعت</strong> و <strong>خداوند</strong> است. در این درس، نویسنده با زبانی شاعرانه، هر یک از فصل‌های سال را به یک نقاش تشبیه کرده است که با رنگ‌آمیزی طبیعت، زیبایی‌های بی‌نظیری را خلق می‌کند. درس با یک بخش ستایش (مناجات با خدا) و یک شعر نیز همراه است. این درس بر <strong>عظمت آفریدگار</strong> و <strong>زیبایی‌های آفرینش</strong> تأکید دارد.</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با مفهوم <strong>آفرینش</strong> و <strong>قدرت خداوند</strong> در طبیعت
+                <br>• شناخت ویژگی‌های <strong>چهار فصل</strong> سال و تغییرات طبیعت
+                <br>• یادگیری <strong>کلمات جدید و هم‌خانواده</strong> آنها
+                <br>• درک مفهوم <strong>تشبیه</strong> و <strong>استعاره</strong> در نثر ادبی
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و <strong>نکته‌یابی</strong>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <p>در این بخش، به صورت جدول‌بندی شده، معنی تمامی واژگان کلیدی درس را برای شما گردآوری کرده‌ایم تا با اطمینان کامل از معنی هر کلمه، متن را به خوبی درک کنید.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>آفریدگار</td><td>خالق، آفریننده </td></tr>
+                        <tr><td>جهان افروز</td><td>جهان‌آرا، روشن‌کننده جهان </td></tr>
+                        <tr><td>انبوه</td><td>بسیار، زیاد، فراوان </td></tr>
+                        <tr><td>گلگون</td><td>سرخ رنگ</td></tr>
+                        <tr><td>ارغوانی</td><td>رنگی مایل به قرمز و بنفش </td></tr>
+                        <tr><td>قشر</td><td>لایه</td></tr>
+                        <tr><td>جلا دادن</td><td>براق کردن، صیقل دادن </td></tr>
+                        <tr><td>چیره‌دست</td><td>ماهر، زبردست</td></tr>
+                        <tr><td>نیلی</td><td>آبی تیره، کبود</td></tr>
+                        <tr><td>دل‌انگیز</td><td>زیبا، جالب، خوشایند</td></tr>
+                        <tr><td>معرفت</td><td>شناخت، آگاهی</td></tr>
+                        <tr><td>شگفت‌انگیز</td><td>عجیب و غریب، تعجب‌آور</td></tr>
+                        <tr><td>بگشود</td><td>باز کرد</td></tr>
+                        <tr><td>پذیرفت</td><td>قبول کرد</td></tr>
+                        <tr><td>داوری</td><td>قضاوت کردن</td></tr>
+                        <tr><td>رمه</td><td>گله</td></tr>
+                        <tr><td>صبحگاه</td><td>وقت صبح، هنگام صبح</td></tr>
+                        <tr><td>نشانید</td><td>گذاشت، قرار داد</td></tr>
+                        <tr><td>پهنه</td><td>سطح، گستره</td></tr>
+                        <tr><td>نهان</td><td>پنهان، مخفی</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>هست</td><td>نیست</td></tr>
+                        <tr><td>نخست</td><td>آخر</td></tr>
+                        <tr><td>نهان</td><td>آشکار</td></tr>
+                        <tr><td>روشنایی</td><td>تاریکی</td></tr>
+                        <tr><td>آهسته</td><td>سریع</td></tr>
+                        <tr><td>چیره‌دست</td><td>ناشی، بی‌مهارت</td></tr>
+                        <tr><td>داغ</td><td>سرد</td></tr>
+                        <tr><td>نیکی</td><td>بدی</td></tr>
+                        <tr><td>زیبا</td><td>زشت</td></tr>
+                        <tr><td>بی‌حوصله</td><td>با حوصله</td></tr>
+                        <tr><td>خواب</td><td>بیدار</td></tr>
+                        <tr><td>ضخیم</td><td>نازک</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <p>دانستن کلمات هم‌خانواده، دایره واژگان شما را گسترش می‌دهد و به شما کمک می‌کند تا کلمات جدید را راحت‌تر به خاطر بسپارید و معنی آنها را حدس بزنید.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>صبح</td><td>صبحگاه، صبحانه</td></tr>
+                        <tr><td>پهن</td><td>پهنه، پهناور</td></tr>
+                        <tr><td>طبیعت</td><td>طبیعی</td></tr>
+                        <tr><td>نقاش</td><td>نقش، نقشه</td></tr>
+                        <tr><td>تصویر</td><td>تصاویر، مصوّر</td></tr>
+                        <tr><td>منظره</td><td>نظر، ناظر، نظارت، منتظر</td></tr>
+                        <tr><td>معرفت</td><td>تعریف، معروف، عرفان</td></tr>
+                        <tr><td>اثر</td><td>تأثیر، مؤثّر</td></tr>
+                        <tr><td>زینت</td><td>تزیین، تزیینات</td></tr>
+                        <tr><td>مهاجر</td><td>مهاجرت، هجرت</td></tr>
+                        <tr><td>قشر</td><td>اقشار</td></tr>
+                        <tr><td>روشن</td><td>روشنایی</td></tr>
+                        <tr><td>بقیه</td><td>باقی</td></tr>
+                        <tr><td>انتظار</td><td>منتظر</td></tr>
+                        <tr><td>هوش</td><td>هوشیار، باهوش، هوشمند</td></tr>
+                        <tr><td>سطح</td><td>مسطّح، سطوح</td></tr>
+                        <tr><td>مزارع</td><td>مزرعه، زراعت</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+            <p>در این بخش، به تمام سوالات کتاب درسی از جمله فعالیت‌های «درست و نادرست»، «درک مطلب» و «واژه‌آموزی» پاسخ داده شده است. این پاسخ‌ها بر اساس معیارهای آموزشی و محتوای کتاب درسی تهیه شده‌اند.</p>
+
+            <h3>📌 درست و نادرست (صفحه ۱۳)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. بهار، دشت را از خوشه‌های طلایی گندم پوشاند.</strong> [citation:2] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">❌ <strong>پاسخ: نادرست</strong> (این کار توسط تابستان انجام شده است.)</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. زمستان، جای پای گرگ‌ها را نقاشی کرد.</strong> [citation:2] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ <strong>پاسخ: درست</strong></div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. داورِ این مسابقه، خورشید بود.</strong> [citation:2] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ <strong>پاسخ: درست</strong></div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۱۴)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. پاییز برای رنگ‌آمیزی درختان از چه رنگ‌هایی استفاده کرد؟</strong>  citation:5]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> پاییز از رنگ‌های آتشین مانند زرد لیمویی، ارغوانی و قرمز روشن استفاده کرد.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. نقاشی‌های تابستان و زمستان چه تفاوت‌هایی با هم داشتند؟</strong>  </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">
+                    📗 <strong>پاسخ:</strong> نقاشی تابستان پر از رنگ و میوه و شاخ و برگ بود و خورشید گرمی می‌تابید. در نقاشی زمستان، درختان خالی، مزارع خشک و خورشید گرمایی نداشت.
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. چرا پاییز به رنگ کاج‌ها و سروها دست نزد؟</strong> [citation:2] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">📗 <strong>پاسخ:</strong> چون کاج و سرو، درختانی همیشه‌سبز هستند و برگ‌های آنها در پاییز زرد و ریزش نمی‌کند.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۴. نقاشی بهار و پاییز چه شباهتی با هم داشت؟</strong> [citation:2]</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">📗 <strong>پاسخ:</strong> هر دو نقاشی بسیار زیبا بودند و ابرهای خاکستری رنگ در آسمان هر دو فصل وجود داشت.</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۵. شما کدام یک از نقاشی‌ها را انتخاب می‌کنید؟ دو دلیل بیاورید.</strong> [citation:2] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a8')">نمایش پاسخ</button>
+                <div id="a8" class="answer-box">
+                    📗 <strong>پاسخ نمونه:</strong> من نقاشی بهار را انتخاب می‌کنم. دلیل اول: بهار طبیعت را زنده و تازه می‌کند و دلیل دوم: باران بهاری طراوت و شادابی خاصی به محیط می‌دهد.
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۶. چرا عنوان «آفریدگار زیبایی» برای این درس انتخاب شده است؟</strong> [citation:2] </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a9')">نمایش پاسخ</button>
+                <div id="a9" class="answer-box">📗 <strong>پاسخ:</strong> چون در این درس، زیبایی‌های چهار فصل که هر کدام نقاشی‌های بی‌نظیری از طبیعت هستند، به تصویر کشیده شده‌اند و همه این زیبایی‌ها نشانه‌های قدرت و هنر آفریدگار (خداوند) هستند.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: شعر ستایش ===== -->
+        <div class="section">
+            <h2>📜 شعر ستایش</h2>
+            <div class="highlight-gold">
+                <p style="text-align:center; font-size:1.2rem; line-height:2.8;">
+                    به مادر گفتم آخر این خدا کیست<br>
+                    که هم در خانه ما هست و هم نیست<br><br>
+                    تو گفتی مهربان‌تر از خدا نیست<br>
+                    دمی از بندگان خود جدا نیست<br><br>
+                    چرا هرگز نمی‌آید به خوابم<br>
+                    چرا هرگز نمی‌گوید جوابم؟<br><br>
+                    نماز صبحگاهت را شنیدم<br>
+                    تو را دیدم خدایت را ندیدم<br><br>
+                    به من آهسته مادر گفت فرزند<br>
+                    خدا را در دل خود جوی یک چند<br><br>
+                    خدا در رنگ و بوی گل نهان است<br>
+                    بهار و باغ و گل از او نشان است<br><br>
+                    خدا در پاکی و نیکی است فرزند<br>
+                    بود در روشنایی‌ها خداوند
+                </p>
+                <p><strong>📚 معنی شعر ستایش:</strong></p>
+                <p>• <strong>بیت اول:</strong> از مادر پرسیدم که خدا کیست که در خانه ما هست ولی دیده نمی‌شود. [citation:5]</p>
+                <p>• <strong>بیت دوم:</strong> مادر گفت از خدا مهربان‌تر وجود ندارد و لحظه‌ای از بندگانش غافل نمی‌شود. [citation:5]</p>
+                <p>• <strong>بیت سوم:</strong> پرسیدم چرا خدا به خوابم نمی‌آید و جوابم را نمی‌دهد. [citation:5]</p>
+                <p>• <strong>بیت چهارم:</strong> صدای نماز صبحت را شنیدم، تو را دیدم ولی خدایت را ندیدم. [citation:5]</p>
+                <p>• <strong>بیت پنجم:</strong> مادر آهسته گفت خدا را در دلت جستجو کن. [citation:5]</p>
+                <p>• <strong>بیت ششم:</strong> خدا در رنگ و بوی گل پنهان است و بهار و باغ و گل، نشانه‌های او هستند. [citation:5]</p>
+                <p>• <strong>بیت هفتم:</strong> خداوند در پاکی و نیکی و روشنایی‌هاست. [citation:5]</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: ۳۰ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۰ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>آفریدگار</strong> یعنی آفریننده و خالق.</li>
+                    <li>در این درس، طبیعت به یک <strong>نقاش چیره‌دست</strong> تشبیه شده است.</li>
+                    <li>هر یک از چهار فصل یک <strong>نقاشی</strong> از طبیعت هستند.</li>
+                    <li><strong>بهار</strong> با جوانه‌ها و باران، طبیعت را زنده می‌کند.</li>
+                    <li><strong>تابستان</strong> با رنگ‌های گرم و میوه‌ها، نقاشی می‌کشد.</li>
+                    <li><strong>پاییز</strong> با رنگ‌های آتشین (زرد، ارغوانی، قرمز) زیباترین فصل است. [citation:2] </li>
+                    <li><strong>زمستان</strong> با سفیدی برف و جای پای حیوانات، نقاشی می‌کشد.</li>
+                    <li><strong>داور مسابقه</strong> نقاشان، <strong>خورشید</strong> بود. [citation:2] </li>
+                    <li>رنگ <strong>ارغوانی</strong> به رنگ قرمز مایل به بنفش است.</li>
+                    <li>کاج و سرو، درختانی هستند که همیشه <strong>سبز</strong> می‌مانند. [citation:2] </li>
+                    <li><strong>غوک</strong> به معنای قورباغه است.</li>
+                    <li>تمام زیبایی‌های طبیعت نشانه‌های <strong>خداوند</strong> هستند. [citation:2]</li>
+                    <li>«آفریدگار زیبایی» یعنی کسی که زیبایی‌ها را آفریده است.</li>
+                    <li><strong>مخالف</strong> واژه‌ی «نهان»، <strong>آشکار</strong> است.</li>
+                    <li><strong>مخالف</strong> واژه‌ی «روشنایی»، <strong>تاریکی</strong> است.</li>
+                    <li><strong>هم‌خانواده</strong> واژه‌ی «صبح»، <strong>صبحگاه</strong> است.</li>
+                    <li><strong>هم‌خانواده</strong> واژه‌ی «نقاش»، <strong>نقش</strong> است.</li>
+                    <li>در شعر ستایش، مادر به فرزندش می‌گوید که خدا را در <strong>دل</strong> خود جستجو کند. [citation:5]</li>
+                    <li>خدا در <strong>رنگ و بوی گل</strong> نهان است. [citation:5]</li>
+                    <li><strong>معرفت</strong> به معنای شناخت است.</li>
+                    <li><strong>جهان افروز</strong> یعنی روشن‌کننده جهان.</li>
+                    <li><strong>چیره‌دست</strong> یعنی ماهر و زبردست.</li>
+                    <li><strong>پهنه دشت</strong> یعنی سطح دشت و گستره آن.</li>
+                    <li><strong>رمه</strong> به معنای گله است.</li>
+                    <li>نقاشی زمستان، جای پای <strong>گرگ</strong> را نشان می‌دهد. [citation:2] </li>
+                    <li>در نقاشی تابستان، مزارع با خوشه‌های طلایی <strong>گندم</strong> پوشیده شده است. [citation:2] </li>
+                    <li>این درس از نوع <strong>نثر ادبی</strong> و <strong>داستانی</strong> است.</li>
+                    <li>عنوان پیشنهادی دیگر برای این درس می‌تواند <strong>«نقاش بی‌همتای طبیعت»</strong> باشد.  </li>
+                    <li>سرو و کاج، جزو درختان <strong>سوزنی‌برگ</strong> هستند.</li>
+                    <li>برای درک بهتر درس، به تغییرات هر فصل در اطراف خود دقت کنید.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۱۰ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۰ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>چرا پاییز به رنگ کاج و سرو دست نزد؟</strong>  citation:5]</li>
+                    <li><strong>داور مسابقه‌ی نقاشی فصل‌ها چه کسی بود؟</strong> [citation:2] </li>
+                    <li><strong>تفاوت نقاشی تابستان و زمستان را بنویسید.</strong>  </li>
+                    <li><strong>منظور از «آفریدگار زیبایی» چیست؟</strong> [citation:2] </li>
+                    <li><strong>مخالف کلمه‌ی «نهان» چیست؟</strong></li>
+                    <li><strong>هم‌خانواده کلمه‌ی «انتظار» را بنویسید.</strong></li>
+                    <li><strong>در بیت «نماز صبحگاهت را شنیدم، تو را دیدم خدایت را ندیدم» شاعر چه می‌گوید؟</strong> [citation:5]</li>
+                    <li><strong>معنی واژه‌ی «ارغوانی» چیست؟</strong></li>
+                    <li><strong>چرا بهار و پاییز را شبیه به هم می‌دانید؟</strong> [citation:2]</li>
+                    <li><strong>در نقاشی زمستان، چه نقش‌هایی روی برف کشیده شده بود؟</strong>  </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۱ (آفریدگار زیبایی):</strong></p>
+                <p>• <strong>موضوع:</strong> آفرینش زیبایی‌های طبیعت توسط خداوند و تشبیه آن به نقاشی چهار فصل.</p>
+                <p>• <strong>پیام درس:</strong> تمام زیبایی‌های طبیعت، نشانه‌های قدرت و هنر آفریدگار یکتاست.</p>
+                <p>• <strong>کلمات مهم:</strong> آفریدگار، جهان‌افروز، ارغوانی، نیلی، چیره‌دست، معرفت.</p>
+                <p>• <strong>متضادهای مهم:</strong> نهان/آشکار، روشنایی/تاریکی، داغ/سرد، زیبا/زشت.</p>
+                <p>• <strong>هم‌خانواده‌ها:</strong> صبح/صبحگاه، نقاش/نقش، پهن/پهناور، منتظر/انتظار.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

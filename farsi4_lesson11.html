@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی چهارم | درس ۱۱: فرمانده دل‌ها</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p,
+        .section li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-right: 25px;
+        }
+
+        .section ol li,
+        .section ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-gold {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .highlight-blue {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+        }
+
+        .highlight-green {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #2ecc71;
+            margin: 15px 0;
+        }
+
+        .highlight-purple {
+            background: rgba(155, 89, 182, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+
+        .highlight-red {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .highlight-pink {
+            background: rgba(255, 105, 180, 0.08);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff69b4;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 5px;
+            }
+            .section {
+                padding: 18px;
+            }
+            .lesson-title h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖 لرنو</div>
+            <a href="farsi4.html" class="back-btn">← بازگشت به فارسی چهارم</a>
+        </div>
+
+        <!-- Lesson Title -->
+        <div class="lesson-title">
+            <h1>🦅 درس ۱۱: فرمانده دل‌ها</h1>
+            <p>فارسی پایه چهارم دبستان | آموزش جامع و کامل با جزئیات فراوان</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی درس ===== -->
+        <div class="section">
+            <h2>🔍 معرفی درس</h2>
+            <p>درس یازدهم کتاب فارسی پایه چهارم با عنوان <strong>«فرمانده دل‌ها»</strong> روایتی از زندگی <strong>شهید سپهبد حاج قاسم سلیمانی</strong> است . این درس به معرفی یکی از بزرگ‌ترین فرماندهان دوران معاصر می‌پردازد که با اخلاص، شجاعت و دلاوری خود، به نماد مقاومت در منطقه تبدیل شد . در این درس، مفاهیمی چون <strong>ایثار، مقاومت، وطن‌دوستی و رهبری</strong> مورد تأکید قرار گرفته است .</p>
+
+            <div class="highlight-gold">
+                <strong>🎯 هدف‌های اصلی درس:</strong>
+                <br>• آشنایی با شخصیت <strong>شهید سلیمانی</strong> و ویژگی‌های اخلاقی و نظامی او
+                <br>• درک مفاهیم <strong>ایثار، شجاعت، مقاومت و وطن‌دوستی</strong>
+                <br>• شناخت نقش <strong>رهبری و فرماندهی</strong> در پیروزی‌های بزرگ
+                <br>• یادگیری <strong>کلمات جدید، متضاد و هم‌خانواده</strong>
+                <br>• تقویت مهارت <strong>درک مطلب</strong> و تحلیل زندگی نامه
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: متن کامل درس ===== -->
+        <div class="section">
+            <h2>📖 متن کامل درس</h2>
+            <div class="highlight-blue" style="line-height:2.5; font-size:1.1rem;">
+                <p><strong>فرمانده دل‌ها</strong></p>
+                <p>قاسم سلیمانی در یک خانوادهٔ ساده و مذهبی در شهر کرمان به دنیا آمد . او از همان دوران نوجوانی، علاقهٔ زیادی به مطالعه داشت و با وجود مشکلات مالی، درس می‌خواند . پس از پیروزی انقلاب اسلامی، به جبهه‌های جنگ رفت و در طول هشت سال دفاع مقدس، دلاوری‌های زیادی از خود نشان داد .</p>
+                <p>او بعد از جنگ نیز، از کشور و انقلاب دست نکشید و برای دفاع از حرم‌های اهلبیت (علیهم‌السلام)، راهی سوریه و عراق شد . در این مسیر، توانست با تدبیر و شجاعت خود، <strong>گروه‌های تروریستی</strong> را شکست دهد و به منطقه آرامش ببخشد .</p>
+                <p>شخصیت او فقط به شجاعت نظامی محدود نمی‌شد؛ او به <strong>مردم عادی</strong> بسیار نزدیک بود و در میان آنها با <strong>تواضع و فروتنی</strong> خاصی رفتار می‌کرد . او به <strong>افراد ضعیف و نیازمند</strong> کمک می‌کرد و برای آنها احترام زیادی قائل بود .</p>
+                <p>سرانجام در ۱۳ دی ۱۳۹۸، در یک اقدام تروریستی توسط آمریکایی‌ها در نزدیکی فرودگاه بغداد به شهادت رسید . شهادت او، ضایعه‌ای بزرگ برای ایران و همه مستضعفان جهان بود. او به عنوان <strong>«فرمانده دل‌ها»</strong> شناخته می‌شود، زیرا توانسته بود قلب میلیون‌ها انسان را در سراسر جهان فتح کند .</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: معنی کلمات مهم درس ===== -->
+        <div class="section">
+            <h2>📚 معنی کلمات مهم درس</h2>
+            <div class="highlight-blue">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                            <th>کلمه</th>
+                            <th>معنی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>فرمانده</td><td>کسی که فرمان می‌دهد، رهبر نظامی </td><td>شهادت</td><td>جان دادن در راه خدا و وطن </td></tr>
+                        <tr><td>دلاوری</td><td>شجاعت و دلیری </td><td>تواضع</td><td>فروتنی، بزرگی، کرامت </td></tr>
+                        <tr><td>فروتنی</td><td>متواضع بودن، بزرگواری </td><td>تدبیر</td><td>اندیشه، چاره‌اندیشی </td></tr>
+                        <tr><td>تروریست</td><td>کسی که با ایجاد رعب و وحشت، اهداف خود را پیش می‌برد </td><td>مستضعف</td><td>ضعیف، بی‌پناه، نیازمند </td></tr>
+                        <tr><td>اخلاص</td><td>پاکی و یکرنگی با خدا </td><td>ایثار</td><td>از خودگذشتگی </td></tr>
+                        <tr><td>مقاومت</td><td>ایستادگی، پایداری </td><td>حرم</td><td>مکان مقدس، زیارتگاه </td></tr>
+                        <tr><td>انقلاب</td><td>دگرگونی بزرگ، قیام </td><td>وطن</td><td>میهن، کشور </td></tr>
+                        <tr><td>مذهبی</td><td>مربوط به دین </td><td>دفاع</td><td>نگهداری، محافظت </td></tr>
+                        <tr><td>جبهه</td><td>خط مقدم جنگ </td><td>ضایعه</td><td>مصیبت، فاجعه، خسارت </td></tr>
+                        <tr><td>فداکاری</td><td>از جان و مال گذشتن </td><td>قاسم سلیمانی</td><td>فرمانده بزرگ ایرانی </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: متضاد کلمات ===== -->
+        <div class="section">
+            <h2>🔄 متضاد (مخالف) کلمات</h2>
+            <div class="highlight-purple">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                            <th>کلمه</th>
+                            <th>متضاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>شجاعت</td><td>ترس، بزدلی </td><td>تواضع</td><td>غرور، تکبر </td></tr>
+                        <tr><td>دوست</td><td>دشمن </td><td>قوی</td><td>ضعیف </td></tr>
+                        <tr><td>پیروزی</td><td>شکست </td><td>زندگی</td><td>مرگ </td></tr>
+                        <tr><td>امنیت</td><td>خطر، ناامنی </td><td>نظم</td><td>بی‌نظمی </td></tr>
+                        <tr><td>جنگ</td><td>صلح </td><td>سختی</td><td>راحتی </td></tr>
+                        <tr><td>گرما</td><td>سرما </td><td>نزدیک</td><td>دور </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 5: هم‌خانواده کلمات ===== -->
+        <div class="section">
+            <h2>👨‍👩‍👧‍👦 هم‌خانواده کلمات</h2>
+            <div class="highlight-green">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                            <th>کلمه</th>
+                            <th>هم‌خانواده‌ها</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>شهادت</td><td>شهید، مشهود </td><td>تدبیر</td><td>تدبیرگر، تدبیرکننده </td></tr>
+                        <tr><td>تواضع</td><td>متواضع </td><td>انقلاب</td><td>انقلابی </td></tr>
+                        <tr><td>ایثار</td><td>ایثارگر </td><td>دلاوری</td><td>دلیر </td></tr>
+                        <tr><td>فرمانده</td><td>فرمان، فرمانبری </td><td>حرم</td><td>محترم، احترام </td></tr>
+                        <tr><td>دفاع</td><td>مدافع </td><td>مقاومت</td><td>مقاوم </td></tr>
+                        <tr><td>فداکاری</td><td>فداکار </td><td>قاسم</td><td>قسم، قسمت </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: پاسخ سوالات کتاب (گام به گام) ===== -->
+        <div class="section">
+            <h2>✅ پاسخ سوالات کتاب (گام به گام)</h2>
+
+            <h3>📌 درست و نادرست (صفحه ۸۸)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. سپهبد سلیمانی در دوران دفاع مقدس دلاوری‌های زیادی نشان داد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. شهید سلیمانی در شهر تهران به دنیا آمد.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">❌ <strong>پاسخ: نادرست</strong> </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. شهادت سلیمانی ضایعه‌ای بزرگ برای مردم ایران و منطقه بود.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ <strong>پاسخ: درست</strong> </div>
+            </div>
+
+            <h3>📌 درک مطلب (صفحه ۸۸)</h3>
+            <div style="margin-bottom:20px;">
+                <p><strong>۱. چرا به شهید سلیمانی «فرمانده دل‌ها» می‌گویند؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">📗 <strong>پاسخ:</strong> زیرا او با اخلاص، تواضع و از خودگذشتگی خود، توانست قلب میلیون‌ها انسان را در سراسر جهان فتح کند و به یکی از محبوب‌ترین شخصیت‌های جهان تبدیل شود .</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۲. ویژگی‌های اخلاقی شهید سلیمانی را بنویسید.</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">
+                    📗 <strong>پاسخ:</strong> 
+                    <br>• <strong>شجاعت و دلیری:</strong> در جبهه‌های جنگ دلاوری‌های زیادی نشان داد.
+                    <br>• <strong>تواضع و فروتنی:</strong> با مردم عادی مانند خودشان رفتار می‌کرد و به نیازمندان کمک می‌کرد.
+                    <br>• <strong>ایثار و فداکاری:</strong> از جان خود برای دفاع از کشور و حرم‌های اهل‌بیت گذشت.
+                    <br>• <strong>اخلاص:</strong> کارهایش را برای خدا انجام می‌داد و منتظر پاداش نبود.
+                    <br>• <strong>دوراندیشی و تدبیر:</strong> با برنامه‌ریزی دقیق، در عملیات‌های نظامی موفق عمل می‌کرد.
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>۳. چرا شهادت سلیمانی یک ضایعه بزرگ بود؟</strong> </p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">📗 <strong>پاسخ:</strong> زیرا او نه تنها یک فرمانده نظامی، بلکه یک نماد مقاومت، وطن‌دوستی و عزت بود. از دست دادن او، از دست دادن یک سرمایه بزرگ ملی و جهانی بود که می‌توانست به بسیاری از مردم کمک کند.</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 7: معرفی شخصیت شهید سلیمانی ===== -->
+        <div class="section">
+            <h2>🖋️ درباره شهید حاج قاسم سلیمانی</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 شهید سپهبد حاج قاسم سلیمانی:</strong></p>
+                <p>• <strong>تاریخ تولد:</strong> ۲۰ اسفند ۱۳۳۵ (۱۱ مارس ۱۹۵۷)</p>
+                <p>• <strong>محل تولد:</strong> روستای قنات ملک، شهرستان رابر، استان کرمان</p>
+                <p>• <strong>تاریخ شهادت:</strong> ۱۳ دی ۱۳۹۸ (۳ ژانویه ۲۰۲۰)</p>
+                <p>• <strong>محل شهادت:</strong> فرودگاه بغداد (بر اثر حمله آمریکایی‌ها)</p>
+                <p>• <strong>لقب‌ها:</strong> حاج قاسم، فرمانده دل‌ها، سردار دلها</p>
+                <p>• <strong>ویژگی‌های بارز:</strong> اخلاص، شجاعت، تواضع، هوش نظامی، فروتنی و مردم‌داری</p>
+                <p>• <strong>نقش در تاریخ:</strong> فرمانده نیروی قدس سپاه پاسداران انقلاب اسلامی و یکی از تأثیرگذارترین شخصیت‌های نظامی در منطقه</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 8: ۳۵ نکته طلایی برای شب امتحان ===== -->
+        <div class="section">
+            <h2>⭐ ۳۵ نکته طلایی برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>موضوع درس:</strong> زندگی و شخصیت شهید سپهبد حاج قاسم سلیمانی .</li>
+                    <li><strong>لقب شهید سلیمانی:</strong> «فرمانده دل‌ها» .</li>
+                    <li><strong>محل تولد:</strong> روستای قنات ملک، کرمان .</li>
+                    <li><strong>زمان تولد:</strong> ۲۰ اسفند ۱۳۳۵ .</li>
+                    <li><strong>زمان شهادت:</strong> ۱۳ دی ۱۳۹۸ .</li>
+                    <li><strong>محل شهادت:</strong> فرودگاه بغداد .</li>
+                    <li><strong>علت شهادت:</strong> حمله تروریستی آمریکایی‌ها .</li>
+                    <li><strong>شجاعت:</strong> او در دوران دفاع مقدس و مقابله با گروه‌های تروریستی، دلاوری‌های زیادی نشان داد .</li>
+                    <li><strong>تواضع:</strong> با مردم عادی مثل خودشان رفتار می‌کرد و به نیازمندان کمک می‌کرد .</li>
+                    <li><strong>اخلاص:</strong> کارهایش را برای خدا انجام می‌داد .</li>
+                    <li><strong>ایثار:</strong> از جان خود برای کشور و حرم‌های اهل‌بیت گذشت .</li>
+                    <li><strong>تدبیر:</strong> در عملیات‌های نظامی با برنامه‌ریزی دقیق موفق عمل می‌کرد .</li>
+                    <li><strong>فرمانده:</strong> فرمانده نیروی قدس سپاه پاسداران .</li>
+                    <li><strong>جبهه:</strong> خط مقدم جنگ .</li>
+                    <li><strong>دفاع مقدس:</strong> جنگ هشت ساله ایران و عراق (۱۳۵۹-۱۳۶۷) .</li>
+                    <li><strong>حرم:</strong> مکان مقدس (حرم‌های اهل‌بیت در عراق و سوریه) .</li>
+                    <li><strong>تروریست:</strong> کسی که با ایجاد رعب و وحشت، اهداف خود را پیش می‌برد .</li>
+                    <li><strong>مستضعف:</strong> افراد ضعیف و نیازمند .</li>
+                    <li><strong>ضایعه:</strong> مصیبت و فاجعه .</li>
+                    <li><strong>انقلاب:</strong> انقلاب اسلامی ایران (۱۳۵۷) .</li>
+                    <li>متضاد <strong>شجاعت</strong>، <strong>ترس</strong> است. </li>
+                    <li>متضاد <strong>تواضع</strong>، <strong>غرور</strong> است. </li>
+                    <li>متضاد <strong>دوست</strong>، <strong>دشمن</strong> است. </li>
+                    <li>هم‌خانواده <strong>شهادت</strong>، <strong>شهید</strong> است. </li>
+                    <li>هم‌خانواده <strong>ایثار</strong>، <strong>ایثارگر</strong> است. </li>
+                    <li>هم‌خانواده <strong>دلاوری</strong>، <strong>دلیر</strong> است. </li>
+                    <li>هم‌خانواده <strong>فرمانده</strong>، <strong>فرمان</strong> است. </li>
+                    <li>هم‌خانواده <strong>تدبیر</strong>، <strong>تدبیرگر</strong> است. </li>
+                    <li>شهید سلیمانی نماد <strong>مقاومت</strong> در برابر استکبار است .</li>
+                    <li>او به عنوان یک <strong>اسطوره</strong> در جهان شناخته می‌شود .</li>
+                    <li>محبوبیت او در میان مردم، به دلیل <strong>اخلاق و رفتار</strong>ش بود .</li>
+                    <li>او با <strong>گروه‌های تروریستی</strong> در سوریه و عراق مبارزه کرد .</li>
+                    <li>شهادت او، موجب <strong>اتحاد</strong> بیشتر مردم ایران و کشورهای منطقه شد .</li>
+                    <li>مقاومت در برابر دشمنان، از مهم‌ترین درس‌های زندگی شهید سلیمانی است .</li>
+                    <li>او به <strong>مردم و نیازمندان</strong> بسیار کمک می‌کرد .</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 9: ۱۵ سوال پرتکرار امتحانی ===== -->
+        <div class="section">
+            <h2>📝 ۱۵ سوال پرتکرار امتحانی</h2>
+            <div class="highlight-blue">
+                <ol style="padding-right:20px; line-height:2.5;">
+                    <li><strong>چرا به شهید سلیمانی «فرمانده دل‌ها» می‌گویند؟</strong> </li>
+                    <li><strong>شهید سلیمانی در چه سالی به دنیا آمد و در چه سالی به شهادت رسید؟</strong> </li>
+                    <li><strong>ویژگی‌های اخلاقی شهید سلیمانی را بنویسید.</strong> </li>
+                    <li><strong>شهادت سلیمانی چه تأثیری بر مردم ایران و منطقه داشت؟</strong> </li>
+                    <li><strong>معنی کلمه «ایثار» چیست؟</strong> </li>
+                    <li><strong>متضاد کلمه «تواضع» را بنویسید.</strong> </li>
+                    <li><strong>هم‌خانواده کلمه «دلاوری» را بنویسید.</strong> </li>
+                    <li><strong>شهید سلیمانی در چه جبهه‌هایی حضور داشت؟</strong> </li>
+                    <li><strong>چرا شهید سلیمانی محبوبیت زیادی در میان مردم داشت؟</strong> </li>
+                    <li><strong>معنی کلمه «فرمانده» چیست؟</strong> </li>
+                    <li><strong>چرا شهادت سلیمانی را یک ضایعه بزرگ می‌دانند؟</strong> </li>
+                    <li><strong>چه ویژگی‌هایی باعث شد شهید سلیمانی به یک فرمانده موفق تبدیل شود؟</strong> </li>
+                    <li><strong>امروزه شهید سلیمانی چه تأثیری بر جامعه دارد؟</strong> </li>
+                    <li><strong>چه درس‌هایی از زندگی شهید سلیمانی می‌توان گرفت؟</strong> </li>
+                    <li><strong>هدف دشمنان از به شهادت رساندن سلیمانی چه بود؟</strong> </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ===== بخش 10: خلاصه کامل برای شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 خلاصه کامل برای شب امتحان</h2>
+            <div class="highlight-gold">
+                <p><strong>📌 خلاصه درس ۱۱ (فرمانده دل‌ها):</strong></p>
+                <p>• <strong>موضوع:</strong> زندگی و شخصیت شهید سپهبد حاج قاسم سلیمانی، فرمانده بزرگ و محبوب ایرانی.</p>
+                <p>• <strong>لقب:</strong> «فرمانده دل‌ها» به دلیل اخلاص، شجاعت و تواضعش.</p>
+                <p>• <strong>ویژگی‌های اخلاقی:</strong> شجاعت، دلیری، تواضع، ایثار، اخلاص، فروتنی، تدبیر.</p>
+                <p>• <strong>نقش تاریخی:</strong> فرمانده نیروی قدس سپاه، مبارزه با گروه‌های تروریستی در سوریه و عراق، دفاع از حرم‌های اهل‌بیت.</p>
+                <p>• <strong>شهادت:</strong> ۱۳ دی ۱۳۹۸ در فرودگاه بغداد توسط آمریکایی‌ها.</p>
+                <p>• <strong>پیام درس:</strong> ایثار، مقاومت، وطن‌دوستی و خدمت به مردم، رمز ماندگاری در تاریخ است.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به عرفان علی احمد می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

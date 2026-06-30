@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لرنو - فارسی اول | نگاره ۸: چه دنیای قشنگی!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #0f0c29, #1a1a4e, #2d1b69, #1a1a4e, #0f0c29);
+            background-size: 400% 400%;
+            animation: slowGradient 25s ease infinite;
+        }
+
+        @keyframes slowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slowColorShift 8s ease infinite;
+        }
+
+        @keyframes slowColorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-title {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .lesson-title h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+        }
+
+        .lesson-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section p, .section li {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            padding-right: 25px;
+        }
+
+        .highlight {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ffd700;
+            margin: 15px 0;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .example-box .label {
+            color: #ffd700;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .show-answer-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .answer-box {
+            display: none;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .quiz-option .letter {
+            background: rgba(255, 255, 255, 0.05);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.15);
+        }
+
+        .quiz-option.correct .letter {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.15);
+        }
+
+        .quiz-option.wrong .letter {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result.pass {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .quiz-result.fail {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+        }
+
+        .animal-tag {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 30px;
+            padding: 5px 15px;
+            margin: 5px;
+            font-size: 0.9rem;
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 5px; }
+            .section { padding: 18px; }
+            .lesson-title h1 { font-size: 2rem; }
+            .quiz-option { padding: 10px 15px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+            <div class="logo">📚 لرنو</div>
+            <a href="farsi1.html" class="back-btn">← بازگشت به فارسی اول</a>
+        </div>
+
+        <!-- عنوان درس -->
+        <div class="lesson-title">
+            <h1>🦁 نگاره ۸</h1>
+            <p>چه دنیای قشنگی! (باغ وحش)</p>
+        </div>
+
+        <!-- ===== بخش 1: معرفی کامل ===== -->
+        <div class="section">
+            <h2>🌍 معرفی کامل نگاره</h2>
+            <p>این نگاره درباره <strong>باغ وحش</strong> و حیواناتی است که در آن زندگی می‌کنند. بچه‌ها با حیوانات وحشی مثل شیر، پلنگ، گرگ، خرس، شتر، گوزن، آهو، میمون، فیل، طاووس، خرگوش و ... آشنا می‌شوند [citation:1]. هدف این است که دانش‌آموزان با محیط باغ وحش، نوع زندگی حیوانات، تفاوت حیوانات اهلی و وحشی، و نکات ایمنی در بازدید از باغ وحش آشنا شوند [citation:1][citation:3]. همچنین به قدرت خداوند در تنوع حیوانات توجه کنند  .</p>
+
+            <div class="highlight">
+                <strong>🦒 کلمات جدید و معنی آنها:</strong>
+                <br>• <strong>باغ وحش</strong> = محلی برای نگهداری حیوانات وحشی و اهلی
+                <br>• <strong>حیوانات وحشی</strong> = حیواناتی که نمی‌توانند نزدیک انسان زندگی کنند و خطرناک هستند (مثل شیر، پلنگ، گرگ، ببر)
+                <br>• <strong>حیوانات اهلی</strong> = حیواناتی که می‌توانند نزدیک انسان زندگی کنند و برای انسان مفید هستند (مثل گاو، گوسفند، مرغ، اسب)
+                <br>• <strong>زیستگاه</strong> = جایی که حیوانات در آن زندگی می‌کنند (جنگل، بیابان، کوهستان، دریا)
+                <br>• <strong>قفس</strong> = جایی که حیوانات را در باغ وحش نگهداری می‌کنند
+                <br>• <strong>خرطوم</strong> = بینی دراز فیل
+                <br>• <strong>یال</strong> = موهای دور گردن شیر
+                <br>• <strong>شاخ</strong> = عضو سخت روی سر بعضی حیوانات مثل گوزن و قوچ
+                <br>• <strong>علف‌خوار</strong> = حیوانی که از گیاهان و علف تغذیه می‌کند
+                <br>• <strong>گوشت‌خوار</strong> = حیوانی که از گوشت حیوانات دیگر تغذیه می‌کند
+            </div>
+
+            <div class="example-box">
+                <div class="label">📝 جمله‌سازی با کلمات جدید</div>
+                <p>• ما به <strong>باغ وحش</strong> رفتیم.</p>
+                <p>• <strong>شیر</strong> یک حیوان <strong>وحشی</strong> است.</p>
+                <p>• <strong>گاو</strong> یک حیوان <strong>اهلی</strong> است.</p>
+                <p>• <strong>زیستگاه</strong> شیر، جنگل است.</p>
+                <p>• فیل با <strong>خرطوم</strong> خود آب می‌خورد.</p>
+                <p>• <strong>یال</strong> شیر خیلی زیباست.</p>
+                <p>• گوزن <strong>شاخ</strong> دارد.</p>
+                <p>• آهو یک حیوان <strong>علف‌خوار</strong> است.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 2: حیوانات وحشی و اهلی ===== -->
+        <div class="section">
+            <h2>🐾 حیوانات وحشی و اهلی</h2>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin:15px 0;">
+                <div style="background:rgba(231,76,60,0.05); border:1px solid rgba(231,76,60,0.2); border-radius:15px; padding:15px;">
+                    <h3 style="color:#e74c3c; font-size:1.1rem;">🐯 حیوانات وحشی</h3>
+                    <p style="font-size:0.95rem; color:rgba(255,255,255,0.7);">شیر، پلنگ، ببر، گرگ، خرس، شتر، گوزن، آهو، میمون، فیل، طاووس، خرگوش</p>
+                </div>
+                <div style="background:rgba(46,204,113,0.05); border:1px solid rgba(46,204,113,0.2); border-radius:15px; padding:15px;">
+                    <h3 style="color:#2ecc71; font-size:1.1rem;">🐄 حیوانات اهلی</h3>
+                    <p style="font-size:0.95rem; color:rgba(255,255,255,0.7);">گاو، گوسفند، مرغ، خروس، بز، اردک، سگ، گربه، اسب</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <strong>🍽️ تفاوت تغذیه حیوانات:</strong>
+                <br>• <strong>علف‌خواران:</strong> از گیاهان، دانه‌ها و علف تغذیه می‌کنند. (مثل: آهو، شتر، گوزن، گاو، گوسفند)
+                <br>• <strong>گوشت‌خواران:</strong> حیوانات دیگر را شکار می‌کنند و می‌خورند. (مثل: شیر، پلنگ، گرگ، ببر) [citation:1]
+            </div>
+
+            <div class="example-box">
+                <div class="label">🌍 زیستگاه حیوانات</div>
+                <p>• <strong>جنگل:</strong> شیر، پلنگ، خرس، گرگ، میمون</p>
+                <p>• <strong>بیابان:</strong> شتر، آهو</p>
+                <p>• <strong>کوهستان:</strong> گوزن، قوچ</p>
+                <p>• <strong>دریا:</strong> ماهی، دلفین</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 3: نمونه سوالات تشریحی ===== -->
+        <div class="section">
+            <h2>✅ نمونه سوالات تشریحی</h2>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 1:</strong> باغ وحش یعنی چه؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+                <div id="a1" class="answer-box">✅ جواب: باغ وحش محلی برای نگهداری حیوانات وحشی و اهلی است [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 2:</strong> چند حیوان وحشی را نام ببر.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+                <div id="a2" class="answer-box">✅ جواب: شیر، پلنگ، گرگ، خرس، شتر، گوزن، آهو، میمون، فیل، طاووس، خرگوش [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 3:</strong> تفاوت حیوانات وحشی و اهلی چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+                <div id="a3" class="answer-box">✅ جواب: حیوانات اهلی می‌توانند نزدیک انسان زندگی کنند و برای انسان مفید هستند، اما حیوانات وحشی نمی‌توانند نزدیک انسان زندگی کنند و خطرناک هستند [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 4:</strong> چند حیوان اهلی را نام ببر.</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+                <div id="a4" class="answer-box">✅ جواب: گاو، گوسفند، مرغ، خروس، بز، اردک، سگ، گربه، اسب [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 5:</strong> غذای حیوانات علف‌خوار چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+                <div id="a5" class="answer-box">✅ جواب: گیاهان، دانه‌ها و علف [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 6:</strong> در بازدید از باغ وحش چه نکاتی را باید رعایت کنیم؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+                <div id="a6" class="answer-box">✅ جواب: نظم را رعایت کنیم، دست و پا را داخل قفس نکنیم، برای غذا دادن به حیوانات از مسئولین اجازه بگیریم، به تابلوها دقت کنیم [citation:1]</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <p><strong>❓ سوال 7:</strong> وجود این همه حیوانات زیبا نشانه چیست؟</p>
+                <button class="show-answer-btn" onclick="toggleAnswer('a7')">نمایش پاسخ</button>
+                <div id="a7" class="answer-box">✅ جواب: نشانه قدرت و توانایی خدای بزرگ و مهربان است [citation:1]</div>
+            </div>
+        </div>
+
+        <!-- ===== بخش 4: سوالات تستی ===== -->
+        <div class="section">
+            <h2>🎯 نمونه سوالات تستی</h2>
+            <p style="color:rgba(255,255,255,0.4); margin-bottom:15px;">گزینه درست رو انتخاب کن و نتیجه رو ببین!</p>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 1:</strong> کدام یک حیوان وحشی است؟</p>
+                <div class="quiz-options" data-correct="1">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q1')"><span class="letter">الف</span> شیر</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q1')"><span class="letter">ب</span> گاو</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q1')"><span class="letter">ج</span> مرغ</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q1')"><span class="letter">د</span> گوسفند</div>
+                </div>
+                <div id="q1-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 2:</strong> کدام یک حیوان اهلی است؟</p>
+                <div class="quiz-options" data-correct="3">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q2')"><span class="letter">الف</span> پلنگ</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q2')"><span class="letter">ب</span> گرگ</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q2')"><span class="letter">ج</span> گاو</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q2')"><span class="letter">د</span> خرس</div>
+                </div>
+                <div id="q2-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 3:</strong> غذای حیوانات گوشت‌خوار چیست؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q3')"><span class="letter">الف</span> علف</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q3')"><span class="letter">ب</span> گوشت</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q3')"><span class="letter">ج</span> دانه</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q3')"><span class="letter">د</span> میوه</div>
+                </div>
+                <div id="q3-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 4:</strong> در باغ وحش چه کارهایی نباید انجام دهیم؟</p>
+                <div class="quiz-options" data-correct="4">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q4')"><span class="letter">الف</span> به تابلوها دقت کنیم</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q4')"><span class="letter">ب</span> نظم را رعایت کنیم</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q4')"><span class="letter">ج</span> از مسئولین اجازه بگیریم</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q4')"><span class="letter">د</span> دست را داخل قفس کنیم</div>
+                </div>
+                <div id="q4-result" class="quiz-result"></div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <p><strong>❓ سوال 5:</strong> کدام حیوان خرطوم دارد؟</p>
+                <div class="quiz-options" data-correct="2">
+                    <div class="quiz-option" onclick="checkOption(this, 1, 'q5')"><span class="letter">الف</span> شیر</div>
+                    <div class="quiz-option" onclick="checkOption(this, 2, 'q5')"><span class="letter">ب</span> فیل</div>
+                    <div class="quiz-option" onclick="checkOption(this, 3, 'q5')"><span class="letter">ج</span> گوزن</div>
+                    <div class="quiz-option" onclick="checkOption(this, 4, 'q5')"><span class="letter">د</span> شتر</div>
+                </div>
+                <div id="q5-result" class="quiz-result"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetAllQuizzes()">🔄 شروع مجدد آزمون</button>
+        </div>
+
+        <!-- ===== بخش 5: داستان ===== -->
+        <div class="section">
+            <h2>📖 داستان کوتاه</h2>
+            <div class="highlight">
+                <p><strong>«بازدید از باغ وحش»</strong></p>
+                <p>یک روز، دانش‌آموزان کلاس اول با معلم خود به باغ وحش رفتند. آنها حیوانات زیادی دیدند: شیر با یال زیبا، فیل با خرطوم بزرگ، میمون‌های بامزه، و خرگوش‌های ناز. معلم به آنها گفت که این حیوانات را خدا آفریده و ما باید از آنها مراقبت کنیم. بچه‌ها خیلی خوشحال بودند و قول دادند که در بازدید از باغ وحش نظم را رعایت کنند و به حیوانات احترام بگذارند [citation:1].</p>
+                <p style="margin-top:10px;"><strong>نتیجه:</strong> باغ وحش جای قشنگی است و ما باید از حیوانات مراقبت کنیم و به قدرت خداوند در آفرینش آنها پی ببریم.</p>
+            </div>
+        </div>
+
+        <!-- ===== بخش 6: نکات مهم ===== -->
+        <div class="section">
+            <h2>💡 نکات مهم (حتماً بخوانید)</h2>
+            <ul>
+                <li>✅ <strong>باغ وحش</strong> محلی برای نگهداری حیوانات وحشی و اهلی است.</li>
+                <li>✅ <strong>حیوانات وحشی</strong> مثل شیر، پلنگ، گرگ، خرس، ببر هستند.</li>
+                <li>✅ <strong>حیوانات اهلی</strong> مثل گاو، گوسفند، مرغ، اسب، بز هستند.</li>
+                <li>✅ <strong>علف‌خواران</strong> از گیاهان و علف تغذیه می‌کنند.</li>
+                <li>✅ <strong>گوشت‌خواران</strong> از گوشت حیوانات دیگر تغذیه می‌کنند.</li>
+                <li>✅ <strong>زیستگاه</strong> حیوانات می‌تواند جنگل، بیابان، کوهستان یا دریا باشد.</li>
+                <li>✅ در باغ وحش باید <strong>نظم</strong> را رعایت کنیم.</li>
+                <li>✅ نباید دست خود را داخل <strong>قفس</strong> حیوانات کنیم.</li>
+                <li>✅ وجود حیوانات نشانه <strong>قدرت خداوند</strong> است.</li>
+                <li>✅ باید با حیوانات <strong>مهربان</strong> باشیم.</li>
+            </ul>
+        </div>
+
+        <!-- ===== بخش 7: ویژه شب امتحان ===== -->
+        <div class="section">
+            <h2>🌙 ویژه شب امتحان</h2>
+            <div class="highlight">
+                <p><strong>📌 خلاصه کامل نگاره ۸:</strong></p>
+                <p>• <strong>موضوع اصلی:</strong> آشنایی با باغ وحش و حیوانات وحشی و اهلی</p>
+                <p>• <strong>کلمات جدید:</strong> باغ وحش، وحشی، اهلی، زیستگاه، قفس، خرطوم، یال، شاخ، علف‌خوار، گوشت‌خوار</p>
+                <p>• <strong>حیوانات وحشی:</strong> شیر، پلنگ، گرگ، خرس، شتر، گوزن، آهو، میمون، فیل، طاووس، خرگوش</p>
+                <p>• <strong>حیوانات اهلی:</strong> گاو، گوسفند، مرغ، خروس، بز، اردک، سگ، گربه، اسب</p>
+                <p>• <strong>نکات ایمنی:</strong> نظم، دست نکردن در قفس، اجازه گرفتن برای غذا دادن</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(255,215,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(255,215,0,0.1);">
+                <p style="color:#ffd700;">📌 ۱۰ نکته طلایی برای شب امتحان:</p>
+                <p><strong>۱.</strong> باغ وحش محلی برای نگهداری حیوانات است.</p>
+                <p><strong>۲.</strong> حیوانات وحشی خطرناک هستند و نمی‌توانند با انسان زندگی کنند.</p>
+                <p><strong>۳.</strong> حیوانات اهلی برای انسان مفید هستند.</p>
+                <p><strong>۴.</strong> علف‌خواران از گیاهان تغذیه می‌کنند.</p>
+                <p><strong>۵.</strong> گوشت‌خواران از گوشت تغذیه می‌کنند.</p>
+                <p><strong>۶.</strong> زیستگاه یعنی جایی که حیوانات در آن زندگی می‌کنند.</p>
+                <p><strong>۷.</strong> در باغ وحش باید نظم را رعایت کنیم.</p>
+                <p><strong>۸.</strong> نباید دست را داخل قفس حیوانات کنیم.</p>
+                <p><strong>۹.</strong> همه حیوانات را خدا آفریده است.</p>
+                <p><strong>۱۰.</strong> باید با حیوانات مهربان باشیم.</p>
+            </div>
+
+            <div style="margin-top:15px; background:rgba(0,200,0,0.05); padding:15px; border-radius:15px; border:1px solid rgba(0,200,0,0.2);">
+                <p style="color:#2ecc71;">📌 ۷ سوال پرتکرار امتحانی:</p>
+                <p><strong>۱.</strong> باغ وحش یعنی چه؟</p>
+                <p><strong>۲.</strong> چند حیوان وحشی را نام ببر.</p>
+                <p><strong>۳.</strong> تفاوت حیوانات وحشی و اهلی چیست؟</p>
+                <p><strong>۴.</strong> چند حیوان اهلی را نام ببر.</p>
+                <p><strong>۵.</strong> غذای حیوانات علف‌خوار چیست؟</p>
+                <p><strong>۶.</strong> در بازدید از باغ وحش چه نکاتی را باید رعایت کنیم؟</p>
+                <p><strong>۷.</strong> وجود این همه حیوانات زیبا نشانه چیست؟</p>
+            </div>
+        </div>
+
+        <!-- فوتر -->
+        <div class="footer">
+            © ۱۴۰۴ - تمامی حقوق متعلق به <span style="color:#ffd700; opacity:0.3;">عرفان علی احمد</span> می‌باشد.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+
+        function checkOption(element, selected, quizId) {
+            const container = element.closest('.quiz-options');
+            const options = container.querySelectorAll('.quiz-option');
+            const correct = parseInt(container.dataset.correct);
+            const resultDiv = document.getElementById(quizId + '-result');
+
+            if (container.classList.contains('answered')) return;
+            container.classList.add('answered');
+
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+                const optValue = parseInt(opt.getAttribute('onclick').match(/\d+/)[0]);
+                if (optValue === correct) {
+                    opt.classList.add('correct');
+                } else if (opt === element && optValue !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            resultDiv.classList.add('show');
+            if (selected === correct) {
+                resultDiv.className = 'quiz-result show pass';
+                resultDiv.textContent = '✅ آفرین! پاسخ درست است! 🎉';
+            } else {
+                resultDiv.className = 'quiz-result show fail';
+                resultDiv.textContent = '❌ پاسخ اشتباه! گزینه درست: ' + String.fromCharCode(64 + correct);
+            }
+        }
+
+        function resetAllQuizzes() {
+            document.querySelectorAll('.quiz-options').forEach(container => {
+                container.classList.remove('answered');
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                });
+            });
+            document.querySelectorAll('.quiz-result').forEach(el => {
+                el.className = 'quiz-result';
+                el.textContent = '';
+            });
+        }
+    </script>
+
+</body>
+</html>
